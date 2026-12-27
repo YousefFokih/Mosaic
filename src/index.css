@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #121110;
+  --color-surface: #1A1816;
+  --color-surface-elevated: #211E1B;
+  --color-hairline: #2E2A25;
+  --color-hairline-strong: #433D35;
+  --color-ink: #F2ECE1;
+  --color-ink-muted: #B0A79A;
+  --color-ink-subtle: #827A6E;
+  --color-bronze: #C89B4B;
+  --color-bronze-soft: #DFBD7D;
+  --color-bronze-dim: #7C5E28;
+
+  --font-display: "Amiri", Georgia, serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(200, 155, 75, 0.28);
+    color: #f2ece1;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-balance {
+  text-wrap: balance;
+}
+
+/* Custom subtle scrollbars for wide script tables */
+.scroll-subtle::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.scroll-subtle::-webkit-scrollbar-track {
+  background: #1a1816;
+}
+
+.scroll-subtle::-webkit-scrollbar-thumb {
+  background: #3d3730;
+  border-radius: 9999px;
+}
+
+/* Clean archival print layout for single-file PDF export */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1c1917 !important;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+
+  header,
+  .no-print,
+  footer button {
+    display: none !important;
+  }
+
+  main,
+  section {
+    background: transparent !important;
+    color: #1c1917 !important;
+    padding-top: 12pt !important;
+    padding-bottom: 12pt !important;
+    break-inside: avoid-page;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #1c1917 !important;
+    break-after: avoid;
+  }
+
+  p,
+  li,
+  td,
+  th {
+    color: #292524 !important;
+  }
+
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+
+  tr,
+  figure,
+  blockquote {
+    break-inside: avoid !important;
+  }
+
+  .print-surface {
+    background: #f8f6f2 !important;
+    border: 1px solid #d6d0c4 !important;
+  }
+
+  .print-accent {
+    color: #785219 !important;
+  }
+
+  .print-border {
+    border-color: #d6d0c4 !important;
+  }
+
+  .print-break {
+    page-break-before: always;
+  }
+
+  svg {
+    filter: none !important;
+    max-width: 100% !important;
+  }
+}

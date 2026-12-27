@@ -1,0 +1,6 @@
+{
+  "name": "MOZAIK — الأمانة: 7 خامات",
+  "description": "دليل سينمائي تفاعلي لقصة حملة الملتقى الكشفي MOZAIK الجديدة: 7 حلقات مستندة إلى فيليبي 2:4 وبصلئيل وأهوليآب وصولًا إلى 4 فبراير 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
