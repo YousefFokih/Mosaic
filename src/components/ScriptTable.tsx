@@ -9,11 +9,11 @@ interface ScriptTableProps {
 export const ScriptTable: React.FC<ScriptTableProps> = ({ beats, caption }) => {
   return (
     <div className="space-y-2">
-      {caption && <p className="text-xs text-[#A8A095]">{caption}</p>}
-      <div className="overflow-x-auto scroll-subtle border border-[#2E2A25] rounded-sm">
+      {caption && <p className="text-xs text-[#b5b6a5]">{caption}</p>}
+      <div className="overflow-x-auto scroll-subtle border border-[#254172] rounded-sm">
         <table className="w-full text-right text-sm border-collapse min-w-[680px]">
           <thead>
-            <tr className="bg-[#1A1816] text-xs text-[#B0A79A] border-b border-[#2E2A25]">
+            <tr className="bg-[#001a4e] text-xs text-[#b5b6a5] border-b border-[#254172]">
               <th className="py-3 px-4 font-medium w-[140px] whitespace-nowrap">الثانية</th>
               <th className="py-3 px-4 font-medium">الصورة (وصف بصري)</th>
               <th className="py-3 px-4 font-medium w-[30%]">الصوت</th>
@@ -23,25 +23,25 @@ export const ScriptTable: React.FC<ScriptTableProps> = ({ beats, caption }) => {
             {beats.map((beat, idx) => (
               <React.Fragment key={`${beat.time}-${idx}`}>
                 {beat.actLabel && (
-                  <tr className="bg-[#211D18] border-b border-[#3A3228]">
-                    <td colSpan={3} className="py-2.5 px-4 text-xs font-semibold text-[#DFBD7D]">
+                  <tr className="bg-[#002263] border-b border-[#41597e]">
+                    <td colSpan={3} className="py-2.5 px-4 text-xs font-semibold text-[#f8f2bf]">
                       {beat.actLabel}
                     </td>
                   </tr>
                 )}
                 <tr
-                  className={`border-b border-[#24201C] last:border-b-0 align-top ${
+                  className={`border-b border-[#002263] last:border-b-0 align-top ${
                     beat.tag === 'silent'
-                      ? 'bg-[#17191C]'
+                      ? 'bg-[#001a4f]'
                       : beat.tag === 'omg'
-                      ? 'bg-[#1E1A15]'
+                      ? 'bg-[#001a4e]'
                       : beat.tag === 'hook'
-                      ? 'bg-[#1B1714]'
-                      : 'bg-[#141210]'
+                      ? 'bg-[#001a4e]'
+                      : 'bg-[#001a4e]'
                   }`}
                 >
                   <td className="py-3.5 px-4 whitespace-nowrap align-top">
-                    <span className="font-mono text-xs text-[#DFBD7D] tabular-nums block" dir="ltr">
+                    <span className="font-mono text-xs text-[#f8f2bf] tabular-nums block" dir="ltr">
                       {beat.time}
                     </span>
                     {beat.tag === 'silent' && (
@@ -54,10 +54,10 @@ export const ScriptTable: React.FC<ScriptTableProps> = ({ beats, caption }) => {
                       <span className="text-[11px] text-[#D4A84B] block mt-1">خطاف الختام</span>
                     )}
                   </td>
-                  <td className="py-3.5 px-4 text-[13.5px] leading-[1.8] text-[#E6DFD3]">
+                  <td className="py-3.5 px-4 text-[13.5px] leading-[1.8] text-[#e8e5c3]">
                     {beat.visual}
                   </td>
-                  <td className="py-3.5 px-4 text-[13px] leading-[1.75] text-[#B8AFA2]">
+                  <td className="py-3.5 px-4 text-[13px] leading-[1.75] text-[#b5b6a5]">
                     {beat.sound}
                   </td>
                 </tr>

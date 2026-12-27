@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #121110;
-  --color-surface: #1A1816;
-  --color-surface-elevated: #211E1B;
-  --color-hairline: #2E2A25;
-  --color-hairline-strong: #433D35;
-  --color-ink: #F2ECE1;
-  --color-ink-muted: #B0A79A;
-  --color-ink-subtle: #827A6E;
-  --color-bronze: #C89B4B;
-  --color-bronze-soft: #DFBD7D;
-  --color-bronze-dim: #7C5E28;
+  --color-canvas: #00113a;
+  --color-surface: #001a4e;
+  --color-surface-elevated: #002263;
+  --color-hairline: #254172;
+  --color-hairline-strong: #41597e;
+  --color-ink: #e8e5c3;
+  --color-ink-muted: #b5b6a5;
+  --color-ink-subtle: #9ea197;
+  --color-bronze: #890304;
+  --color-bronze-soft: #f8f2bf;
+  --color-bronze-dim: #890304;
 
   --font-display: "Amiri", Georgia, serif;
   --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
@@ -31,8 +31,8 @@
   }
 
   ::selection {
-    background-color: rgba(200, 155, 75, 0.28);
-    color: #f2ece1;
+    background-color: rgba(137, 3, 4, 0.85);
+    color: #e8e5c3;
   }
 }
 
@@ -51,11 +51,11 @@
 }
 
 .scroll-subtle::-webkit-scrollbar-track {
-  background: #1a1816;
+  background: #001a4e;
 }
 
 .scroll-subtle::-webkit-scrollbar-thumb {
-  background: #3d3730;
+  background: #41597e;
   border-radius: 9999px;
 }
 
@@ -69,7 +69,7 @@
   html,
   body {
     background: #ffffff !important;
-    color: #1c1917 !important;
+    color: #00113a !important;
     font-size: 10.5pt;
     line-height: 1.55;
   }
@@ -83,7 +83,7 @@
   main,
   section {
     background: transparent !important;
-    color: #1c1917 !important;
+    color: #00113a !important;
     padding-top: 12pt !important;
     padding-bottom: 12pt !important;
     break-inside: avoid-page;
@@ -93,7 +93,7 @@
   h2,
   h3,
   h4 {
-    color: #1c1917 !important;
+    color: #00113a !important;
     break-after: avoid;
   }
 
@@ -101,7 +101,7 @@
   li,
   td,
   th {
-    color: #292524 !important;
+    color: #002263 !important;
   }
 
   table {
@@ -116,16 +116,16 @@
   }
 
   .print-surface {
-    background: #f8f6f2 !important;
-    border: 1px solid #d6d0c4 !important;
+    background: #fdfbe8 !important;
+    border: 1px solid #d9d6b4 !important;
   }
 
   .print-accent {
-    color: #785219 !important;
+    color: #890304 !important;
   }
 
   .print-border {
-    border-color: #d6d0c4 !important;
+    border-color: #d9d6b4 !important;
   }
 
   .print-break {
