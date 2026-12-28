@@ -99,13 +99,23 @@ export interface LightingFixture {
 export interface StoryboardShot {
   id: string;
   shotNumber: number;
+  timecode: string;
   framing: string;
   lens: string;
   movement: string;
   duration: string;
+  cameraZone: 'A1' | 'A2' | 'A3' | 'A4' | 'OH' | 'SL';
+  warmth: 'cool' | 'split' | 'warm' | 'amber' | 'dark' | 'gold';
+  decorCue: string;
   lighting: string;
   action: string;
   audio: string;
+}
+
+export interface StoryboardSheetRef {
+  label: string;
+  subtitle: string;
+  src: string;
 }
 
 export interface VideoStoryboard {
@@ -114,6 +124,7 @@ export interface VideoStoryboard {
   subtitle: string;
   sheetImage?: string;
   sheetCaption?: string;
+  sheets?: StoryboardSheetRef[];
   shots: StoryboardShot[];
 }
 
@@ -121,7 +132,13 @@ export const GENERATED_ASSETS = {
   setTransformedWide: '/src/assets/images/set_transformed_wide_1798474041845.jpg',
   setLightingRigBts: '/src/assets/images/set_lighting_rig_bts_1798474042394.jpg',
   storyboardEp1: '/src/assets/images/storyboard_ep1_sheet_1798474042041.jpg',
+  storyboardEp2: '/src/assets/images/storyboard_ep2_silver_full_1798477022998.jpg',
+  storyboardEp3: '/src/assets/images/storyboard_ep3_bronze_full_1798477024376.jpg',
+  storyboardEp4: '/src/assets/images/storyboard_ep4_wood_full_1798477026039.jpg',
+  storyboardEp5: '/src/assets/images/storyboard_ep5_linen_full_1798477028122.jpg',
+  storyboardEp6: '/src/assets/images/storyboard_ep6_oil_full_1798477029961.jpg',
   storyboardEp7: '/src/assets/images/storyboard_ep7_sheet_1798474044147.jpg',
+  storyboardEp7B: '/src/assets/images/storyboard_ep7_finale_board_b_1798477031453.jpg',
   storyboard7Leaders: '/src/assets/images/storyboard_7leaders_sheet_1798474045136.jpg',
   storyboard20Leaders: '/src/assets/images/storyboard_20leaders_sheet_1798474046401.jpg',
 };
@@ -962,118 +979,231 @@ export const ALL_STORYBOARDS: VideoStoryboard[] = [
   {
     id: 'ep1',
     title: 'ح1 · السلك المايل (الذهب)',
-    subtitle: '30 ثانية · 6 كادرات · 14 يناير 2027',
+    subtitle: '30 ثانية · 9 كادرات كاملة · 14 يناير 2027',
     sheetImage: GENERATED_ASSETS.storyboardEp1,
-    sheetCaption: 'ستوري بورد الحلقة الأولى — مبني على اللوكيشن الحقيقي (الأرضية الملوّنة، السقف الأسود، الخيش، والخشب).',
+    sheetCaption: 'ألواح الحلقة الأولى داخل القاعة الجديدة (السقف الأسود، الأعمدة الملفوفة خيش، حيط الخشب، الحاجز المصنفر، والأرضية الملوّنة).',
+    sheets: [
+      {
+        label: 'اللوح A · الكادرات 1–5',
+        subtitle: 'الافتتاحية الصامتة وظل المصنفر ووضع سلك الذهب',
+        src: GENERATED_ASSETS.storyboardEp1,
+      },
+    ],
     shots: [
-      { id: 'ep1-s1', shotNumber: 1, framing: 'Wide Static', lens: '24mm', movement: 'ثابت', duration: '3ث', lighting: 'أوكتا 120cm (5600K) بارد مائل', action: 'الورشة فاضية في شعاع شمس وتراب + عدّاد 21 يوم على الحيط.', audio: 'صمت وهواء خفيف فقط' },
-      { id: 'ep1-s2', shotNumber: 2, framing: 'Slow Push', lens: '50mm', movement: 'تقدّم بطيء', duration: '3ث', lighting: 'Tube 1 بارد خلف الحاجز', action: 'ظل المقابل جالس وحده ورا الحاجز المصنفر (بدون وش).', audio: 'تكة ساعة واحدة بعيدة' },
-      { id: 'ep1-s3', shotNumber: 3, framing: 'Medium Hand', lens: '35mm', movement: 'ثابت', duration: '2ث', lighting: 'أوكتا 120cm + Tube 2 دافي خفيف', action: 'إيد الصانع تحط سلك الذهب جنب قالب الـ7 خانات الفاضي.', audio: 'لمسة السلك + نفس هادي' },
-      { id: 'ep1-s4', shotNumber: 4, framing: 'Macro Top', lens: '50mm', movement: 'ثابت علوي', duration: '8ث', lighting: 'Tube 2 تحت الترابيزة', action: 'زردية بتثني السلك جوه الخانة 1 + إشارة سيمافور ورا الحاجز.', audio: 'صوت الزردية ووشوشة خشب' },
-      { id: 'ep1-s5', shotNumber: 5, framing: 'Macro OMG', lens: '50mm', movement: 'ثابت', duration: '8ث', lighting: 'ضوء تراب متركّز على السلك', action: 'السلك يرتد لوحده ويشاور على الخانة 2 الفاضية.', audio: 'رنّة ذهب صافية وممتدة' },
-      { id: 'ep1-s6', shotNumber: 6, framing: 'Extreme Close Hook', lens: '85mm', movement: 'قطع فجائي', duration: '6ث', lighting: 'تباين حاد', action: 'المسمار يلف نص لفة ويقف قبل ما يتقفل.', audio: '«تك» معدنية + قطع للأسود' },
+      { id: 'ep1-s1', shotNumber: 1, timecode: '00:00 – 00:03', framing: 'Wide Static', lens: '24mm', movement: 'ثابت', duration: '3ث', cameraZone: 'A1', warmth: 'cool', decorCue: 'القاعة كاملة: السقف المغطى أسود · الأعمدة الملفوفة خيش · الأرضية الملوّنة · عدّاد «21 يوم» على حيط الخشب', lighting: 'أوكتا 120cm (5600K) بارد مائل من الشباك والستارة الفضية', action: 'الورشة فاضية في شعاع نهار بارد، تراب رفيع بيتحرك فوق الأرضية الملوّنة وتحت شريط الـ7 خانات الفاضي.', audio: 'صمت تام — هواء خفيف بعيد فقط' },
+      { id: 'ep1-s2', shotNumber: 2, timecode: '00:03 – 00:06', framing: 'Slow Push', lens: '50mm', movement: 'تقدّم بطيء', duration: '3ث', cameraZone: 'A4', warmth: 'cool', decorCue: 'الحاجز المصنفر الخشبي يسار القاعة + ستارة معتمة خلفه لإخفاء أي بنر قديم', lighting: 'Tube 1 بارد (5600K) خلف الحاجز', action: 'زوم بطيء على الحاجز المصنفر؛ ورا الضباب ظل المقابل قاعد لوحده ومرتّب عدّته بمسطرة (بدون وش).', audio: 'صمت بصري — تكة ساعة واحدة بعيدة' },
+      { id: 'ep1-s3', shotNumber: 3, timecode: '00:06 – 00:08', framing: 'Medium Hand', lens: '35mm', movement: 'ثابت', duration: '2ث', cameraZone: 'A3', warmth: 'cool', decorCue: 'الترابيزة الخشب الثقيلة · قالب الـ7 خانات · طرف العمود الخيش في الخلفية', lighting: 'أوكتا 120cm + لمسة خافتة من Tube 2', action: 'إيد الصانع تدخل من اليمين وتحط سلك الذهب الرفيع جنب قالب الـ7 خانات الفاضي.', audio: 'لمسة السلك على الخشب + نفس هادي' },
+      { id: 'ep1-s4', shotNumber: 4, timecode: '00:08 – 00:12', framing: 'Macro Top', lens: '50mm', movement: 'ثابت علوي', duration: '4ث', cameraZone: 'A2', warmth: 'warm', decorCue: 'سطح الترابيزة الخام + خانة رقم 1 في القالب + الأرضية الملوّنة ضبابية تحت الحافة', lighting: 'Tube 2 مخفي تحت الترابيزة', action: 'الصانع يثني سلك الذهب بالزردية ويحاول يثبّته جوه الخانة رقم 1 بتركيز على سنتيمتر واحد.', audio: 'صوت الزردية «تِك… سِحّ» + نبض بعيد' },
+      { id: 'ep1-s5', shotNumber: 5, timecode: '00:12 – 00:16', framing: 'Through Frosted', lens: '85mm', movement: 'ثابت', duration: '4ث', cameraZone: 'A4', warmth: 'cool', decorCue: 'الإطار الخشبي للحاجز المصنفر + عمود الخيش قدامه في المقدّمة', lighting: 'Tube 1 بارد مركز ورا المقابل', action: 'خلف الحاجز المصنفر، ظل إيدين المقابل تعدّل عصاتين خشب بحركة سريعة ترسم شفرة سيمافور «عينك».', audio: 'وشوشة خشب ناعمة خلف الحاجز' },
+      { id: 'ep1-s6', shotNumber: 6, timecode: '00:16 – 00:19', framing: 'Medium Close-Up', lens: '50mm', movement: 'ثابت', duration: '3ث', cameraZone: 'A3', warmth: 'warm', decorCue: 'حيط الخشب الأفقي والشباك المربّعات خلف الصانع + السقف الأسود أعلى الكادر', lighting: 'أوكتا 120cm مائل + Rim خفيف من Tube 3', action: 'الصانع يرفع راسه لحظة واحدة (البصّة الوحيدة المسموحة بعد الفعل) كأنه بيأكد لنفسه إنه هيكمّلها لوحده.', audio: 'همس قريب: «خانة واحدة بإيدي... والتانية بعدها»' },
+      { id: 'ep1-s7', shotNumber: 7, timecode: '00:19 – 00:24', framing: 'Macro OMG', lens: '50mm', movement: 'ثابت', duration: '5ث', cameraZone: 'A2', warmth: 'gold', decorCue: 'القالب الخشبي + شعاع تراب فوق مصباح الزيت المقفول + خيط حبال العمود في العمق', lighting: 'شعاع متركّز على السلك يلمّع التراب لحظة الارتداد', action: 'أول ما الصانع يسيب السلك يرتد لوحده ويلف طرفه عشان يشاور بالظبط على الخانة رقم 2 الفاضية جنبه.', audio: 'رنّة ذهب صافية وممتدة تكسر السكوت' },
+      { id: 'ep1-s8', shotNumber: 8, timecode: '00:24 – 00:27', framing: 'Close-Up Action', lens: '50mm', movement: 'تتبّع بسيط', duration: '3ث', cameraZone: 'A3', warmth: 'warm', decorCue: 'حافة الترابيزة الخشب + السلّم الخشبي متكي على الحيط اليمين خارج الفوكس', lighting: 'تباين أعلى بخفض Tube 2', action: 'إيد الصانع تتمد باستغراب وتمسك مسمار الذهب الصغير عشان تجبر السلك يبص ناحيتها.', audio: 'سكون متوتر + خطوة خفيفة بعيدة للشريك' },
+      { id: 'ep1-s9', shotNumber: 9, timecode: '00:27 – 00:30', framing: 'Extreme Close Hook', lens: '85mm', movement: 'قطع فجائي', duration: '3ث', cameraZone: 'A2', warmth: 'dark', decorCue: 'ماكرو الخانة 1 في الخشب الخام + سطر صغير «1/7 · 21 يوم» على الأسود', lighting: 'نقطة ضوء حادة على رأس المسمار ثم أسود', action: 'المسمار يلف نص لفة جوه الخشب ويوقف قبل ما يتقفل تمامًا — قطع مفاجئ للأسود.', audio: '«تك» معدنية غير مكتملة + قطع مباشر' },
     ],
   },
   {
     id: 'ep2',
     title: 'ح2 · المراية الغلط (الفضة)',
-    subtitle: '30 ثانية · 5 كادرات · 18 يناير 2027',
+    subtitle: '30 ثانية · 8 كادرات كاملة · 18 يناير 2027',
+    sheetImage: GENERATED_ASSETS.storyboardEp2,
+    sheetCaption: 'ستوري بورد الحلقة الثانية كاملًا داخل نفس القاعة المحوّلة (ديكور كامل بإضاءة 3200K دافية + توهج فضي تحت الترابيزة).',
+    sheets: [
+      {
+        label: 'اللوح الكامل · الكادرات 1–6',
+        subtitle: 'ديكور القاعة الجديدة بالكامل + الفضة + مورس + انعكاس الشريك',
+        src: GENERATED_ASSETS.storyboardEp2,
+      },
+    ],
     shots: [
-      { id: 'ep2-s1', shotNumber: 1, framing: 'Wide Axis (A1)', lens: '24mm', movement: 'ثابت', duration: '4ث', lighting: 'أوكتا 120cm (3200K) دافي', action: 'ورشة هادية، عدّاد 17 يوم، السلك الذهبي راكب في خانة 1.', audio: 'شريط بكرة قديم بعيد' },
-      { id: 'ep2-s2', shotNumber: 2, framing: 'Close-Up (A2)', lens: '50mm', movement: 'ثابت', duration: '6ث', lighting: 'Tube 2 تحت الترابيزة', action: 'الصانع بيلمّع صفيحة الفضة وبيبص فيها باستغراب لأنها مطفية.', audio: 'حفيف قماش التلميع' },
-      { id: 'ep2-s3', shotNumber: 3, framing: 'Angle 3 Side (A3)', lens: '35mm', movement: 'بان ناعم', duration: '8ث', lighting: 'Tube 3 Rim فضي يمين', action: 'الشريك يعدّي بهدوء ورا الضهر يطرق بخفة شفرة مورس «تشوف».', audio: 'دقات مورس واضحة على المعدن' },
-      { id: 'ep2-s4', shotNumber: 4, framing: 'Reflection OMG', lens: '50mm', movement: 'ثابت', duration: '8ث', lighting: 'مصباح عملي خافت', action: 'انعكاس الشريك يظهر صافي جدًا في نفس مكان الصانع الضبابي.', audio: 'سكون متوتر ونغمة واحدة' },
-      { id: 'ep2-s5', shotNumber: 5, framing: 'Macro Hook', lens: '50mm', movement: 'قطع مباشر', duration: '4ث', lighting: 'انطفاء تدريجي', action: 'قماشة التلميع تنزلق وتخربش سطح الفضة.', audio: 'صوت خربشة فضة + قطع' },
+      { id: 'ep2-s1', shotNumber: 1, timecode: '00:00 – 00:04', framing: 'Wide Axis', lens: '24mm', movement: 'ثابت', duration: '4ث', cameraZone: 'A1', warmth: 'warm', decorCue: 'القاعة كلها: السقف الأسود · الأعمدة الخيش · حيط الخشب والشباك · السلّم اليمين · عدّاد «17 يوم»', lighting: 'أوكتا 120cm (3200K) دافي + Tube 2 تحت الترابيزة', action: 'ورشة هادية، السلك الذهبي راكب في خانة 1 من القالب، ومصباح الزيت منوّر خفيف جنب الفضة.', audio: 'وشوشة شريط بكرة قديم بعيد في الزاوية' },
+      { id: 'ep2-s2', shotNumber: 2, timecode: '00:04 – 00:08', framing: 'Medium Over Table', lens: '35mm', movement: 'ثابت', duration: '4ث', cameraZone: 'A3', warmth: 'warm', decorCue: 'عمود الخيش خلف الكتف + حيط الخشب + مصباح الزيت النحاسي على يمين الترابيزة', lighting: 'أوكتا 120cm دافي + Tube 3 Rim فضي خفيف', action: 'الصانع يميل على الترابيزة يلمّع صفيحة فضة خام بخرقة قماش ومستغرب إنها لسه مطفية قدامه.', audio: 'حفيف قماش التلميع المستمر' },
+      { id: 'ep2-s3', shotNumber: 3, timecode: '00:08 – 00:11', framing: 'Close Reflection Check', lens: '50mm', movement: 'ثابت', duration: '3ث', cameraZone: 'A2', warmth: 'cool', decorCue: 'سطح الصفيحة الفضة + إطار الـ7 خانات الخشبي جنبها', lighting: 'Tube 2 بارد/فضي من تحت الحافة', action: 'الصانع يقرّب وشه من الصفيحة، صورته بتطلع ضبابية جدًا وغير واضحة.', audio: 'نفس قصير متضايق + تكة البكرة' },
+      { id: 'ep2-s4', shotNumber: 4, timecode: '00:11 – 00:15', framing: 'Macro Morse', lens: '50mm', movement: 'ثابت علوي', duration: '4ث', cameraZone: 'A2', warmth: 'warm', decorCue: 'طرف صفيحة الفضة فوق خشب الترابيزة + سلك الذهب في خانة 1', lighting: 'إضاءة جانبية تبرز نقر الأصابع', action: 'طرقات خفيفة ومنتظمة بإيد الشريك على حرف الصفيحة بترسم شفرة مورس لكلمة «تشوف».', audio: 'دقات مورس واضحة ومتقطعة على المعدن' },
+      { id: 'ep2-s5', shotNumber: 5, timecode: '00:15 – 00:19', framing: 'Side Axis Pass', lens: '35mm', movement: 'بان ناعم', duration: '4ث', cameraZone: 'A3', warmth: 'warm', decorCue: 'الممر بين العمود الخيش والسلّم الخشبي + الحاجز المصنفر يسارًا', lighting: 'أوكتا 90cm خافت يبرز الشريك من الخلف', action: 'الشريك يعدّي بهدوء ورا ضهر الصانع جنب السلّم وهو شايل مصباح زيت نحاسي صغير دافي.', audio: 'خطوات هادية فوق الأرضية الملوّنة' },
+      { id: 'ep2-s6', shotNumber: 6, timecode: '00:19 – 00:23', framing: 'Close Reflection OMG', lens: '50mm', movement: 'ثابت', duration: '4ث', cameraZone: 'A3', warmth: 'gold', decorCue: 'صفيحة الفضة بزاوية 35° عاكسة لحيط الخشب ونور المصباح', lighting: 'توهج ذهبي من المصباح جوه الفضة', action: 'لحظة الأومج: الصانع ضبابي قدامها، فجأة نفس المساحة بالظبط تعكس صورة الشريك واضحة وصافية بالمصباح.', audio: 'سكون متوتر ونغمة وتر واحدة صافية' },
+      { id: 'ep2-s7', shotNumber: 7, timecode: '00:23 – 00:26', framing: 'Wide Counter-Reaction', lens: '24mm', movement: 'ثابت', duration: '3ث', cameraZone: 'A1', warmth: 'warm', decorCue: 'الأرضية الملوّنة في المقدّمة + الحاجز المصنفر مضاء خافت + الترابيزة', lighting: 'ثبات على 3200K مع خفض تدريجي', action: 'الصانع يلف راسه بسرعة ناحية ضهره، لكن الشريك خرج بره الكادر بالفعل والمصباح بس فوق الرف.', audio: 'نص كلمة غير مكتملة من شريط البكرة' },
+      { id: 'ep2-s8', shotNumber: 8, timecode: '00:26 – 00:30', framing: 'Macro Hook', lens: '85mm', movement: 'قطع مباشر', duration: '4ث', cameraZone: 'A2', warmth: 'dark', decorCue: 'ماكرو سطح الفضة فوق خشب الترابيزة الخام', lighting: 'إطفاء تدريجي مع خيط ضوء على الخربشة', action: 'قماشة التلميع تنزلق من إيد الصانع وتعمل خربشة مايلة على الفضة — قطع مباشر.', audio: 'صوت خربشة فضة مكتومة + قطع' },
     ],
   },
   {
     id: 'ep3',
     title: 'ح3 · الرنّة الخرسا (النحاس)',
-    subtitle: '30 ثانية · 5 كادرات · 21 يناير 2027',
+    subtitle: '30 ثانية · 8 كادرات كاملة · 21 يناير 2027',
+    sheetImage: GENERATED_ASSETS.storyboardEp3,
+    sheetCaption: 'ستوري بورد الحلقة الثالثة كاملًا داخل القاعة المحوّلة (إضاءة عنبر 2800K جانبية + نشارة خشب + عقد كشفية).',
+    sheets: [
+      {
+        label: 'اللوح الكامل · الكادرات 1–6',
+        subtitle: 'ديكور القاعة الجديدة بعنبر درامي + النحاس + العقد + نشارة الخشب',
+        src: GENERATED_ASSETS.storyboardEp3,
+      },
+    ],
     shots: [
-      { id: 'ep3-s1', shotNumber: 1, framing: 'Wide Axis (A1)', lens: '24mm', movement: 'ثابت', duration: '4ث', lighting: 'أوكتا عنبر 2800K + Tube 4', action: 'عدّاد 14 يوم، خانتان مملوءتان، قرص النحاس فوق الترابيزة.', audio: 'تشويش جهاز اتصال قديم' },
-      { id: 'ep3-s2', shotNumber: 2, framing: 'Close Hand (A2)', lens: '50mm', movement: 'ثابت', duration: '6ث', lighting: 'Tube 4 أرضي يلمّع النحاس', action: 'ضربة مطرقة على النحاس في الهوا — صوت ميت ومكتوم.', audio: '«طَقّ» مكتومة بدون صدى' },
-      { id: 'ep3-s3', shotNumber: 3, framing: 'Macro Rope', lens: '85mm', movement: 'ثابت', duration: '5ث', lighting: 'Tube 2 دافي', action: '3 عقد كشفية مربوطة في حلقة النحاس بتشفر كلمة «مكان».', audio: 'همسة متقطعة من الجهاز' },
-      { id: 'ep3-s4', shotNumber: 4, framing: 'Slow-Mo OMG', lens: '50mm', movement: 'ماكرو جانبي', duration: '10ث', lighting: 'غروب نحاسي حاد', action: 'القرص يلمس حرف الخشب الخام — نشارة خشب تنط وترسم دايرة من الصوت.', audio: 'رنّة نحاس عميقة تهز القاعة' },
-      { id: 'ep3-s5', shotNumber: 5, framing: 'Freeze Action Hook', lens: '50mm', movement: 'ثابت', duration: '5ث', lighting: 'ثابت حاد', action: 'المطرقة تقف سنتيمتر قبل النحاس ولا تنزل.', audio: 'ذيل الرنّة يتقطع فجأة' },
+      { id: 'ep3-s1', shotNumber: 1, timecode: '00:00 – 00:04', framing: 'Wide Axis', lens: '24mm', movement: 'ثابت', duration: '4ث', cameraZone: 'A1', warmth: 'amber', decorCue: 'القاعة كلها في ظلال طويلة: السقف الأسود · الأعمدة الخيش · حيط الخشب · الأرضية الملوّنة · عدّاد «14 يوم»', lighting: 'أوكتا 120cm بجل عنبر 2800K + Tube 4 أرضي', action: 'خانتان مملوءتان في القالب، قرص النحاس الخام التقيل متساب على الترابيزة، وجهاز اتصال على الرف.', audio: 'تشويش جهاز اتصال (Walkie-Talkie) بعيد' },
+      { id: 'ep3-s2', shotNumber: 2, timecode: '00:04 – 00:08', framing: 'Medium Air Strike', lens: '35mm', movement: 'ثابت', duration: '4ث', cameraZone: 'A3', warmth: 'amber', decorCue: 'العمود الملفوف خيش يسارًا + السلّم الخشبي يمينًا + حيط الخشب', lighting: 'إضاءة عنبر جانبية تبرز ملمس النحاس المطروق', action: 'الصانع يرفع قرص النحاس في الهوا ويضربه بمطرقة خشب — الصوت بيطلع مكتوم وميّت تمامًا.', audio: '«طَقّ» مكتومة بدون أي صدى' },
+      { id: 'ep3-s3', shotNumber: 3, timecode: '00:08 – 00:11', framing: 'Macro Rope Cipher', lens: '85mm', movement: 'ثابت', duration: '3ث', cameraZone: 'A2', warmth: 'amber', decorCue: 'سطح الترابيزة الخام + حلقة النحاس مربوط فيها خيط خيش طبيعي', lighting: 'Tube 2 دافي متركّز على العقد', action: 'كلوز واضح على 3 عقد كشفية مربوطة بترتيب خاص على حلقة النحاس بتشفر كلمة «مكان».', audio: 'همسة متقطعة وسط تشويش اللاسلكي' },
+      { id: 'ep3-s4', shotNumber: 4, timecode: '00:11 – 00:15', framing: 'Low Table Drop', lens: '35mm', movement: 'تتبّع هابط', duration: '4ث', cameraZone: 'A3', warmth: 'amber', decorCue: 'الحاجز المصنفر يظهر في الخلفية + الأعمدة الخيش + الأرضية الملوّنة أسفل الترابيزة', lighting: 'Tube 4 أرضي يلمّع حافة النحاس', action: 'الصانع يحط القرص بضيق على حرف الخشب الخام جنب جهاز الاتصال القديم.', audio: 'صوت معدن تقيل يستقر فوق الخشب' },
+      { id: 'ep3-s5', shotNumber: 5, timecode: '00:15 – 00:19', framing: 'Close-Up Vibration', lens: '50mm', movement: 'ماكرو جانبي', duration: '4ث', cameraZone: 'A2', warmth: 'gold', decorCue: 'نشارة خشب مفرودة على سطح الترابيزة الخام + مصباح الزيت في العمق', lighting: 'إضاءة عنبر خلفية قوية (Backlight) لإظهار التراب', action: 'أول ما النحاس يلمس الخشب، رنّة عميقة بتطلع — نشارة الخشب كلها بتنط وترسم دايرة صوتية واضحة.', audio: 'رنّة نحاس عميقة تهز الورشة كلها' },
+      { id: 'ep3-s6', shotNumber: 6, timecode: '00:19 – 00:22', framing: 'Wide Shockwave', lens: '24mm', movement: 'ثابت', duration: '3ث', cameraZone: 'A1', warmth: 'amber', decorCue: 'الورشة بالكامل: الغبار الخفيف يتحرك بين العمودين الخيش قدام الشباك', lighting: 'ثبات عنبر دافي مع انعكاس خفيف على الفضة', action: 'الصانع متجمّد مكانه، والشريك بيراقب من بعيد بهدوء، والصدى لسه مالي القاعة.', audio: 'ذيل الرنّة الطويلة بيتردّد على الحيط الخشب' },
+      { id: 'ep3-s7', shotNumber: 7, timecode: '00:22 – 00:25', framing: 'Close Hands Pause', lens: '50mm', movement: 'ثابت', duration: '3ث', cameraZone: 'A3', warmth: 'amber', decorCue: 'حافة القالب + الخانة 3 الفاضية مستنية القرص النحاسي', lighting: 'ضوء جانبي حاد بين الإيد والقرص', action: 'الصانع يبص للمطرقة وبعدين للخشب — لأول مرة يفهم إن الصوت مش في الضربة، ده في اللمسة.', audio: 'نفس هادي + تشويش خفيف ينقطع' },
+      { id: 'ep3-s8', shotNumber: 8, timecode: '00:25 – 00:30', framing: 'Freeze Action Hook', lens: '50mm', movement: 'ثابت حاد', duration: '5ث', cameraZone: 'A2', warmth: 'dark', decorCue: 'خلفية السقف الأسود العميقة ورا القرص والمطرقة على الترابيزة', lighting: 'Rim عنبر حاد فقط على المطرقة والقرص', action: 'المطرقة تقف على بُعد سنتيمتر واحد من قرص النحاس ومبتنزلش — قطع مفاجئ.', audio: 'ذيل الرنّة يتقطع فجأة + صمت' },
     ],
   },
   {
     id: 'ep4',
     title: 'ح4 · ضهر الخشبة (الخشب)',
-    subtitle: '30 ثانية · 5 كادرات · 25 يناير 2027',
+    subtitle: '30 ثانية · 9 كادرات كاملة · 25 يناير 2027',
+    sheetImage: GENERATED_ASSETS.storyboardEp4,
+    sheetCaption: 'ستوري بورد الحلقة الرابعة كاملًا داخل القاعة المحوّلة (انقسام حراري: بارد خلف المصنفر vs دافي عند الترابيزة).',
+    sheets: [
+      {
+        label: 'اللوح الكامل · الكادرات 1–6',
+        subtitle: 'عبور الحاجز المصنفر + تجويف الخشب + شفرة بيج بن + لمسة الكف',
+        src: GENERATED_ASSETS.storyboardEp4,
+      },
+    ],
     shots: [
-      { id: 'ep4-s1', shotNumber: 1, framing: 'Through Glass (A4)', lens: '85mm', movement: 'ثابت', duration: '5ث', lighting: 'Tube 1 بارد خلف الحاجز', action: 'إيدين المقابل تصنفر قطعة خشب ناعمة جدًا بسرعة خارقة.', audio: 'صوت صنفرة ناعم ومنتظم' },
-      { id: 'ep4-s2', shotNumber: 2, framing: 'Wide Axis (A1)', lens: '24mm', movement: 'ثابت', duration: '4ث', lighting: 'تباين دافي وبارد', action: 'عدّاد 10 أيام، الترابيزة مليانة نشارة، الصانع ماسك خشبة خشنة.', audio: 'كاسيت: «مَتسدّش الفتحة دي...»' },
-      { id: 'ep4-s3', shotNumber: 3, framing: 'Macro Pigpen', lens: '50mm', movement: 'زوم خفيف', duration: '6ث', lighting: 'Tube 2 جانبي حاد', action: 'رموز بيج بن وسط النشارة بتوضح كلمة «غيرك».', audio: 'انقطاع شريط الكاسيت فجأة' },
-      { id: 'ep4-s4', shotNumber: 4, framing: 'Action OMG', lens: '35mm', movement: 'بان يمين', duration: '10ث', lighting: 'تداخل ضلّين', action: 'الشريك يقلب خشبة الصانع ناحية الحاجز فتطابق فتحة المقابل بالملّي.', audio: 'همهمة دهشة وصمت' },
-      { id: 'ep4-s5', shotNumber: 5, framing: 'Close Hook', lens: '50mm', movement: 'قطع فجائي', duration: '5ث', lighting: 'ضل تقيل', action: 'الإزميل يتوقف فوق التجويف + كف يلمس الحاجز من الناحية التانية.', audio: 'خبطة خفيفة على المصنفر' },
+      { id: 'ep4-s1', shotNumber: 1, timecode: '00:00 – 00:04', framing: 'Through Frosted', lens: '85mm', movement: 'ثابت', duration: '4ث', cameraZone: 'A4', warmth: 'cool', decorCue: 'الحاجز المصنفر الخشبي عن قرب + ستارة غامقة معتمة خلفه', lighting: 'Tube 1 أبيض بارد (5600K) ورا الحاجز', action: 'لأول مرة الكاميرا تعدّي للحاجز المصنفر: إيدين المقابل بتصنفر قطعة خشب ناعمة زي الحرير بسرعة خارقة.', audio: 'صوت صنفرة ناعم ومنتظم جدًا' },
+      { id: 'ep4-s2', shotNumber: 2, timecode: '00:04 – 00:07', framing: 'Split Wide Axis', lens: '24mm', movement: 'ثابت', duration: '3ث', cameraZone: 'A1', warmth: 'split', decorCue: 'القاعة كلها مقسومة لونيًا: المصنفر بارد يسارًا · الأعمدة الخيش والترابيزة دافية يمينًا · عدّاد «10 أيام»', lighting: 'Tube 1 بارد يسارًا vs أوكتا 120cm (3200K) يمينًا', action: 'مقارنة بصرية واضحة بين سلاسة المقابل وحيرة الصانع وسط نشارة الخشب.', audio: 'شريط كاسيت يبدأ: «مَتسدّش الفتحة دي...»' },
+      { id: 'ep4-s3', shotNumber: 3, timecode: '00:07 – 00:11', framing: 'Close-Up Rough Plank', lens: '50mm', movement: 'ثابت', duration: '4ث', cameraZone: 'A2', warmth: 'warm', decorCue: 'سطح الترابيزة الخام + مسجل الكاسيت الصغير + حيط الخشب في العمق', lighting: 'Tube 2 جانبي يبرز خشونة التجويف', action: 'إيدين الصانع ماسكين خشبة خشنة فيها تجويف غريب محفور في ضهرها، وناوي يسدّه بمعجون.', audio: 'انقطاع شريط الكاسيت قبل تفسير السبب' },
+      { id: 'ep4-s4', shotNumber: 4, timecode: '00:11 – 00:14', framing: 'Macro Pigpen Cipher', lens: '50mm', movement: 'زوم خفيف', duration: '3ث', cameraZone: 'A2', warmth: 'warm', decorCue: 'حافة الترابيزة الخشب وسط النشارة جنب نصل الإزميل', lighting: 'إضاءة جانبية حادة تكشف الحفر الهندسي', action: 'رموز شفرة بيج بن محفورة وسط النشارة بوضوح بتكوّن كلمة «غيرك».', audio: 'خشخشة نشارة خشب خفيفة' },
+      { id: 'ep4-s5', shotNumber: 5, timecode: '00:14 – 00:18', framing: 'Side Partner Entry', lens: '35mm', movement: 'ثابت', duration: '4ث', cameraZone: 'A3', warmth: 'split', decorCue: 'الشريك يدخل من جنب العمود الخيش أمام حيط الخشب والشباك', lighting: 'تلاقي الضوء الدافي والبارد على إيديهما', action: 'الشريك يوقف الصانع بهدوء قبل ما يسد الفتحة بالمعجون ويأخد الخشبة يبص على ضهرها.', audio: 'سكون إنساني وتنفس هادي' },
+      { id: 'ep4-s6', shotNumber: 6, timecode: '00:18 – 00:22', framing: 'Medium Alignment OMG', lens: '35mm', movement: 'بان يمين', duration: '4ث', cameraZone: 'A1', warmth: 'split', decorCue: 'المسافة بين الترابيزة والحاجز المصنفر فوق الأرضية الملوّنة', lighting: 'شعاع أزرق يعدّي مباشرة من فتحة الخشبة', action: 'الشريك يقلب خشبة الصانع ناحية الحاجز — التجويف الخشن يطابق بالملّي شكل فتحة المقابل ورا اللوح!', audio: 'همهمة دهشة وصمت عميق' },
+      { id: 'ep4-s7', shotNumber: 7, timecode: '00:22 – 00:25', framing: 'Macro Slot Match', lens: '50mm', movement: 'ثابت', duration: '3ث', cameraZone: 'A4', warmth: 'cool', decorCue: 'الحاجز المصنفر مضاء من الخلف + ملمس الخشب المحفور', lighting: 'Tube 1 بارد يتسرّب عبر المجرى', action: 'خط الضوء بيعدّي لأول مرة من ورا الحاجز عبر المجرى المحفور ليوصل لخشب الصانع.', audio: 'نغمة خشب رنّانة واطية' },
+      { id: 'ep4-s8', shotNumber: 8, timecode: '00:25 – 00:27', framing: 'Close-Up Realization', lens: '50mm', movement: 'ثابت', duration: '2ث', cameraZone: 'A3', warmth: 'warm', decorCue: 'حيط الخشب والسلّم الخلفي + الصانع يمسك الخشبة بحذر', lighting: 'انعكاس أزرق خفيف على طرف الخشبة', action: 'الصانع يبص للشريك بصمت مش عارف يكمل شغل الإزميل ولا لأ.', audio: 'تكة خشب واحدة' },
+      { id: 'ep4-s9', shotNumber: 9, timecode: '00:27 – 00:30', framing: 'Close Hook', lens: '50mm', movement: 'قطع فجائي', duration: '3ث', cameraZone: 'A4', warmth: 'dark', decorCue: 'كف يد ضبابي ظاهر على الحاجز المصنفر + الإزميل في المقدّمة', lighting: 'ضل تقيل وخلفية باردة خافتة', action: 'الإزميل يقف فوق التجويف… وفجأة كف المقابل يلمس الحاجز المصنفر من الناحية التانية.', audio: 'خبطة كف خفيفة على المصنفر + قطع' },
     ],
   },
   {
     id: 'ep5',
     title: 'ح5 · العقدة اللي بتتقطع (الكتان)',
-    subtitle: '30 ثانية · 5 كادرات · 28 يناير 2027',
+    subtitle: '30 ثانية · 8 كادرات كاملة · 28 يناير 2027',
+    sheetImage: GENERATED_ASSETS.storyboardEp5,
+    sheetCaption: 'ستوري بورد الحلقة الخامسة كاملًا داخل القاعة المحوّلة (انقسام أبيض بارد vs دافي خافت + حبل الكتان + مراية الفضة).',
+    sheets: [
+      {
+        label: 'اللوح الكامل · الكادرات 1–6',
+        subtitle: 'انقسام الإضاءة + انقطاع الخيط المفرد + المراية + جدلة الشراكة',
+        src: GENERATED_ASSETS.storyboardEp5,
+      },
+    ],
     shots: [
-      { id: 'ep5-s1', shotNumber: 1, framing: 'Split Wide (A4)', lens: '24mm', movement: 'ثابت', duration: '5ث', lighting: 'بارد (Tube 1) vs دافي (Octa 2)', action: 'القاعة مقسومة نصين بين لونين، عدّاد 7 أيام باين على الحيط.', audio: 'صوت شد حبل متوتر' },
-      { id: 'ep5-s2', shotNumber: 2, framing: 'Macro Snap', lens: '50mm', movement: 'سريع', duration: '5ث', lighting: 'Tube 2 علوي خفيف', action: 'خيط الكتان المفرد يتقطع في إيد الصانع وهو بيشده لوحده.', audio: 'صوت «طَقّ» خيط مشدود' },
-      { id: 'ep5-s3', shotNumber: 3, framing: 'Mirror Reflection', lens: '50mm', movement: 'ثابت', duration: '5ث', lighting: 'Tube 3 Rim فضي', action: 'شريط الكتان يعدّي قدام فضة ح2 فالكلمة المعكوسة تظهر «فتبان».', audio: 'صوت المقابل الحقيقي لأول مرة' },
-      { id: 'ep5-s4', shotNumber: 4, framing: 'Hands Braid OMG', lens: '35mm', movement: 'دوران ناعم', duration: '10ث', lighting: 'دافي متصاعد', action: 'الشريك والصانع يضفروا فتلتين سوا فيشيلوا القالب كله بثبات.', audio: 'جملة المقابل: «خلصتها لوحدي ومش منوّرة»' },
-      { id: 'ep5-s5', shotNumber: 5, framing: 'Macro Tension Hook', lens: '85mm', movement: 'ثابت', duration: '5ث', lighting: 'خافت دافي', action: 'طرف الجدلة يقف قريب من المشبك ومش بيتقفل.', audio: 'نفس متوقف + صوت خيط' },
+      { id: 'ep5-s1', shotNumber: 1, timecode: '00:00 – 00:04', framing: 'Split Wide', lens: '24mm', movement: 'ثابت', duration: '4ث', cameraZone: 'A1', warmth: 'split', decorCue: 'انقسام القاعة بالكامل: المصنفر بارد 6000K يسارًا · الترابيزة والأعمدة الخيش دافية يمينًا · عدّاد «7 أيام»', lighting: 'Tube 1 بارد (6000K) مقابل أوكتا 90cm دافي خافت', action: 'أسبوع واحد فاضل. الصانع يربط القالب بخيط كتان واحد تقيل وهو متوتر.', audio: 'صوت شد حبل مشدود في السكوت' },
+      { id: 'ep5-s2', shotNumber: 2, timecode: '00:04 – 00:08', framing: 'Macro Snap', lens: '50mm', movement: 'سريع', duration: '4ث', cameraZone: 'A2', warmth: 'warm', decorCue: 'سطح الترابيزة الخام + قالب الـ7 خانات فيه الذهب والفضة والنحاس والخشب', lighting: 'Tube 2 علوي خفيف يكشف تطاير ألياف الكتان', action: 'خيط الكتان المفرد يتشد بإيد الصانع لوحده… ويتقطع فجأة ويطير في الهوا.', audio: '«طَقّ!» خيط مشدود يتقطع' },
+      { id: 'ep5-s3', shotNumber: 3, timecode: '00:08 – 00:12', framing: 'Through Frosted Voice', lens: '85mm', movement: 'ثابت', duration: '4ث', cameraZone: 'A4', warmth: 'cool', decorCue: 'الحاجز المصنفر يسارًا + ظل هادي ورا اللوح', lighting: 'Tube 1 بارد يضيء الضباب بلون ثلجي', action: 'لأول مرة نسمع صوت المقابل الحقيقي هادي جدًا من ورا الحاجز بينقل جملة المعلّم.', audio: '«أنا خلصتها لوحدي... وبردو مش منوّرة»' },
+      { id: 'ep5-s4', shotNumber: 4, timecode: '00:12 – 00:15', framing: 'Mirror Reflection Cipher', lens: '50mm', movement: 'ثابت', duration: '3ث', cameraZone: 'A2', warmth: 'cool', decorCue: 'صفيحة الفضة من ح2 فوق خشب الترابيزة جنب شريط الكتان', lighting: 'Tube 3 Rim فضي يقرأ الحبر المعكوس', action: 'شريط الكتان يعدّي قدام فضة ح2 فالكلمة المكتوبة بالعكس تظهر معدولة بالكامل: «فتبان».', audio: 'حفيف كتان ناعم على المعدن' },
+      { id: 'ep5-s5', shotNumber: 5, timecode: '00:15 – 00:20', framing: 'Hands Braid', lens: '35mm', movement: 'دوران ناعم', duration: '5ث', cameraZone: 'A3', warmth: 'warm', decorCue: 'جنب العمود الملفوف خيش وحبل + مصباح الزيت الدافي خافت في الخلفية', lighting: 'ارتفاع تدريجي للأوكتا الدافي', action: 'إيدين الصانع وإيدين الشريك يشتغلوا سوا ويضفروا فتلتين رفيعين بلونين مختلفين.', audio: 'صوت تضفير سريع ومنتظم ومتناغم' },
+      { id: 'ep5-s6', shotNumber: 6, timecode: '00:20 – 00:24', framing: 'Action Lift OMG', lens: '35mm', movement: 'تتبّع صاعد', duration: '4ث', cameraZone: 'A1', warmth: 'gold', decorCue: 'القالب المعلّق أمام حيط الخشب والشباك والسقف الأسود', lighting: 'تلاقي الدافي على القالب مع ثبات الأرضية الملوّنة', action: 'الجدلة الرفيعة المكوّنة من لونين تشيل القالب الخشبي التقيل كله في الهوا بدون ما تتهز!', audio: 'نغمة دافية ثابتة ومريحة' },
+      { id: 'ep5-s7', shotNumber: 7, timecode: '00:24 – 00:27', framing: 'Close-Up Dual Texture', lens: '50mm', movement: 'ثابت', duration: '3ث', cameraZone: 'A2', warmth: 'warm', decorCue: 'الجدلة قدام خيط الحبل الخيش المربوط على العمود', lighting: 'لمعة خفيفة على الخيطين المتداخلين', action: 'إيد الشريك تثبّت طرف الجدلة بتوازن هادي وتسيب التقفيل الأخير للصانع.', audio: 'نفس هادي مشترك' },
+      { id: 'ep5-s8', shotNumber: 8, timecode: '00:27 – 00:30', framing: 'Macro Tension Hook', lens: '85mm', movement: 'ثابت', duration: '3ث', cameraZone: 'A2', warmth: 'dark', decorCue: 'مشبك نحاس على الترابيزة الخام + شعلة مصباح الزيت ضبابية خلفه', lighting: 'Rim دافي رفيع على طرف الجدلة والمشبك', action: 'طرف الجدلة يقرّب من المشبك النحاس ومش بيتقفل — قطع مباشر.', audio: 'شد خيط متوتر + نفس متوقف + قطع' },
     ],
   },
   {
     id: 'ep6',
     title: 'ح6 · المجرى الخفي (الزيت)',
-    subtitle: '32 ثانية · 5 كادرات · 1 فبراير 2027',
+    subtitle: '32 ثانية · 8 كادرات كاملة · 1 فبراير 2027',
+    sheetImage: GENERATED_ASSETS.storyboardEp6,
+    sheetCaption: 'ستوري بورد الحلقة السادسة كاملًا داخل القاعة المحوّلة (ضلمة دافية بشعلة مصباح الزيت النحاسي فقط + ميل الترابيزة).',
+    sheets: [
+      {
+        label: 'اللوح الكامل · الكادرات 1–6',
+        subtitle: 'ظلمة القاعة بشعلة واحدة + الزيت في مجاري الخشب + ميل الترابيزة + الكبريت',
+        src: GENERATED_ASSETS.storyboardEp6,
+      },
+    ],
     shots: [
-      { id: 'ep6-s1', shotNumber: 1, framing: 'Wide Dark (A1)', lens: '24mm', movement: 'ثابت', duration: '5ث', lighting: 'مصباح عملي خافت جدًا', action: 'عدّاد 3 أيام، القاعة كلها ضلمة إلا نقطة دافية على الترابيزة.', audio: 'صوت قطارة زيت بطيئة' },
-      { id: 'ep6-s2', shotNumber: 2, framing: 'Macro Pour (A2)', lens: '50mm', movement: 'تتبّع بطيء', duration: '7ث', lighting: 'Tube 4 أرضي برتقالي', action: 'نقطة زيت بتنزل جوه الفتيل وبتجري لوحدها في مجاري خشب ح4.', audio: 'صوت سائل واضح جدًا' },
-      { id: 'ep6-s3', shotNumber: 3, framing: 'Wall Shadows', lens: '35mm', movement: 'بان', duration: '6ث', lighting: 'شعلة متأرجحة', action: '7 نقط ضوئية على الحيط بترسم شفرة الألوان لكلمة «الصورة».', audio: 'رسالة المعلّم الدافية صافية' },
-      { id: 'ep6-s4', shotNumber: 4, framing: 'Top-Down OMG', lens: '24mm', movement: 'سحب علوي', duration: '9ث', lighting: 'دافي ممتد', action: 'الكاميرا تكشف ميل الترابيزة وإن خط الزيت واصل لحد الحاجز عند المقابل.', audio: 'صمت مذهول + نغمة عميقة' },
-      { id: 'ep6-s5', shotNumber: 5, framing: 'Match Strike Hook', lens: '85mm', movement: 'ثابت', duration: '5ث', lighting: 'شرارة فقط ثم أسود', action: 'عود كبريت بيتشخط في الضلمة ويلمس طرف الفتيل قبل ما يولّع.', audio: 'صوت شخط الكبريت + قطع' },
+      { id: 'ep6-s1', shotNumber: 1, timecode: '00:00 – 00:05', framing: 'Wide Dark', lens: '24mm', movement: 'ثابت', duration: '5ث', cameraZone: 'A1', warmth: 'dark', decorCue: 'السقف الأسود يمتص الضوء · الأعمدة الخيش بلمعة حافة فقط · الأرضية الملوّنة شبه غارقة ضل · عدّاد «3 أيام»', lighting: 'الأوكتا مطفي تمامًا — المصباح العملي النحاسي (2200K) فقط', action: 'القاعة كلها ضلمة دافية إلا جزيرة نور واحدة فوق الترابيزة حوالين قالب الـ7 خانات.', audio: 'صوت قطارة زيت بطيئة وسط السكوت' },
+      { id: 'ep6-s2', shotNumber: 2, timecode: '00:05 – 00:09', framing: 'Macro Drop', lens: '50mm', movement: 'ثابت', duration: '4ث', cameraZone: 'A2', warmth: 'amber', decorCue: 'فتيل الكتان المجدول جوه مجرى خشب ح4 داخل القالب', lighting: 'Tube 4 أرضي برتقالي خافت جدًا يلمّع الزيت', action: 'قطرة زيت زيتون نقي دهبية بتنزل بالراحة جوه فتيل الكتان عشان تنوّر خانة الصانع لوحدها.', audio: 'صوت نقطة زيت صافية قريبة جدًا' },
+      { id: 'ep6-s3', shotNumber: 3, timecode: '00:09 – 00:13', framing: 'Macro Channel Track', lens: '50mm', movement: 'تتبّع بطيء', duration: '4ث', cameraZone: 'A2', warmth: 'amber', decorCue: 'تجويفات الخشب المحفورة من ح4 داخل قالب الـ7 خانات', lighting: 'انعكاس برتقالي يسير مع خط الزيت اللامع', action: 'الزيت بيرفض يقف في خانة واحدة — بيتسحب ويجري لوحده في المجاري المحفورة نحو كل الـ6 خانات التانية.', audio: 'صوت سريان سائل خفيف ومستمر' },
+      { id: 'ep6-s4', shotNumber: 4, timecode: '00:13 – 00:17', framing: 'Wall Cipher Dots', lens: '35mm', movement: 'بان يمين', duration: '4ث', cameraZone: 'A3', warmth: 'amber', decorCue: 'حيط الخشب الأفقي الكامل + السلّم المتكي يمينًا + مصباح الزيت أسفله', lighting: 'تأرجح شعلة المصباح فقط', action: '7 نقط ضوئية مرتّبة على حيط الخشب بأطوال مختلفة ترسم شفرة الألوان والظلال لكلمة «الصورة».', audio: 'رسالة المعلّم الصوتية دافية وصافية لأول مرة' },
+      { id: 'ep6-s5', shotNumber: 5, timecode: '00:17 – 00:21', framing: 'Top-Down Tilt OMG', lens: '24mm', movement: 'سحب علوي', duration: '4ث', cameraZone: 'OH', warmth: 'dark', decorCue: 'الترابيزة كاملة فوق الأرضية الملوّنة ممتدة لحد قاعدة الحاجز المصنفر يسارًا', lighting: 'لمعة ذهبية متواصلة على خط الزيت', action: 'الصدمة البصرية: الكاميرا تسحب لفوق وتكشف إن الترابيزة كلها مايلة مليمترات عشان الزيت يوصل لتحت الحاجز عند المقابل!', audio: 'صمت مذهول + نغمة عميقة هادية' },
+      { id: 'ep6-s6', shotNumber: 6, timecode: '00:21 – 00:24', framing: 'Through Frosted Oil', lens: '50mm', movement: 'ثابت', duration: '3ث', cameraZone: 'A4', warmth: 'amber', decorCue: 'الفاصل السفلي بين الحاجز المصنفر والترابيزة', lighting: 'خيط نور زيت رفيع تحت الحاجز', action: 'نقطة الزيت توصل لحد طرف المقابل — الظل ورا المصنفر يميل لحظة دهشة.', audio: 'تنهيدة خفيفة مسموعة من الناحية التانية' },
+      { id: 'ep6-s7', shotNumber: 7, timecode: '00:24 – 00:27', framing: 'Close-Up Wick Ready', lens: '50mm', movement: 'ثابت', duration: '3ث', cameraZone: 'A2', warmth: 'dark', decorCue: 'طرف الفتيل المبلول زيت على حرف الخشب الخام', lighting: 'نقطة ضوء 2200K واحدة', action: 'إيد الصانع تمسك عود كبريت فوق الفتيل المبلول وبتتردد قبل الفجر.', audio: 'همسة دافية من المعلّم تنتهي بهدوء' },
+      { id: 'ep6-s8', shotNumber: 8, timecode: '00:27 – 00:32', framing: 'Match Strike Hook', lens: '85mm', movement: 'ثابت', duration: '5ث', cameraZone: 'A2', warmth: 'gold', decorCue: 'سواد السقف الأسود التام في الخلفية لتركيز الشرارة', lighting: 'انفجار شرارة فقط ثم قطع فوري للسواد', action: 'شخط عود الكبريت في الضلمة… أول شرارة بتلمس طرف الفتيل قبل ما تولّع — قطع!', audio: 'صوت شخط الكبريت الحاد + قطع مباشر' },
     ],
   },
   {
     id: 'ep7',
-    title: 'ح7 · لوحة اللي هييجي بعدك (الحجر / النهاية)',
-    subtitle: '85 ثانية · 5 كادرات محورية · صباح 4 فبراير 2027',
+    title: 'ح7 · لوحة اللي هييجي بعدك (النهاية)',
+    subtitle: '85 ثانية · 12 كادر كامل (3 فصول) · صباح 4 فبراير 2027',
     sheetImage: GENERATED_ASSETS.storyboardEp7,
-    sheetCaption: 'ستوري بورد الحلقة السابعة والنهاية العاطفية — التحوّل من فجر أزرق بارد لذهب شامل وتكوين البوستر الأيقوني.',
+    sheetCaption: 'ألواح النهاية الكاملة (اللوح A: الكادرات 1–5 + اللوح B: الكادرات 6–11) داخل القاعة المحوّلة من الفجر الأزرق للتوهج الذهبي الشامل.',
+    sheets: [
+      {
+        label: 'اللوح A · الكادرات 1–5 (الاختبار)',
+        subtitle: 'فجر 4 فبراير + الحجر السابع + الظل الميّت للوحة المقابل',
+        src: GENERATED_ASSETS.storyboardEp7,
+      },
+      {
+        label: 'اللوح B · الكادرات 6–11 (التسليم والبوستر)',
+        subtitle: 'تركيب الحجر بالعكس + الموزاييك على الحيط + كف الفراغ التامن',
+        src: GENERATED_ASSETS.storyboardEp7B,
+      },
+    ],
     shots: [
-      { id: 'ep7-s1', shotNumber: 1, framing: 'Dawn Wide', lens: '24mm', movement: 'ثابت', duration: '12ث', lighting: 'أوكتا 120cm (5600K فجر)', action: 'ورقة «اليوم 4 فبراير» + الحجر السابع الخام في إيد الصانع المتشنجة.', audio: 'هواء فجر + نفس عميق' },
-      { id: 'ep7-s2', shotNumber: 2, framing: 'Close-Up Dead Shadow', lens: '35mm', movement: 'ثابت', duration: '13ث', lighting: 'مصباح الزيت العملي فقط', action: 'رفع لوحة المقابل المثالية قدام الشعلة — ظل رمادي ميّت مفيش نور بيعدّي.', audio: 'طقطقة نار + نغمة تشيلو منخفضة' },
-      { id: 'ep7-s3', shotNumber: 3, framing: 'Macro Hands Handoff', lens: '50mm', movement: 'بطيء', duration: '18ث', lighting: 'Tube 2 دافي متصاعد', action: 'الصانع يسلّم الحجر السابع لإيد الشريك اللي يلفّه في تجويف خشب ح4.', audio: 'المعلّم: «عينك تشوف مكان غيرك...»' },
-      { id: 'ep7-s4', shotNumber: 4, framing: 'Wide Back Lift', lens: '24mm', movement: 'سحب خفيف لورا', duration: '17ث', lighting: 'أوكتا ثانوي 90cm (85% ذهب)', action: 'الصانع والشريك يرفعوا القالب سوا ناحية الحيط الفاضي والنور ينفجر.', audio: 'المعلّم: «...فتبان الصورة كلها»' },
-      { id: 'ep7-s5', shotNumber: 5, framing: 'Hero Poster Shot', lens: '35mm', movement: 'تثبيت هادي', duration: '25ث', lighting: 'توهج ذهبي شامل + فجر', action: 'ظل موزاييك ضخم + فراغ ثامن مضيء بتملأه كف يد المقابل من ورا الحاجز.', audio: 'همسة حية: «قطع مختلفة... لوحة واحدة»' },
+      { id: 'ep7-s1', shotNumber: 1, timecode: '00:00 – 00:08', framing: 'Dawn Wide', lens: '24mm', movement: 'ثابت', duration: '8ث', cameraZone: 'A1', warmth: 'cool', decorCue: 'القاعة كاملة في الفجر: السقف الأسود · الأعمدة الخيش · عدّاد الحيط يتكشف «اليوم — الخميس 4 فبراير 2027»', lighting: 'أوكتا 120cm (5600K فجر أزرق) من ورا الشباك', action: 'آخر ورقة بتتشال من على الحيط. القالب مليان 6 خامات باينين متلخبطين وفاضل الخانة السابعة.', audio: 'هواء فجر هادي + نفس عميق' },
+      { id: 'ep7-s2', shotNumber: 2, timecode: '00:08 – 00:13', framing: 'Close-Up Stone Tension', lens: '50mm', movement: 'ثابت', duration: '5ث', cameraZone: 'A2', warmth: 'cool', decorCue: 'الحجر السابع الخام فوق القالب + خامات ح1–ح6 حواليه', lighting: 'أزرق بارد على إيد الصانع المتشنجة', action: 'الصانع ماسك الحجر السابع الخشن بإيدين متوترين ومش قادر يقرّر يحطه لنفسه ولا يسيبه.', audio: 'صمت تقيل ودقات قلب خفيفة' },
+      { id: 'ep7-s3', shotNumber: 3, timecode: '00:13 – 00:18', framing: 'Frosted Slide', lens: '35mm', movement: 'تتبّع أفقى', duration: '5ث', cameraZone: 'A4', warmth: 'split', decorCue: 'الفتحة السفلية تحت الحاجز المصنفر فوق الترابيزة الخشب', lighting: 'Tube 1 بارد خلف المصنفر مقابل الزيت', action: 'من تحت الحاجز المصنفر بتتزحلق لوحة المقابل: كاملة، لامعة، ومصقولة بشكل مثالي.', audio: 'انزلاق خشب ناعم + صوت هادي: «شوفها في النور»' },
+      { id: 'ep7-s4', shotNumber: 4, timecode: '00:18 – 00:25', framing: 'Dead Shadow OMG', lens: '35mm', movement: 'ثابت', duration: '7ث', cameraZone: 'A3', warmth: 'dark', decorCue: 'حيط الخشب الخالي خلف مصباح الزيت يستقبل الظل الرمادي', lighting: 'مصباح الزيت العملي فقط ورا اللوحة اللامعة', action: 'صدمة بصرية: الصانع يرفع لوحة المقابل المثالية قدام الشعلة — ولا شعاع بيعدّي! ظل رمادي مصمت وميّت.', audio: 'طقطقة نار واحدة + نغمة تشيلو منخفضة' },
+      { id: 'ep7-s5', shotNumber: 5, timecode: '00:25 – 00:34', framing: 'Medium Handoff', lens: '35mm', movement: 'ثابت', duration: '9ث', cameraZone: 'A3', warmth: 'warm', decorCue: 'المسافة بين الصانع والشريك جنب العمود الخيش أمام الشباك', lighting: 'الأوكتا الثانوي 90cm يبدأ يرتفع دافي', action: 'الصانع يحط لوحة المقابل بلطف ويفك تشنج إيديه… ويمد الحجر السابع بخطوة هادية لإيد الشريك.', audio: 'المعلّم دافي: «عينك تشوف مكان غيرك...»' },
+      { id: 'ep7-s6', shotNumber: 6, timecode: '00:34 – 00:43', framing: 'Macro Lock-In', lens: '50mm', movement: 'بطيء', duration: '9ث', cameraZone: 'A2', warmth: 'warm', decorCue: 'القالب الخشبي بـ7 خانات كاملة على الترابيزة مع لمعة مصباح الزيت', lighting: 'Tube 2 دافي متصاعد داخل القالب', action: 'إيد الشريك بتلف الحجر السابع بالعكس فينزل في تجويف خشب ح4، وضفيرة الكتان تثبت الذهب والنحاس بتكة واحدة.', audio: 'نقرة حجر على خشب + رنّة نحاس هادية مزدوجة' },
+      { id: 'ep7-s7', shotNumber: 7, timecode: '00:43 – 00:50', framing: 'Dual Lift', lens: '35mm', movement: 'تتبّع صاعد', duration: '7ث', cameraZone: 'A1', warmth: 'gold', decorCue: 'الصانع والشريك واقفين جنب بعض بين العمودين الخيش قدام الحيط والشباك', lighting: 'تحوّل كامل من فجر أزرق إلى 2900K ذهب', action: 'الصانع والشريك يمسكوا القالب بإيدين متقابلتين ويدفعوه ناحية الحيط الفاضي ناحية الآخرين.', audio: 'المعلّم يكمّل: «...فتبان الصورة كلها»' },
+      { id: 'ep7-s8', shotNumber: 8, timecode: '00:50 – 00:58', framing: 'Wide Reveal OMG', lens: '24mm', movement: 'سحب خفيف لورا', duration: '8ث', cameraZone: 'A1', warmth: 'gold', decorCue: 'القاعة كلها مشتعلة ذهب: الأرضية الملوّنة + الأعمدة الخيش + حيط الخشب مكسو بظل موزاييك ملوّن ضخم', lighting: 'الأوكتا الثانوي 90cm (85%) + شعلة الزيت', action: 'انقلاب المنظور كله: الـ7 «غلطات» بتسقط ظل زجاجي ملوّن ضخم ينوّر الورشة كلها بشعار «قطع مختلفة... لوحة واحدة».', audio: 'موسيقى دافية تتصاعد بهدوء + نفس مذهول' },
+      { id: 'ep7-s9', shotNumber: 9, timecode: '00:58 – 01:05', framing: 'Macro Engraved Bevel', lens: '85mm', movement: 'ثابت', duration: '7ث', cameraZone: 'A2', warmth: 'gold', decorCue: 'حافة الحجر السابع والخشب الخام المضغوط في لمعة الزيت', lighting: 'إضاءة دافية مائلة تكشف الحفر العكسي', action: 'كلوز على السطر المحفور بالعكس تحت الحجر (يتقري بس للي واقف قصادك): «دي مش لوحتك... دي لوحة اللي هييجي بعدك. 4 فبراير».', audio: 'سكوت موسيقي لحظة القراءة + دقات قلب هادية' },
+      { id: 'ep7-s10', shotNumber: 10, timecode: '01:05 – 01:12', framing: 'Empty Eighth Slot', lens: '35mm', movement: 'ثابت', duration: '7ث', cameraZone: 'A1', warmth: 'gold', decorCue: 'وسط ظل الموزاييك على حيط الخشب فوق الترابيزة', lighting: 'فجوة ضوئية بيضاوية صافية في قلب الجدار الملوّن', action: 'في نص الظل الملوّن الضخم على الحيط، في خانة تامنة فاضية تمامًا على قد كف بني آدم.', audio: 'همس رياح الفجر وسكون مترقّب' },
+      { id: 'ep7-s11', shotNumber: 11, timecode: '01:12 – 01:22', framing: 'Emotional Hand Fill', lens: '35mm', movement: 'تثبيت هادي', duration: '10ث', cameraZone: 'A1', warmth: 'gold', decorCue: 'المقابل يخرج من ورا الحاجز المصنفر يسارًا ويرفع كفه جوه الشعاع فوق الأرضية الملوّنة', lighting: 'توهج ذهبي شامل + بقايا فجر أزرق في الزوايا', action: 'المقابل يطلع بهدوء من ورا الحاجز ويسند كفه العاري جوه شعاع الضوء ليملى الفراغ التامن بظله.', audio: 'صمت إنساني نقي + همسة حية: «قطع مختلفة... لوحة واحدة»' },
+      { id: 'ep7-s12', shotNumber: 12, timecode: '01:22 – 01:25', framing: 'Poster Title Lock', lens: '35mm', movement: 'تلاشي هادي', duration: '3ث', cameraZone: 'A1', warmth: 'gold', decorCue: 'الظل الملوّن الكامل مع الصانع والشريك وكف المقابل ثم التلاشي', lighting: 'تلاشي تدريجي إلى خلفية كحلي عميقة', action: 'اللقطة الأيقونية تثبت ثانيتين ثم يظهر: «MOZAIK · صباح الخميس 4 فبراير 2027».', audio: 'رنّة نحاس دافية تتلاشى في الفجر' },
     ],
   },
   {
     id: '7leaders',
     title: 'خاص · 7 قادة (التمريرة الصامتة)',
-    subtitle: '65 ثانية · 5 كادرات متتابعة · 23 يناير 2027',
+    subtitle: '65 ثانية · 10 كادرات كاملة · 23 يناير 2027',
     sheetImage: GENERATED_ASSETS.storyboard7Leaders,
-    sheetCaption: 'ستوري بورد فيديو الـ7 قادة — صف واحد قدام حيط الخشب وتمريرة صامتة بدون توقيع شخصي.',
+    sheetCaption: 'ستوري بورد فيديو الـ7 قادة — صف واحد قدام حيط الخشب داخل القاعة الجديدة (الضوء يتنقل مع القطعة من قائد لقائد).',
+    sheets: [
+      {
+        label: 'اللوح المصوّر · التمريرة الصامتة',
+        subtitle: 'كادرات صف القادة قدام حيط الخشب والانتقال الضوئي',
+        src: GENERATED_ASSETS.storyboard7Leaders,
+      },
+    ],
     shots: [
-      { id: '7l-s1', shotNumber: 1, framing: 'Spot Follow', lens: '50mm', movement: 'سلايدر بطيء', duration: '8ث', lighting: 'سبوت دافي على القائد 1', action: 'القائد 1 يثني حلقة ذهب مفتوحة ويمد إيده في الضلمة.', audio: 'صوت زردية خافتة + نفس' },
-      { id: '7l-s2', shotNumber: 2, framing: 'Close Hands', lens: '50mm', movement: 'سلايدر متابع', duration: '8ث', lighting: 'انتقال الضوء للقائد 2', action: 'القائد 2 يلمّع ضهر القطعة الفضية عشان تعكس الضوء للي بعده.', audio: 'حفيف قماش تلميع ناعم' },
-      { id: '7l-s3', shotNumber: 3, framing: 'Macro Join', lens: '50mm', movement: 'ثابت', duration: '8ث', lighting: 'Tube 2 دافي تحت الترابيزة', action: 'قائد النحاس وقائد الخشب يثبّتوا المسمار جوه المجرى عشان يسكت الرنّة.', audio: 'رجّة معدنية ← سكوت وثبات' },
-      { id: '7l-s4', shotNumber: 4, framing: 'Slow Macro', lens: '85mm', movement: 'ثابت', duration: '20ث', lighting: 'Tube 4 عنبر خفيف', action: 'جدل فتيل الكتان وصب قطرات الزيت ببطء بدون إشعال.', audio: 'قطرات زيت قريبة جدًا' },
-      { id: '7l-s5', shotNumber: 5, framing: 'Wide Pull-Back', lens: '24mm', movement: 'رجوع بطيء', duration: '21ث', lighting: 'شعلة عملية + أوكتا 90cm', action: 'إشعال الشعلة ورجوع الـ7 قادة خطوتين لورا لترك الظل يملى الحيط.', audio: '«المهمة عمرها ما كانت على إيد واحدة»' },
+      { id: '7l-s1', shotNumber: 1, timecode: '00:00 – 00:04', framing: 'Dark Establishing', lens: '24mm', movement: 'ثابت', duration: '4ث', cameraZone: 'A1', warmth: 'dark', decorCue: 'الترابيزة الطويلة قدام حيط الخشب الأفقي + السقف الأسود + الأعمدة الخيش غارقة ضلمة', lighting: 'ضلمة شبه كاملة + توهج خافت على الحيط', action: 'افتتاحية صامتة للحيط الفاضي والترابيزة الطويلة قبل ما أول قائد يظهر.', audio: 'صمت وهواء القاعة فقط' },
+      { id: '7l-s2', shotNumber: 2, timecode: '00:04 – 00:08', framing: 'Spot Follow · Lead 1', lens: '50mm', movement: 'سلايدر بطيء', duration: '4ث', cameraZone: 'SL', warmth: 'gold', decorCue: 'حيط الخشب الأفقي خلف القائد 1 (ملابس غامقة + لمسة ذهب)', lighting: 'سبوت Tube 3 عمودي على القائد 1 فقط', action: 'القائد 1 (ذهب) يثني سلك ذهب على شكل حلقة مفتوحة — يرفض يقفلها — ويمد إيده ناحية الضلمة.', audio: 'زردية خافتة + نفس واحد هادي' },
+      { id: '7l-s3', shotNumber: 3, timecode: '00:08 – 00:16', framing: 'Close Hands · Lead 2', lens: '50mm', movement: 'سلايدر متابع', duration: '8ث', cameraZone: 'SL', warmth: 'cool', decorCue: 'نفس حيط الخشب خلف الترابيزة الطويلة (توحيد الخلفية)', lighting: 'الضوء يسيب القائد 1 وينتقل للقائد 2', action: 'القائد 2 (فضة) ياخد الحلقة المفتوحة ويلمّع ضهرها بس عشان تعكس الضوء للي بعده وعينه على إيد زميله.', audio: 'حفيف قماش تلميع ناعم بدون موسيقى' },
+      { id: '7l-s4', shotNumber: 4, timecode: '00:16 – 00:21', framing: 'Medium Join · Lead 3', lens: '50mm', movement: 'سلايدر', duration: '5ث', cameraZone: 'SL', warmth: 'amber', decorCue: 'وسط حيط الخشب أمام عمود الخيش الخلفي', lighting: 'انتقال عنبر دافي لقرص النحاس', action: 'القائد 3 (نحاس) يركّب مسمار/قرص صغير بيهتز ويترج ومحتاج حد يسنده.', audio: 'رجّة معدنية متقطعة ومزعجة' },
+      { id: '7l-s5', shotNumber: 5, timecode: '00:21 – 00:26', framing: 'Macro Stabilize · Lead 4', lens: '50mm', movement: 'ثابت', duration: '5ث', cameraZone: 'A2', warmth: 'warm', decorCue: 'سطح الترابيزة الطويلة الخام أمام الحيط', lighting: 'Tube 2 دافي تحت الحافة يبرز تلاحم الخشب والنحاس', action: 'القائد 4 (خشب) يدخل تحت إيد القائد 3 فورًا بساند خشب يثبّته ويسكت الاهتزاز.', audio: 'سكوت الاهتزاز فورًا لنغمة دافية ثابتة' },
+      { id: '7l-s6', shotNumber: 6, timecode: '00:26 – 00:34', framing: 'Close Carve & Braid · Lead 5', lens: '50mm', movement: 'سلايدر', duration: '8ث', cameraZone: 'SL', warmth: 'warm', decorCue: 'الحيط الخشب الخالي يبدأ يجمع دفء خافت', lighting: 'سبوت دافي يتنقل من إيد لإيد', action: 'القائد 4 يحفر مجرى صغير لقائد 5 (كتان) اللي يلف الفتيل المجدول ويثبته ويميل به ناحية القائد 6.', audio: 'صوت إزميل ناعم + شد خيط كتان' },
+      { id: '7l-s7', shotNumber: 7, timecode: '00:34 – 00:44', framing: 'Slow Macro Pour · Lead 6', lens: '85mm', movement: 'ثابت', duration: '10ث', cameraZone: 'A2', warmth: 'amber', decorCue: 'القطعة المشتركة قدام مصباح الزيت النحاسي', lighting: 'Tube 4 عنبر خفيف يلمّع قطرات الزيت', action: 'القائد 6 (زيت) يصب قطرات زيت ببطء لحد ما الفتيل يشرب كويس — بدون ما يولّع — ويخطو لورا.', audio: 'قطرات زيت قريبة جدًا وسط سكون مترقّب' },
+      { id: '7l-s8', shotNumber: 8, timecode: '00:44 – 00:50', framing: 'Spark Ignition · Lead 7', lens: '50mm', movement: 'ثابت', duration: '6ث', cameraZone: 'A2', warmth: 'gold', decorCue: 'منتصف الأرضية الملوّنة قدام الحيط الفاضي', lighting: 'شرارة حقيقية تولّع الفتيل + ارتفاع الأوكتا 90cm', action: 'القائد 7 (حجر) يحط القطعة المشتركة في النص على الأرض ويضرب الشرارة لتولّع الشعلة.', audio: 'صوت شرارة حادة + هواء النار تقوم' },
+      { id: '7l-s9', shotNumber: 9, timecode: '00:50 – 00:56', framing: 'Wide Step-Back OMG', lens: '24mm', movement: 'رجوع بطيء', duration: '6ث', cameraZone: 'A1', warmth: 'gold', decorCue: 'القاعة كلها: الأعمدة الخيش · السقف الأسود · حيط الخشب الفاضي', lighting: 'الشعلة الوحيدة تفرش ظلها على الحيط', action: 'وفي نفس اللحظة كل الـ7 قادة بيرجعوا خطوتين لورا بره الكادر — مفيش قائد بياخد الصورة لنفسه!', audio: 'وتر دافي يفتح مع انسحاب الخطوات' },
+      { id: '7l-s10', shotNumber: 10, timecode: '00:56 – 01:05', framing: 'Shadow Wall Hero', lens: '24mm', movement: 'تثبيت', duration: '9ث', cameraZone: 'A1', warmth: 'gold', decorCue: 'حيط الخشب الفاضي بالكامل مضاء بشعلة واحدة + الأرضية الملوّنة', lighting: 'نور الشعلة + توهج 2700K على الظل', action: 'الكادر فاضي من البشر، مليان بس بنور الشعلة بترسم ظل «MOZAIK — 7 مهارات... مهمة واحدة · 4 فبراير».', audio: 'المعلّم: «المهمة عمرها ما كانت على إيد واحدة»' },
     ],
   },
   {
     id: '20leaders',
     title: 'خاص · 20 ليدر (كرسي مش ليك)',
-    subtitle: '65 ثانية · 5 كادرات متصاعدة · 30 يناير 2027',
+    subtitle: '65 ثانية · 9 كادرات كاملة · 30 يناير 2027',
     sheetImage: GENERATED_ASSETS.storyboard20Leaders,
-    sheetCaption: 'ستوري بورد فيديو الـ20 ليدر — تجسيد عملي لفيليبي 2:4 يتصور بكاميرا علوية في ساعة واحدة.',
+    sheetCaption: 'ستوري بورد فيديو الـ20 ليدر — تجسيد عملي لفيليبي 2:4 فوق الأرضية الملوّنة وتحت السقف الأسود وبين الأعمدة الملفوفة خيش.',
+    sheets: [
+      {
+        label: 'اللوح المصوّر · كرسي مش ليك',
+        subtitle: 'من ضلمة الـ20 كرسي الفاضية حتى حلقة النور العلوية الكاملة',
+        src: GENERATED_ASSETS.storyboard20Leaders,
+      },
+    ],
     shots: [
-      { id: '20l-s1', shotNumber: 1, framing: 'Wide Dark', lens: '24mm', movement: 'ثابت', duration: '9ث', lighting: 'فجر أزرق خافت جدًا', action: '20 كرسي فاضي حوالين الترابيزة الدائرية فوق الأرضية الملوّنة.', audio: 'خطوات متفرقة + سحب كراسي' },
-      { id: '20l-s2', shotNumber: 2, framing: 'Low Gimbal', lens: '35mm', movement: 'حركة دائرية', duration: '11ث', lighting: 'شبه ضلمة', action: 'أيادي الليدرز تمسح كرسي الجار وترتب أدواته جنبه.', audio: 'تكة فتح أول مصباح' },
-      { id: '20l-s3', shotNumber: 3, framing: 'Close Action', lens: '50mm', movement: 'قطع سريع', duration: '15ث', lighting: 'مصابيح 2700K بتفتح', action: 'كل إيد تلف كشاف المكتب 90° بعيد عنها نحو ترابيزة الجار.', audio: 'إيقاع تكات المصابيح المتسارع' },
-      { id: '20l-s4', shotNumber: 4, framing: 'Rising Crane', lens: '24mm', movement: 'ارتفاع عمودي', duration: '13ث', lighting: 'مخاريط نور متداخلة', action: 'كل ليدر منوّر بنور جاره مش بنور مصباحه.', audio: 'تصاعد موسيقي ناعم' },
-      { id: '20l-s5', shotNumber: 5, framing: 'Top-Down Hero', lens: '16–24mm', movement: 'تثبيت علوي', duration: '17ث', lighting: '20 مصباح ذهبي مكتمل', action: 'حلقة نور ذهبية مقفولة بدون سنتيمتر واحد في الضلمة.', audio: 'الآية همسًا (فيليبي 2:4)' },
+      { id: '20l-s1', shotNumber: 1, timecode: '00:00 – 00:09', framing: 'Wide Dark Chairs', lens: '24mm', movement: 'ثابت', duration: '9ث', cameraZone: 'A1', warmth: 'cool', decorCue: 'وسط القاعة فوق الأرضية الملوّنة · الأعمدة الملفوفة خيش محيطة بالدايرة · السقف الأسود', lighting: 'أوكتا مطفي + ضوء فجر أزرق خافت جدًا', action: '20 كرسي خشب فاضي حوالين ترابيزة دائرية مقفولة. سطر هادي: «20 مكان · 20 مهارة».', audio: 'خطوات منتظمة متفرقة + تكة سحب كراسي' },
+      { id: '20l-s2', shotNumber: 2, timecode: '00:09 – 00:14', framing: 'Low Gimbal Hands', lens: '35mm', movement: 'حركة دائرية', duration: '5ث', cameraZone: 'SL', warmth: 'dark', decorCue: 'المفرش الخام على الترابيزة الدائرية + أدوات كشفية (بوصلة، حبل، فرشاة، عدسة)', lighting: 'شبه ضلمة مع لمعة خافتة على المعدن', action: 'كاميرا منخفضة بتمر جنب أيادي الليدرز: كل واحد قدامه كشافه مطفي وأداتين.', audio: 'سكون هادي وتنفس متجمّع' },
+      { id: '20l-s3', shotNumber: 3, timecode: '00:14 – 00:20', framing: 'Neighbor Chair Prep', lens: '35mm', movement: 'تتبّع ناعم', duration: '6ث', cameraZone: 'A3', warmth: 'warm', decorCue: 'كراسي الخشب البسيطة جنب الأعمدة الخيش والأرضية الملوّنة', lighting: 'تكة فتح أول مصباح 2700K دافي', action: 'الكل يبص لحظة على مكانه… ثم كل ليدر يمسح كرسي اللي جنبه ويرتّب الأداة اللي زميله بيحبها.', audio: 'تكة فتح أول كشاف + حفيف مسح الكرسي' },
+      { id: '20l-s4', shotNumber: 4, timecode: '00:20 – 00:27', framing: 'Close Tools Exchange', lens: '50mm', movement: 'قطع سريع', duration: '7ث', cameraZone: 'A2', warmth: 'warm', decorCue: 'سطح الترابيزة الدائرية بمفرش الكتان الخام', lighting: 'بدء تداخل بقع نور 2700K', action: 'إيد تسلّم بوصلة، تانية ترتّب حبل، تالتة تمسح عدسة… كل واحد يجهّز مكان غيره.', audio: 'إيقاع تكات المصابيح المتتالية يبدأ' },
+      { id: '20l-s5', shotNumber: 5, timecode: '00:27 – 00:35', framing: '90° Lamp Turn OMG', lens: '50mm', movement: 'قطع متزامن', duration: '8ث', cameraZone: 'A2', warmth: 'gold', decorCue: '20 مصباح مكتب موحّد فوق المشتركين المخفيين تحت المفرش', lighting: 'قفزة إضاءة مع كل لفة كشاف 90°', action: 'كل ليدر بيلف كشافه 90° بعيد عن نفسه ويوجهه نحو ترابيزة زميله — ويسيب مكانه في الضل.', audio: 'تكات المصابيح تتسارع (تك… تك… تك…) بنغمة دافية' },
+      { id: '20l-s6', shotNumber: 6, timecode: '00:35 – 00:42', framing: 'Rising Crane', lens: '24mm', movement: 'ارتفاع عمودي', duration: '7ث', cameraZone: 'OH', warmth: 'gold', decorCue: 'الأرضية الملوّنة بتبان تحت الدايرة + الأعمدة الخيش الأربعة بتحيط بالمشهد', lighting: '20 مخروط نور دافي يتوسع', action: 'الكاميرا ترتفع ببطء والمصابيح بتفتح بالتدريج — مفيش كرسي واحد في الدايرة بيفضل ضلمة!', audio: 'تصاعد موسيقي ناعم بدون كلام مفهوم' },
+      { id: '20l-s7', shotNumber: 7, timecode: '00:42 – 00:48', framing: 'Mid-Overhead Crossbeams', lens: '24mm', movement: 'دوران خفيف', duration: '6ث', cameraZone: 'OH', warmth: 'gold', decorCue: 'تكامل الدائرة فوق البقع الحمراء والصفراء والخضراء في أرضية القاعة', lighting: 'كل ليدر مضاء بضوءين جايين من جيرانه', action: 'لقطة واضحة تكشف إن كل ليدر قاعد براحته جوه ضوئين جايين له من زمايله — مش من مصباحه هو.', audio: 'همهمات امتنان دافية وخافتة' },
+      { id: '20l-s8', shotNumber: 8, timecode: '00:48 – 00:58', framing: 'Top-Down Hero Ring', lens: '16–24mm', movement: 'تثبيت علوي', duration: '10ث', cameraZone: 'OH', warmth: 'gold', decorCue: 'دايرة مضيئة كاملة في مركز القاعة المحوّلة فوق الأرضية الملوّنة', lighting: '20 مصباح ذهبي مكتمل — صفر ضلمة', action: 'الكادر العلوي الكامل يثبت: 20 مخروط نور ذهبي متداخلين بيعملوا دايرة كاملة مضيئة حول الترابيزة كلها.', audio: 'الآية همسًا بهدوء: «لا تنظروا كل واحد إلى ما هو لنفسه...»' },
+      { id: '20l-s9', shotNumber: 9, timecode: '00:58 – 01:05', framing: 'Title Fade Over Ring', lens: '16–24mm', movement: 'تلاشي هادي', duration: '7ث', cameraZone: 'OH', warmth: 'gold', decorCue: 'نفس الحلقة المضيئة الكاملة من الأعلى مع السطر الختامي', lighting: 'توهج ذهبي هادي يتلاشى ببطء', action: 'سطر رفيع يظهر فوق الدايرة: «لما كل واحد ينوّر لغيره… مفيش مكان بيفضل ضلمة · MOZAIK · 4 فبراير 2027».', audio: 'قفل موسيقي هادي دافي يتلاشى' },
     ],
   },
 ];
@@ -1146,13 +1276,13 @@ export function buildFullMarkdownExport(): string {
   });
   lines.push('');
 
-  lines.push('## 6. الستوري بورد وقوائم الكادرات لكل فيديو');
+  lines.push('## 6. الستوري بورد وقوائم الكادرات الكاملة لكل فيديو');
   ALL_STORYBOARDS.forEach((sb) => {
     lines.push(`### ${sb.title} (${sb.subtitle})`);
-    lines.push('| كادر | التأطير | العدسة | الحركة | المدة | الإضاءة | الفعل | الصوت |');
-    lines.push('| --- | --- | --- | --- | --- | --- | --- | --- |');
+    lines.push('| كادر | التوقيت | التأطير | الزاوية والعدسة | المدة | الديكور الظاهر في الكادر | الإضاءة | الفعل | الصوت |');
+    lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
     sb.shots.forEach((sh) => {
-      lines.push(`| ${sh.shotNumber} | ${sh.framing} | ${sh.lens} | ${sh.movement} | ${sh.duration} | ${sh.lighting} | ${sh.action} | ${sh.audio} |`);
+      lines.push(`| ${sh.shotNumber} | ${sh.timecode} | ${sh.framing} | ${sh.cameraZone} · ${sh.lens} (${sh.movement}) | ${sh.duration} | ${sh.decorCue} | ${sh.lighting} | ${sh.action} | ${sh.audio} |`);
     });
     lines.push('');
   });
