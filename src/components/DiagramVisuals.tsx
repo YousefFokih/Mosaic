@@ -17,10 +17,10 @@ export const HeroFrameVisual: React.FC = () => {
   const innerR = 72;
 
   return (
-    <div className="relative flex items-center justify-center w-full h-full min-h-[340px] rounded-sm bg-[#faf8eb] border border-[#cfcaaa] p-6 overflow-hidden">
+    <div className="relative flex items-center justify-center w-full h-full min-h-[260px] sm:min-h-[320px] lg:min-h-[340px] rounded-sm bg-[#faf8eb] border border-[#cfcaaa] p-4 sm:p-6 overflow-hidden">
       <svg
         viewBox="0 0 440 440"
-        className="w-full max-w-[380px] h-auto"
+        className="w-full max-w-[320px] sm:max-w-[380px] h-auto"
         role="img"
         aria-label="رسم هندسي لقالب الخامات السبعة حول الخانة الثامنة المضيئة"
       >
@@ -91,13 +91,17 @@ export const HeroFrameVisual: React.FC = () => {
 
 export const WorkshopFloorplanSvg: React.FC = () => {
   return (
-    <div className="rounded-sm bg-[#faf8eb] border border-[#cfcaaa] p-5 print-surface">
-      <svg
-        viewBox="0 0 760 380"
-        className="w-full h-auto"
-        role="img"
-        aria-label="مخطط الورشة الهندسي وزوايا الكاميرا الأربع"
-      >
+    <div className="rounded-sm bg-[#faf8eb] border border-[#cfcaaa] p-3 sm:p-5 print-surface space-y-2">
+      <div className="text-[11px] text-[#435375] sm:hidden no-print">
+        اسحب المخطط أفقيًا لقراءة تفاصيل الزوايا بوضوح
+      </div>
+      <div className="overflow-x-auto scroll-subtle">
+        <svg
+          viewBox="0 0 760 380"
+          className="w-full min-w-[540px] sm:min-w-0 h-auto block"
+          role="img"
+          aria-label="مخطط الورشة الهندسي وزوايا الكاميرا الأربع"
+        >
         <defs>
           <linearGradient id="lampAxisPaper" x1="0%" y1="50%" x2="100%" y2="50%">
             <stop offset="0%" stopColor="#890304" stopOpacity="0.16" />
@@ -210,6 +214,7 @@ export const WorkshopFloorplanSvg: React.FC = () => {
           </text>
         </g>
       </svg>
+      </div>
     </div>
   );
 };
@@ -238,10 +243,10 @@ export const TwentyLeadersRingSvg: React.FC = () => {
   });
 
   return (
-    <div className="rounded-sm bg-[#faf8eb] border border-[#cfcaaa] p-5 flex flex-col items-center justify-center print-surface">
+    <div className="rounded-sm bg-[#faf8eb] border border-[#cfcaaa] p-4 sm:p-5 flex flex-col items-center justify-center print-surface">
       <svg
         viewBox="0 0 400 400"
-        className="w-full max-w-[340px] h-auto"
+        className="w-full max-w-[290px] sm:max-w-[340px] h-auto"
         role="img"
         aria-label="مخطط علوي لـ20 ليدر يوجّه كل واحد مصباحه لترابيزة جاره فتتكون حلقة نور متصلة"
       >
@@ -292,7 +297,7 @@ export const TwentyLeadersRingSvg: React.FC = () => {
 
 export const IconicPosterSvg: React.FC = () => {
   return (
-    <div className="relative rounded-sm overflow-hidden border border-[#cfcaaa] bg-[#00113a] p-0 shadow-lg max-w-[380px] mx-auto w-full">
+    <div className="relative rounded-sm overflow-hidden border border-[#cfcaaa] bg-[#00113a] p-0 shadow-lg max-w-[300px] sm:max-w-[380px] mx-auto w-full">
       <svg
         viewBox="0 0 380 540"
         className="w-full h-auto block"

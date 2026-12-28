@@ -31,15 +31,33 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
+    min-height: 100dvh;
+    overflow-x: clip;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   ::selection {
     background-color: rgba(137, 3, 4, 0.18);
     color: #00113a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
@@ -51,7 +69,13 @@
   text-wrap: balance;
 }
 
-/* Custom subtle scrollbars matching light parchment canvas */
+/* Cross-browser subtle scrollbars (Windows Edge/Chrome/Firefox, macOS, iOS, Android) */
+.scroll-subtle {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #b6b08d #e8e5c3;
+}
+
 .scroll-subtle::-webkit-scrollbar {
   height: 6px;
   width: 6px;

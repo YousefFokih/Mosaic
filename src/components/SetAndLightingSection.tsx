@@ -17,12 +17,12 @@ export const SetAndLightingSection: React.FC = () => {
   return (
     <div className="space-y-12">
       {/* View Mode Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#cfcaaa] pb-5 no-print">
-        <div className="flex items-center gap-1 bg-[#e8e5c3] border border-[#cfcaaa] p-1 rounded-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#cfcaaa] pb-5 no-print">
+        <div className="flex flex-wrap items-center gap-1 bg-[#e8e5c3] border border-[#cfcaaa] p-1 rounded-sm max-w-full">
           <button
             type="button"
             onClick={() => setViewMode('compare')}
-            className={`px-3.5 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`min-h-[38px] sm:min-h-0 px-3 sm:px-3.5 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               viewMode === 'compare'
                 ? 'bg-[#890304] text-[#f8f2bf] font-semibold'
                 : 'text-[#002263] hover:text-[#00113a]'
@@ -33,7 +33,7 @@ export const SetAndLightingSection: React.FC = () => {
           <button
             type="button"
             onClick={() => setViewMode('transformed')}
-            className={`px-3.5 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`min-h-[38px] sm:min-h-0 px-3 sm:px-3.5 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               viewMode === 'transformed'
                 ? 'bg-[#890304] text-[#f8f2bf] font-semibold'
                 : 'text-[#002263] hover:text-[#00113a]'
@@ -44,7 +44,7 @@ export const SetAndLightingSection: React.FC = () => {
           <button
             type="button"
             onClick={() => setViewMode('lighting')}
-            className={`px-3.5 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`min-h-[38px] sm:min-h-0 px-3 sm:px-3.5 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               viewMode === 'lighting'
                 ? 'bg-[#890304] text-[#f8f2bf] font-semibold'
                 : 'text-[#002263] hover:text-[#00113a]'
@@ -293,9 +293,14 @@ export const SetAndLightingSection: React.FC = () => {
 
       {/* Detailed Lighting Fixtures Table */}
       <div className="space-y-4 border-t border-[#cfcaaa] pt-8">
-        <h3 className="text-base font-semibold text-[#00113a]">
-          جدول توزيع الإضاءة الكامل (الأوكتا + الـ4 Tubes + العملي)
-        </h3>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="text-base font-semibold text-[#00113a]">
+            جدول توزيع الإضاءة الكامل (الأوكتا + الـ4 Tubes + العملي)
+          </h3>
+          <span className="text-[11px] text-[#435375] lg:hidden no-print">
+            اسحب الجدول أفقيًا لعرض باقي الأعمدة
+          </span>
+        </div>
         <div className="overflow-x-auto scroll-subtle border border-[#cfcaaa] rounded-sm">
           <table className="w-full text-right text-sm border-collapse min-w-[820px]">
             <thead>
@@ -340,30 +345,32 @@ export const SetAndLightingSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Lightbox Modal for full-size crew inspection */}
+      {/* Lightbox Modal for full-size crew inspection (safe-area aware) */}
       {lightboxImage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-8 no-print"
+          className="fixed inset-0 z-50 h-[100dvh] overflow-y-auto flex items-center justify-center bg-black/92 p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] no-print"
           role="dialog"
           aria-modal="true"
           onClick={() => setLightboxImage(null)}
         >
-          <div className="relative max-w-5xl w-full space-y-3" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              onClick={() => setLightboxImage(null)}
-              aria-label="إغلاق الصورة"
-              className="absolute -top-10 left-0 text-[#e8e5c3] hover:text-white inline-flex items-center gap-1.5 text-xs cursor-pointer"
-            >
-              <span>إغلاق</span>
-              <X className="w-4 h-4" />
-            </button>
+          <div className="max-w-5xl w-full flex flex-col gap-3 my-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-xs sm:text-sm text-[#f8f2bf] truncate">{lightboxImage.caption}</p>
+              <button
+                type="button"
+                onClick={() => setLightboxImage(null)}
+                aria-label="إغلاق الصورة"
+                className="min-h-[38px] px-3 bg-white/10 hover:bg-[#890304] text-[#f8f2bf] rounded-sm inline-flex items-center gap-1.5 text-xs shrink-0 transition-colors cursor-pointer"
+              >
+                <span>إغلاق</span>
+                <X className="w-4 h-4" />
+              </button>
+            </div>
             <img
               src={lightboxImage.src}
               alt={lightboxImage.caption}
-              className="w-full max-h-[78vh] object-contain rounded-sm border border-[#b6b08d]"
+              className="w-full max-h-[72dvh] object-contain rounded-sm border border-[#b6b08d] bg-black"
             />
-            <p className="text-xs sm:text-sm text-[#e8e5c3] text-center">{lightboxImage.caption}</p>
           </div>
         </div>
       )}

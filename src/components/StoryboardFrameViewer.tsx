@@ -106,7 +106,9 @@ export const InteractiveStoryboardSheet: React.FC<InteractiveStoryboardSheetProp
                 type="button"
                 onClick={() => onOpenPanel(idx)}
                 className={`${
-                  compactButtons ? 'min-w-[26px] h-[26px] text-[11px]' : 'min-w-[28px] h-[28px] text-xs'
+                  compactButtons
+                    ? 'min-w-[34px] h-[34px] sm:min-w-[26px] sm:h-[26px] text-xs sm:text-[11px]'
+                    : 'min-w-[34px] h-[34px] sm:min-w-[28px] sm:h-[28px] text-xs'
                 } px-1.5 font-mono rounded-[2px] border border-[#b6b08d] bg-[#faf8eb] text-[#00113a] hover:bg-[#890304] hover:border-[#890304] hover:text-[#f8f2bf] transition-colors cursor-pointer tabular-nums`}
               >
                 {panel.panelNumber}
@@ -191,13 +193,13 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/94 p-4 sm:p-6 no-print"
+      className="fixed inset-0 z-50 h-[100dvh] overflow-y-auto flex flex-col items-center justify-center bg-black/94 p-3 sm:p-6 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] no-print"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-6xl flex flex-col gap-3 max-h-full"
+        className="w-full max-w-6xl flex flex-col gap-3 my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar: Mode toggle + Close */}
@@ -255,9 +257,9 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
         </div>
 
         {/* Main Image Stage */}
-        <div className="relative flex items-center justify-center min-h-[300px] max-h-[72vh] w-full">
+        <div className="relative flex items-center justify-center min-h-[220px] sm:min-h-[300px] max-h-[70dvh] lg:max-h-[72dvh] w-full">
           {isSinglePanel && currentPanel ? (
-            <div className="w-full h-[68vh] sm:h-[72vh] flex items-center justify-center">
+            <div className="w-full h-[52dvh] sm:h-[64dvh] lg:h-[72dvh] flex items-center justify-center">
               <svg
                 viewBox={`${vx} ${vy} ${vw} ${vh}`}
                 className="max-w-full max-h-full w-auto h-full rounded-sm border border-[#b6b08d]/60 bg-[#0d0e12] shadow-2xl"
@@ -278,7 +280,7 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
             <img
               src={state.src}
               alt={state.title}
-              className="w-full max-h-[72vh] object-contain rounded-sm bg-[#f6f4ef] border border-[#b6b08d]"
+              className="w-full max-h-[68dvh] lg:max-h-[72dvh] object-contain rounded-sm bg-[#f6f4ef] border border-[#b6b08d]"
             />
           )}
 

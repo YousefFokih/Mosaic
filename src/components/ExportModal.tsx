@@ -48,14 +48,14 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, onNot
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#00113a]/60 backdrop-blur-[2px] p-4 no-print"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#00113a]/60 backdrop-blur-[2px] p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] no-print"
       role="dialog"
       aria-modal="true"
       aria-labelledby="export-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-[#faf8eb] border border-[#b6b08d] rounded-sm p-6 space-y-5 shadow-xl"
+        className="w-full max-w-md max-h-[90dvh] overflow-y-auto scroll-subtle bg-[#faf8eb] border border-[#b6b08d] rounded-sm p-5 sm:p-6 space-y-5 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-[#cfcaaa] pb-4">
@@ -71,7 +71,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, onNot
             type="button"
             onClick={onClose}
             aria-label="إغلاق النافذة"
-            className="p-1.5 text-[#435375] hover:text-[#00113a] transition-colors cursor-pointer"
+            className="min-w-[36px] min-h-[36px] flex items-center justify-center text-[#435375] hover:text-[#00113a] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -81,7 +81,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, onNot
           <button
             type="button"
             onClick={handleDownloadMarkdown}
-            className="w-full flex items-center justify-between gap-3 px-4 py-3 bg-[#890304] text-[#f8f2bf] font-semibold text-sm rounded-sm hover:bg-[#6d0203] transition-colors cursor-pointer"
+            className="w-full min-h-[44px] flex items-center justify-between gap-3 px-4 py-3 bg-[#890304] text-[#f8f2bf] font-semibold text-sm rounded-sm hover:bg-[#6d0203] transition-colors cursor-pointer"
           >
             <span>تحميل ملف Markdown منظم (.md)</span>
             <Download className="w-4 h-4 shrink-0" />
@@ -90,7 +90,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, onNot
           <button
             type="button"
             onClick={handlePrint}
-            className="w-full flex items-center justify-between gap-3 px-4 py-3 bg-[#e8e5c3] text-[#00113a] border border-[#b6b08d] font-medium text-sm rounded-sm hover:border-[#890304] transition-colors cursor-pointer"
+            className="w-full min-h-[44px] flex items-center justify-between gap-3 px-4 py-3 bg-[#e8e5c3] text-[#00113a] border border-[#b6b08d] font-medium text-sm rounded-sm hover:border-[#890304] transition-colors cursor-pointer"
           >
             <span>طباعة أو حفظ كملف PDF</span>
             <Printer className="w-4 h-4 text-[#890304] shrink-0" />
@@ -99,7 +99,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, onNot
           <button
             type="button"
             onClick={handleCopyMarkdown}
-            className="w-full flex items-center justify-between gap-3 px-4 py-3 bg-[#f3f0dc] text-[#002263] border border-[#cfcaaa] font-medium text-sm rounded-sm hover:border-[#002263]/50 transition-colors cursor-pointer"
+            className="w-full min-h-[44px] flex items-center justify-between gap-3 px-4 py-3 bg-[#f3f0dc] text-[#002263] border border-[#cfcaaa] font-medium text-sm rounded-sm hover:border-[#002263]/50 transition-colors cursor-pointer"
           >
             <span>{copied ? 'تم النسخ!' : 'نسخ النص الكامل للحافظة'}</span>
             {copied ? (

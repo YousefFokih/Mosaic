@@ -20,12 +20,12 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
 
   return (
     <div className="space-y-10">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#cfcaaa] pb-5 no-print">
-        <div className="flex items-center gap-1 bg-[#e8e5c3] border border-[#cfcaaa] p-1 rounded-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#cfcaaa] pb-5 no-print">
+        <div className="flex flex-wrap items-center gap-1 bg-[#e8e5c3] border border-[#cfcaaa] p-1 rounded-sm max-w-full">
           <button
             type="button"
             onClick={() => setTrackFilter('all')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`min-h-[38px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               trackFilter === 'all'
                 ? 'bg-[#890304] text-[#f8f2bf]'
                 : 'text-[#002263] hover:text-[#890304]'
@@ -36,7 +36,7 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
           <button
             type="button"
             onClick={() => setTrackFilter('scout')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`min-h-[38px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               trackFilter === 'scout'
                 ? 'bg-[#890304] text-[#f8f2bf]'
                 : 'text-[#002263] hover:text-[#890304]'
@@ -47,7 +47,7 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
           <button
             type="button"
             onClick={() => setTrackFilter('public')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`min-h-[38px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               trackFilter === 'public'
                 ? 'bg-[#890304] text-[#f8f2bf]'
                 : 'text-[#002263] hover:text-[#890304]'
@@ -60,7 +60,7 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
         <button
           type="button"
           onClick={onToggleReveal}
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-[#00113a] bg-[#faf8eb] border border-[#b6b08d] rounded-sm hover:border-[#890304] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-[#00113a] bg-[#faf8eb] border border-[#b6b08d] rounded-sm hover:border-[#890304] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           {revealSecrets ? <EyeOff className="w-3.5 h-3.5 text-[#890304]" /> : <Eye className="w-3.5 h-3.5 text-[#890304]" />}
           <span>{revealSecrets ? 'إخفاء الجملة السرية أثناء العرض' : 'كشف الجملة السرية'}</span>
@@ -75,7 +75,7 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
               key={ep.number}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`text-right p-3.5 rounded-sm border transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#890304] ${
+              className={`min-w-0 min-h-[68px] text-right p-3 sm:p-3.5 rounded-sm border transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#890304] ${
                 isActive
                   ? 'bg-[#f8f2bf] border-[#890304]'
                   : 'bg-[#faf8eb] border-[#cfcaaa] hover:border-[#002263]/45'
@@ -102,7 +102,7 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
         })}
       </div>
 
-      <article className="bg-[#faf8eb] border border-[#cfcaaa] rounded-sm p-6 sm:p-8 print-surface no-print">
+      <article className="bg-[#faf8eb] border border-[#cfcaaa] rounded-sm p-4 sm:p-6 lg:p-8 print-surface no-print">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#cfcaaa] pb-5 mb-6">
           <div>
             <div className="text-xs text-[#435375] flex flex-wrap items-center gap-2 mb-2 tabular-nums">
@@ -204,9 +204,14 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
       </article>
 
       <div className="space-y-4">
-        <h3 className="text-sm font-semibold text-[#00113a] tracking-wide">
-          جدول المقارنة الكامل للحلقات السبع
-        </h3>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="text-sm font-semibold text-[#00113a] tracking-wide">
+            جدول المقارنة الكامل للحلقات السبع
+          </h3>
+          <span className="text-[11px] text-[#435375] lg:hidden no-print">
+            اسحب الجدول أفقيًا لعرض باقي الأعمدة
+          </span>
+        </div>
         <div className="overflow-x-auto scroll-subtle border border-[#cfcaaa] rounded-sm">
           <table className="w-full text-right text-sm border-collapse min-w-[920px]">
             <thead>

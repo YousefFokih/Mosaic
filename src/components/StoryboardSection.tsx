@@ -156,7 +156,7 @@ export const StoryboardSection: React.FC = () => {
               src={REAL_LOCATION_PHOTOS[0].src}
               alt="القاعة قبل بناء الديكور"
               referrerPolicy="no-referrer"
-              className="w-full h-36 sm:h-40 object-cover block"
+              className="w-full aspect-[16/10] sm:aspect-auto sm:h-40 object-cover block"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end justify-between p-3">
               <span className="text-xs font-medium text-[#f8f2bf]">المرجع · القاعة القديمة (قبل البناء)</span>
@@ -178,7 +178,7 @@ export const StoryboardSection: React.FC = () => {
               src={GENERATED_ASSETS.setTransformedWide}
               alt="القاعة الجديدة بعد بناء الديكور الكامل"
               referrerPolicy="no-referrer"
-              className="w-full h-36 sm:h-40 object-cover block"
+              className="w-full aspect-[16/10] sm:aspect-auto sm:h-40 object-cover block"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end justify-between p-3">
               <span className="text-xs font-semibold text-[#f8f2bf]">المعتمد · الديكور الجديد جوه الستوري بورد</span>
@@ -288,7 +288,7 @@ export const StoryboardSection: React.FC = () => {
                 key={board.id}
                 type="button"
                 onClick={() => setActiveId(board.id)}
-                className={`px-3 py-2 text-xs rounded-sm border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`min-h-[38px] sm:min-h-0 px-3 py-2 text-xs rounded-sm border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? 'bg-[#890304] text-[#f8f2bf] border-[#890304] font-semibold'
                     : 'bg-[#e8e5c3] text-[#002263] border-[#cfcaaa] hover:border-[#890304]'
@@ -398,7 +398,7 @@ export const StoryboardSection: React.FC = () => {
                           toggleShot(shot.id);
                         }}
                         aria-label={`تحديد الكادر ${shot.shotNumber}`}
-                        className={`w-5 h-5 rounded-[2px] border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+                        className={`w-6 h-6 sm:w-5 sm:h-5 rounded-[2px] border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
                           isDone
                             ? 'bg-[#890304] border-[#890304] text-[#f8f2bf]'
                             : 'border-[#8d8662] bg-transparent'

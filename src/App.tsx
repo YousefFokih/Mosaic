@@ -77,10 +77,10 @@ export default function App() {
     activeLeaderTab === 'seven' ? SEVEN_LEADERS_FILM : TWENTY_LEADERS_FILM;
 
   return (
-    <div className="min-h-screen bg-[#f3f0dc] text-[#00113a] font-sans">
-      {/* Minimal 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 h-14 bg-[#f3f0dc]/95 backdrop-blur-sm border-b border-[#cfcaaa] no-print">
-        <div className="max-w-[1200px] mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-8">
+    <div className="min-h-dvh bg-[#f3f0dc] text-[#00113a] font-sans">
+      {/* Minimal 3-Zone Top Bar Contract (safe-area aware for notched iPhones) */}
+      <header className="sticky top-0 z-40 pt-[env(safe-area-inset-top)] bg-[#f3f0dc]/95 backdrop-blur-sm border-b border-[#cfcaaa] no-print">
+        <div className="max-w-[1200px] mx-auto h-14 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(2rem,env(safe-area-inset-left))] sm:pr-[max(2rem,env(safe-area-inset-right))] flex items-center justify-between gap-4 sm:gap-8">
           {/* Zone 1: Single text wordmark */}
           <a
             href="#top"
@@ -111,7 +111,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setExportOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[#890304] text-[#f8f2bf] rounded-sm hover:bg-[#6d0203] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[38px] inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs font-semibold bg-[#890304] text-[#f8f2bf] rounded-sm hover:bg-[#6d0203] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <FileDown className="w-3.5 h-3.5 shrink-0" />
               <span>تصدير الملف</span>
@@ -127,9 +127,25 @@ export default function App() {
         />
       </header>
 
-      <main id="top" className="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <main id="top" className="max-w-[1200px] mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(2rem,env(safe-area-inset-left))] sm:pr-[max(2rem,env(safe-area-inset-right))]">
+        {/* Non-sticky mobile-only quick section nav so iPhone/Android users can jump cleanly */}
+        <nav
+          aria-label="تنقل سريع بين الأقسام"
+          className="md:hidden flex items-center gap-1.5 overflow-x-auto scroll-subtle py-3 border-b border-[#cfcaaa] no-print"
+        >
+          {NAV_LINKS.map((link) => (
+            <a
+              key={`m-${link.href}`}
+              href={link.href}
+              className="min-h-[36px] inline-flex items-center px-3 text-xs font-medium text-[#002263] bg-[#faf8eb] border border-[#cfcaaa] rounded-sm whitespace-nowrap shrink-0 active:border-[#890304] active:text-[#890304]"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
         {/* HERO — Calm Light-First Monograph Opener */}
-        <section className="pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-[#cfcaaa]">
+        <section className="pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-[#cfcaaa]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             <div className="lg:col-span-7 flex flex-col justify-between gap-8">
               <div className="space-y-6">
@@ -141,7 +157,7 @@ export default function App() {
                   <span>{CAMPAIGN_META.targetDate}</span>
                 </div>
 
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] leading-[1.2] text-[#00113a] editorial-balance">
+                <h1 className="font-display text-[clamp(1.95rem,5.2vw,3.5rem)] leading-[1.22] text-[#00113a] editorial-balance">
                   {CAMPAIGN_META.seriesTitle}
                 </h1>
 
@@ -197,7 +213,7 @@ export default function App() {
         </section>
 
         {/* CHAPTER 01: Story, Identity & Neutral Roles */}
-        <section id="story" className="py-16 sm:py-24 border-b border-[#cfcaaa] space-y-14">
+        <section id="story" className="py-14 sm:py-20 lg:py-24 border-b border-[#cfcaaa] space-y-12 sm:space-y-14 scroll-mt-16">
           <div className="space-y-4 max-w-3xl">
             <div className="text-xs text-[#890304] font-semibold">الفصل الأول · إعادة بناء كاملة من الصفر</div>
             <h2 className="font-display text-3xl sm:text-4xl text-[#00113a]">
@@ -333,7 +349,7 @@ export default function App() {
         </section>
 
         {/* CHAPTER 02: Set Design & Lighting Plan (Real Room Build) */}
-        <section id="set-design" className="py-16 sm:py-24 border-b border-[#cfcaaa] space-y-8 print-break">
+        <section id="set-design" className="py-14 sm:py-20 lg:py-24 border-b border-[#cfcaaa] space-y-8 scroll-mt-16 print-break">
           <div className="space-y-3 max-w-3xl">
             <div className="text-xs text-[#890304] font-semibold">
               الفصل الثاني · مبني بالكامل على صور قاعتك الحقيقية
@@ -350,7 +366,7 @@ export default function App() {
         </section>
 
         {/* CHAPTER 03: Interactive 7-Episode Map */}
-        <section id="episodes" className="py-16 sm:py-24 border-b border-[#cfcaaa] space-y-8 print-break">
+        <section id="episodes" className="py-14 sm:py-20 lg:py-24 border-b border-[#cfcaaa] space-y-8 scroll-mt-16 print-break">
           <div className="space-y-3 max-w-3xl">
             <div className="text-xs text-[#890304] font-semibold">
               الفصل الثالث · {CAMPAIGN_META.scheduleWindow}
@@ -370,7 +386,7 @@ export default function App() {
         </section>
 
         {/* CHAPTER 04: Visual Storyboards & Interactive Shot Checklists */}
-        <section id="storyboard" className="py-16 sm:py-24 border-b border-[#cfcaaa] space-y-8 print-break">
+        <section id="storyboard" className="py-14 sm:py-20 lg:py-24 border-b border-[#cfcaaa] space-y-8 scroll-mt-16 print-break">
           <div className="space-y-3 max-w-3xl">
             <div className="text-xs text-[#890304] font-semibold">
               الفصل الرابع · مبنية بالكامل على سيناريوهات القصة الجديدة
@@ -387,8 +403,8 @@ export default function App() {
         </section>
 
         {/* CHAPTER 05 & 06: Full Shot-by-Shot Scripts (Ep 1 & Ep 7) */}
-        <section id="scripts" className="py-16 sm:py-24 border-b border-[#cfcaaa] space-y-12 print-break">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+        <section id="scripts" className="py-14 sm:py-20 lg:py-24 border-b border-[#cfcaaa] space-y-10 sm:space-y-12 scroll-mt-16 print-break">
+          <div className="flex flex-wrap items-end justify-between gap-5">
             <div className="space-y-3 max-w-2xl">
               <div className="text-xs text-[#890304] font-semibold">
                 الفصل الخامس والسادس · تفصيل بالثانية والصورة والصوت
@@ -398,7 +414,7 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="flex items-center gap-1 bg-[#e8e5c3] border border-[#cfcaaa] p-1 rounded-sm no-print">
+            <div className="flex flex-wrap items-center gap-1 bg-[#e8e5c3] border border-[#cfcaaa] p-1 rounded-sm max-w-full no-print">
               <button
                 type="button"
                 onClick={() => setActiveScriptTab('ep1')}
@@ -458,8 +474,8 @@ export default function App() {
         </section>
 
         {/* CHAPTER 07 & 08: 7 Leaders & 20 Leaders Films */}
-        <section id="leaders" className="py-16 sm:py-24 border-b border-[#cfcaaa] space-y-10 print-break">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+        <section id="leaders" className="py-14 sm:py-20 lg:py-24 border-b border-[#cfcaaa] space-y-10 scroll-mt-16 print-break">
+          <div className="flex flex-wrap items-end justify-between gap-5">
             <div className="space-y-3 max-w-2xl">
               <div className="text-xs text-[#890304] font-semibold">
                 الفصل السابع والثامن · أفكار جديدة خارج أي قالب تقليدي
@@ -469,7 +485,7 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="flex items-center gap-1 bg-[#e8e5c3] border border-[#cfcaaa] p-1 rounded-sm no-print">
+            <div className="flex flex-wrap items-center gap-1 bg-[#e8e5c3] border border-[#cfcaaa] p-1 rounded-sm max-w-full no-print">
               <button
                 type="button"
                 onClick={() => setActiveLeaderTab('seven')}
@@ -571,7 +587,7 @@ export default function App() {
         </section>
 
         {/* CHAPTER 09: Production Rules, Blueprint & Voice Progression */}
-        <section id="production" className="py-16 sm:py-24 border-b border-[#cfcaaa] space-y-14 print-break">
+        <section id="production" className="py-14 sm:py-20 lg:py-24 border-b border-[#cfcaaa] space-y-12 sm:space-y-14 scroll-mt-16 print-break">
           <div className="space-y-3 max-w-3xl">
             <div className="text-xs text-[#890304] font-semibold">
               الفصل التاسع · دليل التنفيذ والتصوير
@@ -639,9 +655,14 @@ export default function App() {
 
           {/* Master's Voice Progression Table */}
           <div className="space-y-4 pt-6 border-t border-[#cfcaaa]">
-            <h3 className="text-base font-semibold text-[#00113a]">
-              تدرّج مصدر صوت المعلّم عبر الحلقات السبع
-            </h3>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-base font-semibold text-[#00113a]">
+                تدرّج مصدر صوت المعلّم عبر الحلقات السبع
+              </h3>
+              <span className="text-[11px] text-[#435375] sm:hidden no-print">
+                اسحب الجدول أفقيًا لعرض باقي الأعمدة
+              </span>
+            </div>
             <div className="overflow-x-auto scroll-subtle border border-[#cfcaaa] rounded-sm">
               <table className="w-full text-right text-sm border-collapse min-w-[600px]">
                 <thead>
@@ -666,14 +687,19 @@ export default function App() {
         </section>
 
         {/* CHAPTER 10: Hooks, CTA & Hashtags */}
-        <section id="hooks" className="py-16 sm:py-24 border-b border-[#cfcaaa] space-y-8 print-break">
-          <div className="space-y-3 max-w-3xl">
-            <div className="text-xs text-[#890304] font-semibold">
-              الفصل العاشر · جاهز للنشر المباشر
+        <section id="hooks" className="py-14 sm:py-20 lg:py-24 border-b border-[#cfcaaa] space-y-8 scroll-mt-16 print-break">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="space-y-3 max-w-3xl">
+              <div className="text-xs text-[#890304] font-semibold">
+                الفصل العاشر · جاهز للنشر المباشر
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl text-[#00113a]">
+                10. جدول الخطافات والـCTA والهاشتاجات
+              </h2>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl text-[#00113a]">
-              10. جدول الخطافات والـCTA والهاشتاجات
-            </h2>
+            <span className="text-[11px] text-[#435375] lg:hidden no-print">
+              اسحب الجدول أفقيًا لعرض زر النسخ وباقي الأعمدة
+            </span>
           </div>
 
           <div className="overflow-x-auto scroll-subtle border border-[#cfcaaa] rounded-sm">
@@ -734,7 +760,7 @@ export default function App() {
         </section>
 
         {/* CHAPTER 11: Iconic Poster Shot */}
-        <section id="poster" className="py-16 sm:py-24 space-y-10 print-break">
+        <section id="poster" className="py-14 sm:py-20 lg:py-24 space-y-10 scroll-mt-16 print-break">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-5">
               <IconicPosterSvg />
@@ -789,8 +815,8 @@ export default function App() {
       </main>
 
       {/* Quiet Light-Cream Editorial Footer */}
-      <footer className="border-t border-[#cfcaaa] bg-[#e8e5c3]">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-10 flex flex-wrap items-center justify-between gap-6 text-xs text-[#435375]">
+      <footer className="border-t border-[#cfcaaa] bg-[#e8e5c3] pb-[env(safe-area-inset-bottom)]">
+        <div className="max-w-[1200px] mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(2rem,env(safe-area-inset-left))] sm:pr-[max(2rem,env(safe-area-inset-right))] py-8 sm:py-10 flex flex-wrap items-center justify-between gap-6 text-xs text-[#435375]">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono tracking-[0.15em] font-semibold text-[#00113a]" dir="ltr">
               MOSAIC
@@ -832,7 +858,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 left-6 z-50 px-4 py-2.5 text-xs font-medium bg-[#002263] text-[#f8f2bf] border border-[#00113a] rounded-sm shadow-xl no-print"
+          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] right-[max(1rem,env(safe-area-inset-right))] sm:right-auto z-50 px-4 py-2.5 text-xs font-medium bg-[#002263] text-[#f8f2bf] border border-[#00113a] rounded-sm shadow-xl text-center sm:text-right no-print"
         >
           {toastMessage}
         </div>
