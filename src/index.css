@@ -1,17 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #00113a;
-  --color-surface: #001a4e;
-  --color-surface-elevated: #002263;
-  --color-hairline: #254172;
-  --color-hairline-strong: #41597e;
-  --color-ink: #e8e5c3;
-  --color-ink-muted: #b5b6a5;
-  --color-ink-subtle: #9ea197;
-  --color-bronze: #890304;
-  --color-bronze-soft: #f8f2bf;
-  --color-bronze-dim: #890304;
+  /* Royal Color Palette — Light-First Eye-Friendly Balance */
+  --color-royal-crimson: #890304;
+  --color-royal-crimson-hover: #6d0203;
+  --color-royal-navy-deep: #00113a;
+  --color-royal-navy: #002263;
+  --color-royal-cream: #e8e5c3;
+  --color-royal-ivory: #f8f2bf;
+
+  /* 60-30-10 Semantic Tokens */
+  --color-canvas: #f3f0dc;
+  --color-surface: #e8e5c3;
+  --color-surface-elevated: #faf8eb;
+  --color-hairline: #cfcaaa;
+  --color-hairline-strong: #b6b08d;
+  --color-ink: #00113a;
+  --color-ink-muted: #002263;
+  --color-ink-subtle: #435375;
+  --color-accent: #890304;
 
   --font-display: "Amiri", Georgia, serif;
   --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
@@ -31,8 +38,8 @@
   }
 
   ::selection {
-    background-color: rgba(137, 3, 4, 0.85);
-    color: #e8e5c3;
+    background-color: rgba(137, 3, 4, 0.18);
+    color: #00113a;
   }
 }
 
@@ -44,18 +51,18 @@
   text-wrap: balance;
 }
 
-/* Custom subtle scrollbars for wide script tables */
+/* Custom subtle scrollbars matching light parchment canvas */
 .scroll-subtle::-webkit-scrollbar {
   height: 6px;
   width: 6px;
 }
 
 .scroll-subtle::-webkit-scrollbar-track {
-  background: #001a4e;
+  background: #e8e5c3;
 }
 
 .scroll-subtle::-webkit-scrollbar-thumb {
-  background: #41597e;
+  background: #b6b08d;
   border-radius: 9999px;
 }
 
@@ -116,8 +123,8 @@
   }
 
   .print-surface {
-    background: #fdfbe8 !important;
-    border: 1px solid #d9d6b4 !important;
+    background: #faf8eb !important;
+    border: 1px solid #cfcaaa !important;
   }
 
   .print-accent {
@@ -125,7 +132,7 @@
   }
 
   .print-border {
-    border-color: #d9d6b4 !important;
+    border-color: #cfcaaa !important;
   }
 
   .print-break {

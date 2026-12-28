@@ -9,55 +9,55 @@ interface ScriptTableProps {
 export const ScriptTable: React.FC<ScriptTableProps> = ({ beats, caption }) => {
   return (
     <div className="space-y-2">
-      {caption && <p className="text-xs text-[#b5b6a5]">{caption}</p>}
-      <div className="overflow-x-auto scroll-subtle border border-[#254172] rounded-sm">
+      {caption && <p className="text-xs text-[#435375]">{caption}</p>}
+      <div className="overflow-x-auto scroll-subtle border border-[#cfcaaa] rounded-sm">
         <table className="w-full text-right text-sm border-collapse min-w-[680px]">
           <thead>
-            <tr className="bg-[#001a4e] text-xs text-[#b5b6a5] border-b border-[#254172]">
-              <th className="py-3 px-4 font-medium w-[140px] whitespace-nowrap">الثانية</th>
-              <th className="py-3 px-4 font-medium">الصورة (وصف بصري)</th>
-              <th className="py-3 px-4 font-medium w-[30%]">الصوت</th>
+            <tr className="bg-[#e8e5c3] text-xs text-[#00113a] border-b border-[#cfcaaa]">
+              <th className="py-3 px-4 font-semibold w-[140px] whitespace-nowrap">الثانية</th>
+              <th className="py-3 px-4 font-semibold">الصورة (وصف بصري)</th>
+              <th className="py-3 px-4 font-semibold w-[30%]">الصوت</th>
             </tr>
           </thead>
           <tbody>
             {beats.map((beat, idx) => (
               <React.Fragment key={`${beat.time}-${idx}`}>
                 {beat.actLabel && (
-                  <tr className="bg-[#002263] border-b border-[#41597e]">
+                  <tr className="bg-[#890304] border-b border-[#890304]/60">
                     <td colSpan={3} className="py-2.5 px-4 text-xs font-semibold text-[#f8f2bf]">
                       {beat.actLabel}
                     </td>
                   </tr>
                 )}
                 <tr
-                  className={`border-b border-[#002263] last:border-b-0 align-top ${
+                  className={`border-b border-[#d8d3b6] last:border-b-0 align-top ${
                     beat.tag === 'silent'
-                      ? 'bg-[#001a4f]'
+                      ? 'bg-[#eef0f5]'
                       : beat.tag === 'omg'
-                      ? 'bg-[#001a4e]'
+                      ? 'bg-[#f8f2bf]'
                       : beat.tag === 'hook'
-                      ? 'bg-[#001a4e]'
-                      : 'bg-[#001a4e]'
+                      ? 'bg-[#f4e4e2]'
+                      : 'bg-[#faf8eb]'
                   }`}
                 >
                   <td className="py-3.5 px-4 whitespace-nowrap align-top">
-                    <span className="font-mono text-xs text-[#f8f2bf] tabular-nums block" dir="ltr">
+                    <span className="font-mono text-xs font-medium text-[#890304] tabular-nums block" dir="ltr">
                       {beat.time}
                     </span>
                     {beat.tag === 'silent' && (
-                      <span className="text-[11px] text-[#9BB3C4] block mt-1">بصري صامت</span>
+                      <span className="text-[11px] text-[#002263] block mt-1">بصري صامت</span>
                     )}
                     {beat.tag === 'omg' && (
-                      <span className="text-[11px] text-[#E0B23C] block mt-1">لحظة أومج</span>
+                      <span className="text-[11px] font-medium text-[#890304] block mt-1">لحظة أومج</span>
                     )}
                     {beat.tag === 'hook' && (
-                      <span className="text-[11px] text-[#D4A84B] block mt-1">خطاف الختام</span>
+                      <span className="text-[11px] font-medium text-[#890304] block mt-1">خطاف الختام</span>
                     )}
                   </td>
-                  <td className="py-3.5 px-4 text-[13.5px] leading-[1.8] text-[#e8e5c3]">
+                  <td className="py-3.5 px-4 text-[13.5px] leading-[1.8] text-[#00113a]">
                     {beat.visual}
                   </td>
-                  <td className="py-3.5 px-4 text-[13px] leading-[1.75] text-[#b5b6a5]">
+                  <td className="py-3.5 px-4 text-[13px] leading-[1.75] text-[#002263]">
                     {beat.sound}
                   </td>
                 </tr>
