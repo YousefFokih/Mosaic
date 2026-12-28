@@ -87,7 +87,7 @@ export default function App() {
             className="font-mono text-base font-semibold tracking-[0.18em] text-[#00113a] whitespace-nowrap shrink-0 hover:text-[#890304] transition-colors"
             dir="ltr"
           >
-            MOZAIK
+            MOSAIC
           </a>
 
           {/* Zone 2: 5 concise single-line nav links */}
@@ -793,7 +793,7 @@ export default function App() {
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-10 flex flex-wrap items-center justify-between gap-6 text-xs text-[#435375]">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono tracking-[0.15em] font-semibold text-[#00113a]" dir="ltr">
-              MOZAIK
+              MOSAIC
             </span>
             <span aria-hidden="true">·</span>
             <span>{CAMPAIGN_META.tagline}</span>

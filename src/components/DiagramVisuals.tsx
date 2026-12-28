@@ -297,7 +297,7 @@ export const IconicPosterSvg: React.FC = () => {
         viewBox="0 0 380 540"
         className="w-full h-auto block"
         role="img"
-        aria-label="تصميم تكوين البوستر الأيقوني للقطة الأخيرة من حملة MOZAIK"
+        aria-label="تصميم تكوين البوستر الأيقوني للقطة الأخيرة من حملة MOSAIC"
       >
         <defs>
           <linearGradient id="royalDawnBg" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -321,7 +321,7 @@ export const IconicPosterSvg: React.FC = () => {
         <rect x="0" y="0" width="380" height="540" fill="url(#royalDawnBg)" />
 
         <text x="190" y="46" textAnchor="middle" fill="#f8f2bf" fontSize="16" fontWeight="600" letterSpacing="6" fontFamily="IBM Plex Mono, monospace">
-          MOZAIK
+          MOSAIC
         </text>
         <line x1="150" y1="60" x2="230" y2="60" stroke="#890304" strokeWidth="2" />
 

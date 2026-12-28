@@ -19,7 +19,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, onNot
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'MOZAIK-Campaign-Bible-2027.md';
+    link.download = 'MOSAIC-Campaign-Bible-2027.md';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
