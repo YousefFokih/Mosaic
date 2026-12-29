@@ -129,38 +129,38 @@ export interface VideoStoryboard {
 }
 
 export const GENERATED_ASSETS = {
-  setTransformedWide: '/src/assets/images/set_transformed_wide_1798474041845.jpg',
-  setLightingRigBts: '/src/assets/images/set_lighting_rig_bts_1798474042394.jpg',
-  storyboardEp1: '/src/assets/images/storyboard_ep1_sheet_1798474042041.jpg',
-  storyboardEp2: '/src/assets/images/storyboard_ep2_silver_full_1798477022998.jpg',
-  storyboardEp3: '/src/assets/images/storyboard_ep3_bronze_full_1798477024376.jpg',
-  storyboardEp4: '/src/assets/images/storyboard_ep4_wood_full_1798477026039.jpg',
-  storyboardEp5: '/src/assets/images/storyboard_ep5_linen_full_1798477028122.jpg',
-  storyboardEp6: '/src/assets/images/storyboard_ep6_oil_full_1798477029961.jpg',
-  storyboardEp7: '/src/assets/images/storyboard_ep7_sheet_1798474044147.jpg',
-  storyboardEp7B: '/src/assets/images/storyboard_ep7_finale_board_b_1798477031453.jpg',
-  storyboard7Leaders: '/src/assets/images/storyboard_7leaders_sheet_1798474045136.jpg',
-  storyboard20Leaders: '/src/assets/images/storyboard_20leaders_sheet_1798474046401.jpg',
+  setTransformedWide: '/assets/opt/set_transformed_wide.webp',
+  setLightingRigBts: '/assets/opt/set_lighting_rig_bts.webp',
+  storyboardEp1: '/assets/opt/sb_ep1.webp',
+  storyboardEp2: '/assets/opt/sb_ep2.webp',
+  storyboardEp3: '/assets/opt/sb_ep3.webp',
+  storyboardEp4: '/assets/opt/sb_ep4.webp',
+  storyboardEp5: '/assets/opt/sb_ep5.webp',
+  storyboardEp6: '/assets/opt/sb_ep6.webp',
+  storyboardEp7: '/assets/opt/sb_ep7a.webp',
+  storyboardEp7B: '/assets/opt/sb_ep7b.webp',
+  storyboard7Leaders: '/assets/opt/sb_7leaders.webp',
+  storyboard20Leaders: '/assets/opt/sb_20leaders.webp',
 };
 
 export const REAL_LOCATION_PHOTOS = [
   {
-    src: '/assets/aistudio/WhatsApp_Image_2026-12-27_at_5.04.13_PM_c820ebdf.jpeg',
+    src: '/assets/opt/loc_wide.webp',
     label: 'اللقطة العريضة للمكان الحالي',
     note: 'الأرضية الملوّنة المقسّمة (موزاييك جاهز طبيعي) + 4 أعمدة بألوان فاقعة + سقف أبيض منخفض.',
   },
   {
-    src: '/assets/aistudio/WhatsApp_Image_2026-12-27_at_5.04.12_PM__2__5409042c.jpeg',
+    src: '/assets/opt/loc_wood.webp',
     label: 'مخزن الخشب والعصيان الكشفية',
     note: 'كنز جاهز مجاني: ألواح خشب أفقية وعصيان كشفية طبيعية هنبني بيهم خلفية الورشة.',
   },
   {
-    src: '/assets/aistudio/WhatsApp_Image_2026-12-27_at_5.04.13_PM__3__27a727b9.jpeg',
+    src: '/assets/opt/loc_ladder.webp',
     label: 'السلّم الخشب القديم والمواسير',
     note: 'عنصر ديكور جاهز يتحط مائل جنب حيط الخشب ليدي عمق ورشة حقيقي من غير شراء.',
   },
   {
-    src: '/assets/aistudio/WhatsApp_Image_2026-12-27_at_5.04.14_PM_d861540a.jpeg',
+    src: '/assets/opt/loc_curtain.webp',
     label: 'زاوية الستارة الفضية والدولاب',
     note: 'الستارة الفضية ممتازة نركّب وراها شباك الخشب أو الأوكتا 120cm كإضاءة شمس جانبية.',
   },

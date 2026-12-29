@@ -155,6 +155,8 @@ export const StoryboardSection: React.FC = () => {
             <img
               src={REAL_LOCATION_PHOTOS[0].src}
               alt="القاعة قبل بناء الديكور"
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full aspect-[16/10] sm:aspect-auto sm:h-44 object-cover block"
             />
@@ -177,6 +179,8 @@ export const StoryboardSection: React.FC = () => {
             <img
               src={GENERATED_ASSETS.setTransformedWide}
               alt="القاعة الجديدة بعد بناء الديكور الكامل"
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full aspect-[16/10] sm:aspect-auto sm:h-44 object-cover block"
             />

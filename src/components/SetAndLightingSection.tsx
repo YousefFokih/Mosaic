@@ -75,6 +75,8 @@ export const SetAndLightingSection: React.FC = () => {
               <img
                 src={REAL_LOCATION_PHOTOS[0].src}
                 alt="صورة القاعة الحقيقية قبل بناء الديكور"
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full aspect-video object-cover block"
               />
@@ -103,6 +105,8 @@ export const SetAndLightingSection: React.FC = () => {
               <img
                 src={GENERATED_ASSETS.setTransformedWide}
                 alt="تصميم الديكور الكامل المبني داخل القاعة الحقيقية"
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full aspect-video object-cover block"
               />
@@ -134,6 +138,8 @@ export const SetAndLightingSection: React.FC = () => {
             <img
               src={GENERATED_ASSETS.setTransformedWide}
               alt="منظر كامل للديكور النهائي داخل القاعة"
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full aspect-video object-cover block"
             />
@@ -161,6 +167,8 @@ export const SetAndLightingSection: React.FC = () => {
             <img
               src={GENERATED_ASSETS.setLightingRigBts}
               alt="توزيع الأوكتا والأربع أنابيب LED داخل القاعة الحقيقية"
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full aspect-video object-cover block"
             />
@@ -190,6 +198,8 @@ export const SetAndLightingSection: React.FC = () => {
                 <img
                   src={GENERATED_ASSETS.setLightingRigBts}
                   alt="لقطة كواليس توزيع الأوكتا والـ4 Tubes داخل الورشة"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full aspect-video object-cover block"
                 />
@@ -246,6 +256,8 @@ export const SetAndLightingSection: React.FC = () => {
                 <img
                   src={photo.src}
                   alt={photo.label}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-36 object-cover block"
                 />

@@ -94,6 +94,8 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
                   <img
                     src={poster.src}
                     alt={poster.alt}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover block"
                   />
@@ -124,6 +126,8 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
                 <img
                   src={activePoster.src}
                   alt={activePoster.alt}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover block"
                 />

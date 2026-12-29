@@ -134,20 +134,17 @@ export default function App() {
         className="w-full bg-[#0f172a] border-b border-[#cfc9ac] scroll-mt-16 overflow-hidden"
       >
         <div className="hero-moment w-full flex items-center justify-center">
-          {/* Mobile 1:1 Banner */}
-          <img
-            src={HERO_BANNERS.mobile.src}
-            alt={HERO_BANNERS.mobile.alt}
-            referrerPolicy="no-referrer"
-            className="sm:hidden w-full aspect-square object-cover block"
-          />
-          {/* Desktop / Tablet 16:9 Banner */}
-          <img
-            src={HERO_BANNERS.desktop.src}
-            alt={HERO_BANNERS.desktop.alt}
-            referrerPolicy="no-referrer"
-            className="hidden sm:block w-full max-h-[68dvh] aspect-[16/9] object-contain mx-auto bg-[#0f172a]"
-          />
+          <picture className="w-full block">
+            <source media="(max-width: 639px)" srcSet={HERO_BANNERS.mobile.src} />
+            <img
+              src={HERO_BANNERS.desktop.src}
+              alt={HERO_BANNERS.desktop.alt}
+              referrerPolicy="no-referrer"
+              fetchPriority="high"
+              decoding="async"
+              className="w-full aspect-square sm:aspect-[16/9] sm:max-h-[68dvh] object-cover sm:object-contain mx-auto bg-[#0f172a] block"
+            />
+          </picture>
         </div>
       </section>
 
@@ -260,6 +257,8 @@ export default function App() {
                   <img
                     src={img.src}
                     alt={img.alt}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover block"
                   />
@@ -541,6 +540,8 @@ export default function App() {
                   <img
                     src={poster.src}
                     alt={poster.alt}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover block"
                   />
@@ -800,6 +801,8 @@ export default function App() {
                 <img
                   src={ICONIC_FINAL_POSTER.src}
                   alt={ICONIC_FINAL_POSTER.alt}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-auto block"
                 />

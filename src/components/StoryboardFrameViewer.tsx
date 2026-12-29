@@ -41,6 +41,8 @@ export const InteractiveStoryboardSheet: React.FC<InteractiveStoryboardSheetProp
         <img
           src={src}
           alt={alt}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           className="w-full h-auto block cursor-pointer"
           onClick={(e) => {
