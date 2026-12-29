@@ -1,28 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  /* Royal Color Palette — Light-First Eye-Friendly Balance */
-  --color-royal-crimson: #890304;
-  --color-royal-crimson-hover: #6d0203;
-  --color-royal-navy-deep: #00113a;
-  --color-royal-navy: #002263;
-  --color-royal-cream: #e8e5c3;
-  --color-royal-ivory: #f8f2bf;
+  /* Single font across the entire site */
+  --font-display: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
 
-  /* 60-30-10 Semantic Tokens */
+  /* Neutral flat ground + ONE accent color (#890304) */
   --color-canvas: #f3f0dc;
   --color-surface: #e8e5c3;
   --color-surface-elevated: #faf8eb;
-  --color-hairline: #cfcaaa;
-  --color-hairline-strong: #b6b08d;
-  --color-ink: #00113a;
-  --color-ink-muted: #002263;
-  --color-ink-subtle: #435375;
+  --color-hairline: #cfc9ac;
+  --color-hairline-strong: #b4ad8b;
+  --color-ink: #0f172a;
+  --color-ink-muted: #334155;
+  --color-ink-subtle: #4b5563;
   --color-accent: #890304;
-
-  --font-display: "Amiri", Georgia, serif;
-  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-accent-hover: #6d0203;
 }
 
 @layer base {
@@ -40,6 +34,7 @@
     min-height: 100dvh;
     overflow-x: clip;
     overflow-wrap: break-word;
+    background-color: var(--color-canvas);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -50,14 +45,34 @@
   }
 
   ::selection {
-    background-color: rgba(137, 3, 4, 0.18);
-    color: #00113a;
+    background-color: #890304;
+    color: #f8f2bf;
   }
+}
+
+/* Single purposeful animation moment: quiet hero banner entrance */
+@keyframes heroSettle {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-moment {
+  animation: heroSettle 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-moment {
+    animation: none;
   }
 }
 

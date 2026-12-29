@@ -48,22 +48,22 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, onNot
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#00113a]/60 backdrop-blur-[2px] p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] no-print"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0f172a]/75 p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] no-print"
       role="dialog"
       aria-modal="true"
       aria-labelledby="export-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md max-h-[90dvh] overflow-y-auto scroll-subtle bg-[#faf8eb] border border-[#b6b08d] rounded-sm p-5 sm:p-6 space-y-5 shadow-xl"
+        className="w-full max-w-md max-h-[90dvh] overflow-y-auto scroll-subtle bg-[#faf8eb] border border-[#b4ad8b] rounded-sm p-6 space-y-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#cfcaaa] pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#cfc9ac] pb-4">
           <div>
-            <h2 id="export-modal-title" className="font-display text-2xl text-[#00113a]">
+            <h2 id="export-modal-title" className="text-xl font-bold text-[#0f172a]">
               تصدير الملف الكامل
             </h2>
-            <p className="text-xs text-[#435375] mt-1">
+            <p className="text-xs text-[#4b5563] mt-1">
               كل الأقسام والسيناريوهات والديكور والستوري بورد في ملف واحد منظم.
             </p>
           </div>
@@ -77,11 +77,11 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, onNot
           </button>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           <button
             type="button"
             onClick={handleDownloadMarkdown}
-            className="w-full min-h-[44px] flex items-center justify-between gap-3 px-4 py-3 bg-[#890304] text-[#f8f2bf] font-semibold text-sm rounded-sm hover:bg-[#6d0203] transition-colors cursor-pointer"
+            className="w-full min-h-[44px] flex items-center justify-between gap-4 px-4 py-3 bg-[#890304] text-[#f8f2bf] font-semibold text-sm rounded-sm hover:bg-[#6d0203] cursor-pointer"
           >
             <span>تحميل ملف Markdown منظم (.md)</span>
             <Download className="w-4 h-4 shrink-0" />
@@ -90,7 +90,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, onNot
           <button
             type="button"
             onClick={handlePrint}
-            className="w-full min-h-[44px] flex items-center justify-between gap-3 px-4 py-3 bg-[#e8e5c3] text-[#00113a] border border-[#b6b08d] font-medium text-sm rounded-sm hover:border-[#890304] transition-colors cursor-pointer"
+            className="w-full min-h-[44px] flex items-center justify-between gap-4 px-4 py-3 bg-[#e8e5c3] text-[#0f172a] border border-[#b4ad8b] font-medium text-sm rounded-sm hover:border-[#890304] cursor-pointer"
           >
             <span>طباعة أو حفظ كملف PDF</span>
             <Printer className="w-4 h-4 text-[#890304] shrink-0" />
@@ -99,13 +99,13 @@ export const ExportModal: React.FC<ExportModalProps> = ({ isOpen, onClose, onNot
           <button
             type="button"
             onClick={handleCopyMarkdown}
-            className="w-full min-h-[44px] flex items-center justify-between gap-3 px-4 py-3 bg-[#f3f0dc] text-[#002263] border border-[#cfcaaa] font-medium text-sm rounded-sm hover:border-[#002263]/50 transition-colors cursor-pointer"
+            className="w-full min-h-[44px] flex items-center justify-between gap-4 px-4 py-3 bg-[#f3f0dc] text-[#334155] border border-[#cfc9ac] font-medium text-sm rounded-sm hover:border-[#890304] cursor-pointer"
           >
             <span>{copied ? 'تم النسخ!' : 'نسخ النص الكامل للحافظة'}</span>
             {copied ? (
               <Check className="w-4 h-4 text-[#890304] shrink-0" />
             ) : (
-              <Copy className="w-4 h-4 text-[#435375] shrink-0" />
+              <Copy className="w-4 h-4 text-[#4b5563] shrink-0" />
             )}
           </button>
         </div>

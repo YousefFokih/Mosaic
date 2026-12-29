@@ -109,7 +109,7 @@ export const InteractiveStoryboardSheet: React.FC<InteractiveStoryboardSheetProp
                   compactButtons
                     ? 'min-w-[34px] h-[34px] sm:min-w-[26px] sm:h-[26px] text-xs sm:text-[11px]'
                     : 'min-w-[34px] h-[34px] sm:min-w-[28px] sm:h-[28px] text-xs'
-                } px-1.5 font-mono rounded-[2px] border border-[#b6b08d] bg-[#faf8eb] text-[#00113a] hover:bg-[#890304] hover:border-[#890304] hover:text-[#f8f2bf] transition-colors cursor-pointer tabular-nums`}
+                } px-1.5 rounded-[2px] border border-[#b4ad8b] bg-[#faf8eb] text-[#0f172a] hover:bg-[#890304] hover:border-[#890304] hover:text-[#f8f2bf] cursor-pointer tabular-nums`}
               >
                 {panel.panelNumber}
               </button>
@@ -209,7 +209,7 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
               {frameMap ? frameMap.sheetTitle : state.title}
             </span>
             {currentPanel && (
-              <span className="font-mono text-xs text-[#e8e5c3]/80 tabular-nums whitespace-nowrap">
+              <span className="text-xs text-[#e8e5c3] tabular-nums whitespace-nowrap">
                 · كادر {currentPanel.panelNumber}
               </span>
             )}
@@ -335,10 +335,10 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
                     key={p.panelNumber}
                     type="button"
                     onClick={() => onChange({ ...state, panelIndex: idx })}
-                    className={`min-w-[34px] h-[34px] px-2 font-mono text-xs rounded-sm border transition-colors cursor-pointer tabular-nums ${
+                    className={`min-w-[34px] h-[34px] px-2 text-xs rounded-sm border cursor-pointer tabular-nums ${
                       active
                         ? 'bg-[#890304] text-[#f8f2bf] border-[#890304] font-semibold'
-                        : 'bg-white/10 text-[#e8e5c3] border-white/25 hover:bg-white/20'
+                        : 'bg-[#1e293b] text-[#e8e5c3] border-[#475569] hover:bg-[#334155]'
                     }`}
                   >
                     {p.panelNumber}
