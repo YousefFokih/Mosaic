@@ -30,6 +30,8 @@ import { EpisodeShowcase } from './components/EpisodeShowcase';
 import { StoryboardSection } from './components/StoryboardSection';
 import { ScriptTable } from './components/ScriptTable';
 import { ExportModal } from './components/ExportModal';
+import { ThreeDayCoverageSection } from './components/ThreeDayCoverageSection';
+import { COVERAGE_META } from './data/coverageData';
 
 const NAV_LINKS = [
   { href: '#story', label: 'القصة' },
@@ -37,6 +39,7 @@ const NAV_LINKS = [
   { href: '#episodes', label: 'الحلقات' },
   { href: '#storyboard', label: 'الستوري بورد' },
   { href: '#leaders', label: 'القادة' },
+  { href: '#coverage', label: 'تغطية 3 أيام' },
 ];
 
 export default function App() {
@@ -794,7 +797,7 @@ export default function App() {
         </section>
 
         {/* CHAPTER 11: Real Iconic Final Poster Photo */}
-        <section id="poster" className="py-16 space-y-8 scroll-mt-16 print-break">
+        <section id="poster" className="py-16 border-b border-[#cfc9ac] space-y-8 scroll-mt-16 print-break">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-5">
               <figure className="bg-[#faf8eb] border border-[#cfc9ac] rounded-sm overflow-hidden">
@@ -854,6 +857,23 @@ export default function App() {
               </dl>
             </div>
           </div>
+        </section>
+
+        {/* CHAPTER 12: 3-Day Conference Media Coverage Plan */}
+        <section id="coverage" className="py-16 space-y-8 scroll-mt-16 print-break">
+          <div className="space-y-4 max-w-3xl">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0f172a]">
+              12. تغطية موزايك الـ3 أيام (MOSAIC)
+            </h2>
+            <p className="text-sm sm:text-[15px] leading-[1.8] text-[#334155]">
+              {COVERAGE_META.dates} · {COVERAGE_META.scale}
+            </p>
+            <p className="text-xs sm:text-[13px] leading-[1.8] text-[#4b5563]">
+              {COVERAGE_META.approachNote}
+            </p>
+          </div>
+
+          <ThreeDayCoverageSection onNotify={showToast} />
         </section>
       </main>
 

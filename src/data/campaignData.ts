@@ -1,3 +1,5 @@
+import { buildCoverageMarkdownExport } from './coverageData';
+
 export type MaterialId =
   | 'gold'
   | 'silver'
@@ -1320,6 +1322,9 @@ export function buildFullMarkdownExport(): string {
   ALL_HOOKS_AND_CTA.forEach((h) => {
     lines.push(`| ${h.label} | ${h.date} | ${h.hook} | ${h.cta} | ${h.hashtags.join(' ')} |`);
   });
+
+  lines.push('');
+  lines.push(buildCoverageMarkdownExport());
 
   return lines.join('\n');
 }
