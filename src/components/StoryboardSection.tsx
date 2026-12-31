@@ -134,26 +134,26 @@ export const StoryboardSection: React.FC = () => {
   const doneCount = activeBoard.shots.filter((s) => checkedShots[s.id]).length;
 
   return (
-    <div className="space-y-8">
-      {/* Compact Set-Decor Continuity Strip (Old Room -> New Transformed Room) */}
-      <div className="bg-[#e8e5c3] border border-[#cfc9ac] rounded-sm p-6 space-y-6 print-surface">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
+    <div className="space-y-12">
+      {/* Set-Decor Continuity Strip (Forest band) */}
+      <div className="forest-field border border-[#d5ad61]/25 p-6 sm:p-8 space-y-6 print-surface">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#f5efdf]/15 pb-4">
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-[#0f172a]">
+            <h3 className="text-lg font-bold text-[#f5efdf]">
               مرجع ديكور المكان الجديد الموحّد في كل ألواح الستوري بورد
             </h3>
-            <p className="text-xs text-[#334155] leading-relaxed">
-              كل لوحة ستوري بورد مبنية مباشرة على القاعة المحوّلة: السقف المغطى قماش أسود · الأعمدة الملفوفة خيش وحبل · حيط الخشب والشباك والسلّم · الحاجز المصنفر · الأرضية الملوّنة · مصباح الزيت النحاسي.
+            <p className="text-xs text-[#f5efdf]/70 leading-relaxed max-w-3xl">
+              كل لوحة مبنية مباشرة على القاعة المحوّلة: السقف المغطى قماش أسود · الأعمدة الملفوفة خيش وحبل · حيط الخشب والشباك والسلّم · الحاجز المصنفر · الأرضية الملوّنة · مصباح الزيت النحاسي.
             </p>
           </div>
-          <span className="text-xs text-[#890304] font-semibold tabular-nums whitespace-nowrap">
+          <span className="text-xs text-[#d5ad61] font-semibold tabular-nums whitespace-nowrap">
             10 ألواح مصوّرة · {totalCampaignShots} كادر كامل
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <figure
-            className="rounded-sm overflow-hidden border border-[#cfc9ac] bg-[#faf8eb] cursor-pointer"
+            className="overflow-hidden border border-[#f5efdf]/20 bg-[#121b16] cursor-pointer group"
             onClick={() =>
               setLightbox({
                 title: 'المكان القديم (قبل بناء الديكور)',
@@ -168,16 +168,16 @@ export const StoryboardSection: React.FC = () => {
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"
-              className="w-full aspect-[16/10] sm:aspect-auto sm:h-44 object-cover block"
+              className="w-full aspect-[16/10] sm:h-48 object-cover block transition-transform duration-500 group-hover:scale-[1.03]"
             />
-            <figcaption className="p-3 border-t border-[#cfc9ac] flex items-center justify-between gap-2 text-xs font-medium text-[#0f172a]">
+            <figcaption className="p-3.5 border-t border-[#f5efdf]/12 flex items-center justify-between gap-2 text-xs font-medium text-[#f5efdf]/85">
               <span>المرجع · القاعة القديمة (قبل البناء)</span>
-              <Maximize2 className="w-3.5 h-3.5 text-[#890304]" />
+              <Maximize2 className="w-3.5 h-3.5 text-[#d5ad61]" />
             </figcaption>
           </figure>
 
           <figure
-            className="rounded-sm overflow-hidden border border-[#890304] bg-[#faf8eb] cursor-pointer"
+            className="overflow-hidden border border-[#d5ad61]/70 bg-[#121b16] cursor-pointer group"
             onClick={() =>
               setLightbox({
                 title: 'الديكور الجديد المعتمد في كل ألواح الستوري بورد',
@@ -192,11 +192,11 @@ export const StoryboardSection: React.FC = () => {
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"
-              className="w-full aspect-[16/10] sm:aspect-auto sm:h-44 object-cover block"
+              className="w-full aspect-[16/10] sm:h-48 object-cover block transition-transform duration-500 group-hover:scale-[1.03]"
             />
-            <figcaption className="p-3 border-t border-[#cfc9ac] flex items-center justify-between gap-2 text-xs font-semibold text-[#890304]">
+            <figcaption className="p-3.5 border-t border-[#d5ad61]/25 flex items-center justify-between gap-2 text-xs font-semibold text-[#d5ad61]">
               <span>المعتمد · الديكور الجديد جوه الستوري بورد</span>
-              <Maximize2 className="w-3.5 h-3.5 text-[#890304]" />
+              <Maximize2 className="w-3.5 h-3.5 text-[#d5ad61]" />
             </figcaption>
           </figure>
         </div>
@@ -204,12 +204,12 @@ export const StoryboardSection: React.FC = () => {
 
       {/* Visual Archival Storyboard Sheets Gallery */}
       <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#cfc5aa] pb-4">
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-[#0f172a]">
-              ألواح الستوري بورد المصوّرة لكل الـ9 فيديوهات (ح1–ح7 + 7 قادة + 20 ليدر)
+            <h3 className="text-xl font-bold text-[#1a2921]">
+              ألواح الستوري بورد المصوّرة <span className="text-[#b94f36]">(9 فيديوهات)</span>
             </h3>
-            <p className="text-xs text-[#4b5563]">
+            <p className="text-xs text-[#667167]">
               اضغط مباشرة على أي كادر جوه اللوحة (أو أرقام الكادرات تحتها) عشان تفتحه لوحده بحجم كبير.
             </p>
           </div>
@@ -217,7 +217,7 @@ export const StoryboardSection: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowAllSheets((prev) => !prev)}
-            className="min-h-[40px] px-4 py-2 text-xs font-medium bg-[#e8e5c3] text-[#0f172a] border border-[#b4ad8b] rounded-sm hover:border-[#890304] whitespace-nowrap shrink-0 cursor-pointer no-print"
+            className="min-h-[40px] px-4 py-2 text-xs font-semibold bg-[#1a2921] text-[#d5ad61] hover:bg-[#24382d] whitespace-nowrap shrink-0 cursor-pointer no-print transition-colors"
           >
             {showAllSheets ? 'إخفاء المعرض العام' : `عرض كل الألواح (${allGallerySheets.length})`}
           </button>
@@ -228,7 +228,7 @@ export const StoryboardSection: React.FC = () => {
             {allGallerySheets.map((sheet) => (
               <figure
                 key={sheet.id}
-                className="bg-[#e8e5c3] border border-[#cfc9ac] rounded-sm p-4 space-y-4 print-surface"
+                className="bg-[#f5efdf] border border-[#cfc5aa] p-4 sm:p-5 space-y-4 print-surface"
               >
                 <InteractiveStoryboardSheet
                   src={sheet.src}
@@ -241,15 +241,15 @@ export const StoryboardSection: React.FC = () => {
                     setLightbox({ title: sheet.title, src: sheet.src, panelIndex })
                   }
                 />
-                <figcaption className="flex items-baseline justify-between gap-4 border-t border-[#cfc9ac] pt-3">
+                <figcaption className="flex items-baseline justify-between gap-4 border-t border-[#cfc5aa] pt-3">
                   <div className="min-w-0">
-                    <div className="text-sm font-semibold text-[#0f172a] truncate">{sheet.title}</div>
-                    <div className="text-xs text-[#4b5563] mt-0.5">{sheet.subtitle}</div>
+                    <div className="text-sm font-bold text-[#1a2921] truncate">{sheet.title}</div>
+                    <div className="text-xs text-[#667167] mt-0.5">{sheet.subtitle}</div>
                   </div>
                   <button
                     type="button"
                     onClick={() => jumpToBoard(sheet.boardId)}
-                    className="text-xs font-semibold text-[#890304] hover:underline whitespace-nowrap shrink-0 cursor-pointer no-print"
+                    className="text-xs font-bold text-[#b94f36] hover:text-[#973d28] whitespace-nowrap shrink-0 cursor-pointer no-print"
                   >
                     الكادرات الكاملة
                   </button>
@@ -261,29 +261,29 @@ export const StoryboardSection: React.FC = () => {
       </div>
 
       {/* Interactive Full Shot-by-Shot Storyboard Workspace */}
-      <div ref={checklistRef} className="space-y-6 border-t border-[#cfc9ac] pt-8 scroll-mt-20">
+      <div ref={checklistRef} className="space-y-6 border-t border-[#cfc5aa] pt-10 scroll-mt-20">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-[#0f172a]">
-              تفصيل الكادرات الكاملة لكل فيديو ({totalCampaignShots} كادر مع مخطط الزاوية والديكور)
+            <h3 className="text-xl font-bold text-[#1a2921]">
+              تفصيل الكادرات الكاملة <span className="text-[#b94f36]">({totalCampaignShots} كادر)</span>
             </h3>
-            <p className="text-xs text-[#4b5563]">
+            <p className="text-xs text-[#667167]">
               كل فيديو متفصّل من الثانية الأولى للأخيرة — علّم على كل كادر يتصوّر وهيتحفظ تلقائيًا.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs tabular-nums no-print">
-            <span className="text-[#4b5563]">
-              الإجمالي: {totalCampaignDone} / {totalCampaignShots}
+            <span className="text-[#667167]">
+              الإجمالي: <strong className="text-[#1a2921]">{totalCampaignDone}</strong> / {totalCampaignShots}
             </span>
-            <span className="text-[#0f172a] font-semibold">
+            <span className="text-[#b94f36] font-bold">
               هذا الفيديو: {doneCount} / {totalShots}
             </span>
             {doneCount > 0 && (
               <button
                 type="button"
                 onClick={resetCurrentBoard}
-                className="inline-flex items-center gap-1 text-[#890304] hover:text-[#6d0203] cursor-pointer"
+                className="inline-flex items-center gap-1 text-[#b94f36] hover:text-[#973d28] cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>تصفير</span>
@@ -302,16 +302,16 @@ export const StoryboardSection: React.FC = () => {
                 key={board.id}
                 type="button"
                 onClick={() => setActiveId(board.id)}
-                className={`min-h-[40px] sm:min-h-[36px] px-3 py-2 text-xs rounded-sm border whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`min-h-[38px] px-3.5 py-2 text-xs border whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   isActive
-                    ? 'bg-[#890304] text-[#f8f2bf] border-[#890304] font-semibold'
-                    : 'bg-[#e8e5c3] text-[#334155] border-[#cfc9ac] hover:border-[#890304]'
+                    ? 'bg-[#1a2921] text-[#d5ad61] border-[#1a2921] font-semibold'
+                    : 'bg-[#f5efdf] text-[#465349] border-[#cfc5aa] hover:border-[#b94f36]'
                 }`}
               >
                 <span>{board.title.split('(')[0].trim()}</span>
                 <span
                   className={`mr-1.5 text-[11px] tabular-nums ${
-                    isActive ? 'text-[#f8f2bf]' : 'text-[#4b5563]'
+                    isActive ? 'text-[#f5efdf]/75' : 'text-[#667167]'
                   }`}
                 >
                   {bDone > 0 ? `${bDone}/${board.shots.length}` : board.shots.length}
@@ -323,9 +323,9 @@ export const StoryboardSection: React.FC = () => {
 
         {/* Active Video Header & Sheets */}
         <div className="space-y-6">
-          <div className="border-b border-[#cfc9ac] pb-4 flex flex-wrap items-baseline justify-between gap-2">
-            <h4 className="text-2xl font-bold text-[#0f172a]">{activeBoard.title}</h4>
-            <span className="text-xs text-[#4b5563] tabular-nums">{activeBoard.subtitle}</span>
+          <div className="border-b border-[#cfc5aa] pb-4 flex flex-wrap items-baseline justify-between gap-2">
+            <h4 className="text-2xl font-bold text-[#1a2921]">{activeBoard.title}</h4>
+            <span className="text-xs text-[#667167] tabular-nums">{activeBoard.subtitle}</span>
           </div>
 
           {activeBoard.sheets && activeBoard.sheets.length > 0 && (
@@ -337,7 +337,7 @@ export const StoryboardSection: React.FC = () => {
               {activeBoard.sheets.map((sh) => (
                 <figure
                   key={sh.src}
-                  className="bg-[#e8e5c3] border border-[#cfc9ac] rounded-sm p-4 space-y-3 print-surface"
+                  className="bg-[#f5efdf] border border-[#b94f36]/45 p-4 sm:p-5 space-y-3 print-surface"
                 >
                   <InteractiveStoryboardSheet
                     src={sh.src}
@@ -357,16 +357,16 @@ export const StoryboardSection: React.FC = () => {
                       })
                     }
                   />
-                  <figcaption className="flex flex-wrap items-baseline justify-between gap-2 pt-3 border-t border-[#cfc9ac] text-xs">
-                    <span className="font-semibold text-[#0f172a]">{sh.label}</span>
-                    <span className="text-[#4b5563]">{sh.subtitle}</span>
+                  <figcaption className="flex flex-wrap items-baseline justify-between gap-2 pt-3 border-t border-[#cfc5aa] text-xs">
+                    <span className="font-bold text-[#1a2921]">{sh.label}</span>
+                    <span className="text-[#667167]">{sh.subtitle}</span>
                   </figcaption>
                 </figure>
               ))}
             </div>
           )}
 
-          {/* Shot-by-Shot Cards — unboxed plain shot numbers */}
+          {/* Shot-by-Shot Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {activeBoard.shots.map((shot) => {
               const isDone = Boolean(checkedShots[shot.id]);
@@ -375,10 +375,10 @@ export const StoryboardSection: React.FC = () => {
                 <article
                   key={shot.id}
                   onClick={() => toggleShot(shot.id)}
-                  className={`rounded-sm border p-6 space-y-4 cursor-pointer flex flex-col justify-between print-surface ${
+                  className={`border p-5 space-y-4 cursor-pointer flex flex-col justify-between transition-colors print-surface ${
                     isDone
-                      ? 'bg-[#e8e5c3] border-[#890304]'
-                      : 'bg-[#faf8eb] border-[#cfc9ac] hover:border-[#890304]'
+                      ? 'bg-[#e4dbc6] border-[#1a2921]'
+                      : 'bg-[#f5efdf] border-[#cfc5aa] hover:border-[#b94f36]'
                   }`}
                 >
                   <div className="space-y-4">
@@ -390,15 +390,15 @@ export const StoryboardSection: React.FC = () => {
                     />
 
                     <div className="flex items-start justify-between gap-4">
-                      <div className="flex items-baseline gap-2 min-w-0">
-                        <span className="text-sm font-bold text-[#890304] tabular-nums shrink-0">
+                      <div className="flex items-baseline gap-2.5 min-w-0">
+                        <span className="text-sm font-bold text-[#b94f36] tabular-nums shrink-0">
                           {String(shot.shotNumber).padStart(2, '0')}
                         </span>
                         <div className="min-w-0">
-                          <div className="text-sm font-semibold text-[#0f172a] truncate">
+                          <div className="text-sm font-bold text-[#1a2921] truncate">
                             {shot.framing}
                           </div>
-                          <div className="text-[11px] text-[#4b5563] tabular-nums">
+                          <div className="text-[11px] text-[#667167] tabular-nums">
                             {shot.timecode} · {shot.movement} · {shot.duration}
                           </div>
                         </div>
@@ -411,32 +411,32 @@ export const StoryboardSection: React.FC = () => {
                           toggleShot(shot.id);
                         }}
                         aria-label={`تحديد الكادر ${shot.shotNumber}`}
-                        className={`w-6 h-6 sm:w-5 sm:h-5 rounded-[2px] border flex items-center justify-center shrink-0 cursor-pointer ${
+                        className={`w-6 h-6 sm:w-5 sm:h-5 border flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
                           isDone
-                            ? 'bg-[#890304] border-[#890304] text-[#f8f2bf]'
-                            : 'border-[#8d8662] bg-transparent'
+                            ? 'bg-[#1a2921] border-[#1a2921] text-[#d5ad61]'
+                            : 'border-[#8e856d] bg-transparent'
                         }`}
                       >
                         {isDone && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
                       </button>
                     </div>
 
-                    <p className="text-xs sm:text-[13px] leading-[1.75] text-[#334155]">
+                    <p className="text-xs sm:text-[13px] leading-[1.8] text-[#465349]">
                       {shot.action}
                     </p>
                   </div>
 
-                  <div className="border-t border-[#cfc9ac] pt-3 space-y-1.5 text-[11.5px] leading-relaxed">
-                    <div className="text-[#334155]">
-                      <span className="text-[#890304] font-semibold">الديكور: </span>
+                  <div className="border-t border-[#cfc5aa] pt-3 space-y-1.5 text-[11.5px] leading-relaxed">
+                    <div className="text-[#465349]">
+                      <span className="text-[#b94f36] font-semibold">الديكور: </span>
                       {shot.decorCue}
                     </div>
-                    <div className="text-[#334155]">
-                      <span className="text-[#0f172a] font-semibold">الإضاءة: </span>
+                    <div className="text-[#465349]">
+                      <span className="text-[#1a2921] font-semibold">الإضاءة: </span>
                       {shot.lighting}
                     </div>
-                    <div className="text-[#334155]">
-                      <span className="text-[#4b5563] font-semibold">الصوت: </span>
+                    <div className="text-[#465349]">
+                      <span className="text-[#667167] font-semibold">الصوت: </span>
                       {shot.audio}
                     </div>
                     {matchedPanel && (
@@ -447,7 +447,7 @@ export const StoryboardSection: React.FC = () => {
                             e.stopPropagation();
                             setLightbox(matchedPanel);
                           }}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#890304] hover:text-[#6d0203] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#b94f36] hover:text-[#973d28] cursor-pointer"
                         >
                           <Maximize2 className="w-3.5 h-3.5" />
                           <span>تكبير صورة الكادر {shot.shotNumber}</span>

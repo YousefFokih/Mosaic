@@ -5,16 +5,19 @@
   --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
 
-  --color-canvas: #f3f0dc;
-  --color-surface: #e8e5c3;
-  --color-surface-elevated: #faf8eb;
-  --color-hairline: #cfc9ac;
-  --color-hairline-strong: #b4ad8b;
-  --color-ink: #0f172a;
-  --color-ink-muted: #334155;
-  --color-ink-subtle: #4b5563;
-  --color-accent: #890304;
-  --color-accent-hover: #6d0203;
+  --color-canvas: #eee6d5;
+  --color-surface: #e4dbc6;
+  --color-surface-elevated: #f5efdf;
+  --color-hairline: #cfc5aa;
+  --color-hairline-strong: #b6aa8a;
+  --color-ink: #1a2921;
+  --color-ink-muted: #465349;
+  --color-ink-subtle: #667167;
+  --color-accent: #b94f36;
+  --color-accent-hover: #973d28;
+  --color-forest: #24382d;
+  --color-forest-deep: #121b16;
+  --color-gold: #d5ad61;
 }
 
 :root {
@@ -1227,7 +1230,39 @@
   }
 }
 
-/* Utilities kept for Production Guide compatibility */
+/* Unified atmospheric editorial surfaces for Landing + Production Guide */
+.forest-field {
+  background-color: var(--forest);
+  background-image:
+    radial-gradient(ellipse at 10% 90%, rgba(184, 79, 54, 0.14), transparent 40%),
+    radial-gradient(ellipse at 90% 4%, rgba(213, 173, 97, 0.12), transparent 36%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.02) 75%, transparent 75%);
+  background-size: auto, auto, 54px 54px;
+  color: var(--paper-light);
+}
+
+.ink-field {
+  background-color: var(--ink-deep);
+  background-image:
+    radial-gradient(ellipse at 85% 15%, rgba(213, 173, 97, 0.08), transparent 40%),
+    radial-gradient(ellipse at 15% 85%, rgba(185, 79, 54, 0.09), transparent 40%);
+  color: var(--paper-light);
+}
+
+.mosaic-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  clip-path: polygon(6% 0, 100% 0, 100% 90%, 93% 100%, 0 100%, 0 10%);
+}
+
+.mosaic-frame-sm {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  clip-path: polygon(4% 0, 100% 0, 100% 92%, 96% 100%, 0 100%, 0 8%);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -1239,7 +1274,7 @@
 .scroll-subtle {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #b6b08d #e8e5c3;
+  scrollbar-color: #6f7c6e #1a2921;
 }
 
 .scroll-subtle::-webkit-scrollbar {
@@ -1248,11 +1283,11 @@
 }
 
 .scroll-subtle::-webkit-scrollbar-track {
-  background: #e8e5c3;
+  background: rgba(26, 41, 33, 0.14);
 }
 
 .scroll-subtle::-webkit-scrollbar-thumb {
-  background: #b6b08d;
+  background: #6f7c6e;
   border-radius: 9999px;
 }
 

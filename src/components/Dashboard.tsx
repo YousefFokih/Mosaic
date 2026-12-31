@@ -8,11 +8,24 @@ import {
   SHOT_STORAGE_KEY,
   readCheckedMap,
 } from '../lib/nav';
+import { ArrowIcon, EditorialLabel } from './MosaicMark';
 
 interface DashboardProps {
   onStartShooting: (boardId: string) => void;
   onSearch: () => void;
 }
+
+const BOARD_ACCENTS = [
+  '#d8ad59', // Gold
+  '#b8c2bd', // Silver
+  '#bd7654', // Copper
+  '#9b7650', // Wood
+  '#cfc5aa', // Linen
+  '#89906a', // Oil
+  '#a2a097', // Stone
+  '#b94f36', // Clay
+  '#d5ad61', // Gold
+];
 
 export function Dashboard({ onStartShooting, onSearch }: DashboardProps) {
   const [checkedShots, setCheckedShots] = useState<Record<string, boolean>>(() =>
@@ -64,92 +77,126 @@ export function Dashboard({ onStartShooting, onSearch }: DashboardProps) {
   return (
     <section
       aria-label="لوحة متابعة الإنتاج"
-      className="pt-8 pb-4 border-b border-[#cfc9ac] space-y-6 no-print"
+      className="forest-field border-b border-[#d5ad61]/20 no-print"
     >
-      <div className="bg-[#faf8eb] border border-[#cfc9ac] rounded-sm p-6 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#cfc9ac] pb-4">
-          <div className="space-y-1">
-            <h2 className="text-lg font-bold text-[#0f172a]">لوحة متابعة الإنتاج السريع</h2>
-            <p className="text-xs text-[#4b5563]">
-              اختر أي لوحة لتشغيل وضع التصوير الميداني أو ابحث فورًا داخل السيناريو واللقطات وتغطية الـ3 أيام.
-            </p>
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-9 py-12 sm:py-16 space-y-10">
+        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[#f5efdf]/18 pb-8">
+          <div className="space-y-3">
+            <EditorialLabel number="٠٠" tone="forest">
+              غرفة العمليات الميدانية
+            </EditorialLabel>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#f5efdf]">
+              متابعة التصوير <span className="text-[#d5ad61]">لحظة بلحظة.</span>
+            </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={onSearch}
-              className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-[#e8e5c3] text-[#0f172a] border border-[#b4ad8b] rounded-sm hover:border-[#890304] cursor-pointer whitespace-nowrap"
+              className="min-h-[44px] inline-flex items-center gap-2.5 px-5 py-2.5 text-xs font-medium bg-[#1a2921] text-[#f5efdf] border border-[#f5efdf]/22 hover:border-[#d5ad61] hover:text-[#d5ad61] transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Search className="w-3.5 h-3.5 text-[#890304]" />
-              <span>بحث سريع</span>
+              <Search className="w-3.5 h-3.5 text-[#d5ad61]" />
+              <span>بحث داخل الدليل</span>
             </button>
             <button
               type="button"
               onClick={() => onStartShooting(nextBoard.id)}
-              className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[#890304] text-[#f8f2bf] rounded-sm hover:bg-[#6d0203] cursor-pointer whitespace-nowrap"
+              className="min-h-[44px] inline-flex items-center gap-2.5 px-5 py-2.5 text-xs font-semibold bg-[#d5ad61] text-[#121b16] hover:bg-[#e5c47c] transition-colors cursor-pointer whitespace-nowrap"
             >
               <Clapperboard className="w-3.5 h-3.5" />
-              <span>بدء التصوير: {nextBoard.title}</span>
+              <span>بدء التصوير: {nextBoard.title.split('(')[0].trim()}</span>
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 tabular-nums">
-          <div className="space-y-2">
+        {/* Open hairline metrics row */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 tabular-nums">
+          <div className="space-y-3">
             <div className="flex items-baseline justify-between text-xs">
-              <span className="text-[#4b5563]">إنجاز لقطات الستوري بورد</span>
-              <span className="font-bold text-[#890304]">
+              <span className="text-[#f5efdf]/70">إنجاز كادرات الستوري بورد</span>
+              <span className="font-bold text-[#d5ad61]">
                 {doneShots} / {totalShots}
               </span>
             </div>
-            <div className="w-full h-2 bg-[#e8e5c3] border border-[#cfc9ac] rounded-[2px] overflow-hidden">
+            <div className="w-full h-1.5 bg-[#121b16] overflow-hidden">
               <div
-                className="h-full bg-[#890304]"
+                className="h-full bg-[#d5ad61] transition-all duration-300"
                 style={{ width: `${shootPercent}%` }}
               />
             </div>
-            <div className="text-[11px] text-[#4b5563]">{shootPercent}% مكتمل</div>
+            <p className="text-xs text-[#f5efdf]/55">{shootPercent}% من اللقطات جاهزة</p>
           </div>
 
-          <div className="space-y-1">
-            <div className="text-xs text-[#4b5563]">جاهزية تغطية الـ3 أيام (قبل 3 فبراير)</div>
-            <div className="text-xl font-bold text-[#0f172a]">
-              {resolvedDecisions} / {PENDING_DECISIONS.length}
+          <div className="space-y-2 md:border-r md:border-[#f5efdf]/15 md:pr-8">
+            <div className="text-xs text-[#f5efdf]/70">قرارات تغطية الـ3 أيام (قبل 3 فبراير)</div>
+            <div className="text-3xl font-bold text-[#f5efdf]">
+              {resolvedDecisions}{' '}
+              <span className="text-base font-medium text-[#f5efdf]/45">
+                / {PENDING_DECISIONS.length}
+              </span>
             </div>
-            <a href="#coverage" className="inline-block text-xs font-semibold text-[#890304] hover:underline">
-              مراجعة قائمة القرارات
+            <a
+              href="#coverage"
+              className="inline-flex items-center gap-2 text-xs font-medium text-[#d5ad61] hover:text-[#e5c47c] transition-colors"
+            >
+              <span>راجع خطة التغطية</span>
+              <ArrowIcon className="w-3.5! h-3.5!" />
             </a>
           </div>
 
-          <div className="space-y-1">
-            <div className="text-xs text-[#4b5563]">الأقسام المباشرة</div>
-            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-medium text-[#0f172a] pt-0.5">
-              <a href="#story-guide" className="hover:text-[#890304]">القصة</a>
-              <a href="#set-design" className="hover:text-[#890304]">الديكور</a>
-              <a href="#episodes-guide" className="hover:text-[#890304]">الحلقات</a>
-              <a href="#storyboard" className="hover:text-[#890304]">الستوري بورد</a>
-              <a href="#scripts" className="hover:text-[#890304]">السيناريو</a>
-              <a href="#hooks" className="hover:text-[#890304]">النشر</a>
+          <div className="space-y-3 md:border-r md:border-[#f5efdf]/15 md:pr-8">
+            <div className="text-xs text-[#f5efdf]/70">وصول سريع لأقسام الدليل</div>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[#f5efdf]/85">
+              <a href="#story-guide" className="hover:text-[#d5ad61] border-b border-transparent hover:border-[#d5ad61] pb-0.5 transition-colors">
+                القصة
+              </a>
+              <a href="#set-design" className="hover:text-[#d5ad61] border-b border-transparent hover:border-[#d5ad61] pb-0.5 transition-colors">
+                الديكور
+              </a>
+              <a href="#episodes-guide" className="hover:text-[#d5ad61] border-b border-transparent hover:border-[#d5ad61] pb-0.5 transition-colors">
+                الحلقات
+              </a>
+              <a href="#storyboard" className="hover:text-[#d5ad61] border-b border-transparent hover:border-[#d5ad61] pb-0.5 transition-colors">
+                الستوري بورد
+              </a>
+              <a href="#scripts" className="hover:text-[#d5ad61] border-b border-transparent hover:border-[#d5ad61] pb-0.5 transition-colors">
+                السيناريو
+              </a>
+              <a href="#hooks" className="hover:text-[#d5ad61] border-b border-transparent hover:border-[#d5ad61] pb-0.5 transition-colors">
+                النشر
+              </a>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-[#cfc9ac] pt-4 space-y-3">
-          <div className="text-xs font-semibold text-[#0f172a]">فتح وضع التصوير الميداني للوحة:</div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-            {ALL_STORYBOARDS.map((board) => {
+        {/* Open storyboard launch strip */}
+        <div className="border-t border-[#f5efdf]/15 pt-8 space-y-4">
+          <div className="text-xs text-[#f5efdf]/65">اختر أي لوحة لتشغيل وضع التصوير الميداني:</div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            {ALL_STORYBOARDS.map((board, idx) => {
               const boardDone = board.shots.filter((shot) => checkedShots[shot.id]).length;
+              const accent = BOARD_ACCENTS[idx % BOARD_ACCENTS.length];
               return (
                 <button
                   key={board.id}
                   type="button"
                   onClick={() => onStartShooting(board.id)}
-                  className="text-right p-3 bg-[#e8e5c3] border border-[#cfc9ac] rounded-sm hover:border-[#890304] cursor-pointer space-y-1"
+                  className="group text-right p-4 bg-[#1a2921]/85 border border-[#f5efdf]/14 hover:border-[#d5ad61] transition-colors cursor-pointer space-y-2"
                 >
-                  <div className="text-xs font-bold text-[#0f172a] truncate">{board.title}</div>
-                  <div className="text-[11px] text-[#4b5563] tabular-nums">
-                    {boardDone} / {board.shots.length} لقطة
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className="text-[11px] font-bold tabular-nums"
+                      style={{ color: accent }}
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-[11px] text-[#f5efdf]/55 tabular-nums">
+                      {boardDone}/{board.shots.length}
+                    </span>
+                  </div>
+                  <div className="text-xs font-semibold text-[#f5efdf] group-hover:text-[#d5ad61] transition-colors truncate">
+                    {board.title.split('(')[0].trim()}
                   </div>
                 </button>
               );

@@ -10,6 +10,16 @@ interface EpisodeShowcaseProps {
 
 type TrackFilter = 'all' | 'scout' | 'public';
 
+const MATERIAL_ACCENTS: Record<string, string> = {
+  gold: '#d8ad59',
+  silver: '#b8c2bd',
+  bronze: '#bd7654',
+  wood: '#9b7650',
+  linen: '#cfc5aa',
+  oil: '#89906a',
+  stone: '#a2a097',
+};
+
 export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
   revealSecrets,
   onToggleReveal,
@@ -19,96 +29,93 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
 
   const activeEpisode: EpisodeData = EPISODES[activeIndex];
   const activePoster = EPISODE_POSTERS[activeEpisode.number];
+  const activeAccent = MATERIAL_ACCENTS[activeEpisode.materialId] ?? '#d5ad61';
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#cfc9ac] pb-6 no-print">
-        <div className="flex flex-wrap items-center gap-1 bg-[#e8e5c3] border border-[#cfc9ac] p-1 rounded-sm max-w-full">
-          <button
-            type="button"
-            onClick={() => setTrackFilter('all')}
-            className={`min-h-[40px] sm:min-h-[36px] px-4 py-2 text-xs font-medium rounded-sm whitespace-nowrap shrink-0 cursor-pointer ${
-              trackFilter === 'all'
-                ? 'bg-[#890304] text-[#f8f2bf] font-semibold'
-                : 'text-[#334155] hover:text-[#890304]'
-            }`}
-          >
-            المسارين معًا
-          </button>
-          <button
-            type="button"
-            onClick={() => setTrackFilter('scout')}
-            className={`min-h-[40px] sm:min-h-[36px] px-4 py-2 text-xs font-medium rounded-sm whitespace-nowrap shrink-0 cursor-pointer ${
-              trackFilter === 'scout'
-                ? 'bg-[#890304] text-[#f8f2bf] font-semibold'
-                : 'text-[#334155] hover:text-[#890304]'
-            }`}
-          >
-            التيمات الكشفية
-          </button>
-          <button
-            type="button"
-            onClick={() => setTrackFilter('public')}
-            className={`min-h-[40px] sm:min-h-[36px] px-4 py-2 text-xs font-medium rounded-sm whitespace-nowrap shrink-0 cursor-pointer ${
-              trackFilter === 'public'
-                ? 'bg-[#890304] text-[#f8f2bf] font-semibold'
-                : 'text-[#334155] hover:text-[#890304]'
-            }`}
-          >
-            الجمهور العام
-          </button>
+    <div className="space-y-12">
+      {/* Filter + Secret Toggle Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#f5efdf]/18 pb-6 no-print">
+        <div className="flex flex-wrap items-center gap-1 bg-[#121b16] border border-[#f5efdf]/15 p-1 max-w-full">
+          {(
+            [
+              { id: 'all', label: 'المسارين معًا' },
+              { id: 'scout', label: 'التيمات الكشفية' },
+              { id: 'public', label: 'الجمهور العام' },
+            ] as { id: TrackFilter; label: string }[]
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setTrackFilter(tab.id)}
+              className={`min-h-[38px] px-4 py-2 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                trackFilter === tab.id
+                  ? 'bg-[#d5ad61] text-[#121b16] font-semibold'
+                  : 'text-[#f5efdf]/70 hover:text-[#f5efdf]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
 
         <button
           type="button"
           onClick={onToggleReveal}
-          className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-[#0f172a] bg-[#faf8eb] border border-[#b4ad8b] rounded-sm hover:border-[#890304] whitespace-nowrap shrink-0 cursor-pointer"
+          className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-[#d5ad61] bg-[#1a2921] border border-[#d5ad61]/40 hover:border-[#d5ad61] hover:text-[#e5c47c] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
         >
-          {revealSecrets ? (
-            <EyeOff className="w-3.5 h-3.5 text-[#890304]" />
-          ) : (
-            <Eye className="w-3.5 h-3.5 text-[#890304]" />
-          )}
+          {revealSecrets ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
           <span>{revealSecrets ? 'إخفاء الجملة السرية أثناء العرض' : 'كشف الجملة السرية'}</span>
         </button>
       </div>
 
-      {/* 7 Real Episode Posters Grid (click any poster to inspect its episode) */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 no-print">
+      {/* 7 Real Episode Posters Grid — material accent underline matching LandingPage */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3.5 no-print">
         {EPISODES.map((ep, idx) => {
           const isActive = idx === activeIndex;
           const poster = EPISODE_POSTERS[ep.number];
+          const accent = MATERIAL_ACCENTS[ep.materialId] ?? '#d5ad61';
           return (
             <button
               key={ep.number}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`min-w-0 text-right rounded-sm border overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#890304] ${
+              className={`group min-w-0 text-right border overflow-hidden cursor-pointer transition-colors focus-visible:outline-none ${
                 isActive
-                  ? 'bg-[#e8e5c3] border-[#890304]'
-                  : 'bg-[#faf8eb] border-[#cfc9ac] hover:border-[#890304]'
+                  ? 'bg-[#1a2921] border-[#d5ad61]'
+                  : 'bg-[#121b16]/80 border-[#f5efdf]/14 hover:border-[#f5efdf]/45'
               }`}
             >
               {poster && (
-                <div className="aspect-[3/4] w-full bg-[#0f172a] overflow-hidden">
+                <div className="aspect-[3/4] w-full bg-[#121b16] overflow-hidden relative">
                   <img
                     src={poster.src}
                     alt={poster.alt}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover block"
+                    className={`w-full h-full object-cover block transition-transform duration-500 ${
+                      isActive ? 'scale-[1.03]' : 'opacity-80 group-hover:opacity-100 group-hover:scale-[1.04]'
+                    }`}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[3px]"
+                    style={{ backgroundColor: isActive ? accent : 'transparent' }}
                   />
                 </div>
               )}
               <div className="p-3 space-y-1">
                 <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
-                  <span className={isActive ? 'text-[#890304] font-semibold' : 'text-[#4b5563]'}>
+                  <span className="font-bold" style={{ color: accent }}>
                     {String(ep.number).padStart(2, '0')}
                   </span>
-                  <span className="text-[#4b5563] truncate">{ep.daysLeft}</span>
+                  <span className="text-[#f5efdf]/50 truncate">{ep.daysLeft}</span>
                 </div>
-                <div className="text-sm font-semibold text-[#0f172a] truncate">
+                <div
+                  className={`text-sm font-semibold truncate transition-colors ${
+                    isActive ? 'text-[#f5efdf]' : 'text-[#f5efdf]/75 group-hover:text-[#f5efdf]'
+                  }`}
+                >
                   {ep.materialName}
                 </div>
               </div>
@@ -117,12 +124,12 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
         })}
       </div>
 
-      {/* Active Episode Details paired with its real poster */}
-      <article className="bg-[#faf8eb] border border-[#cfc9ac] rounded-sm p-6 print-surface no-print">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      {/* Active Episode Spotlight Stage */}
+      <article className="bg-[#1a2921]/90 border border-[#f5efdf]/16 p-6 sm:p-8 print-surface no-print">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {activePoster && (
-            <div className="lg:col-span-4 space-y-2">
-              <div className="aspect-[3/4] w-full overflow-hidden rounded-sm border border-[#cfc9ac] bg-[#0f172a]">
+            <div className="lg:col-span-4 space-y-3">
+              <div className="mosaic-frame-sm aspect-[3/4] w-full bg-[#121b16]">
                 <img
                   src={activePoster.src}
                   alt={activePoster.alt}
@@ -132,15 +139,17 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
                   className="w-full h-full object-cover block"
                 />
               </div>
-              <p className="text-xs text-[#4b5563]">{activePoster.caption}</p>
+              <p className="text-xs text-[#f5efdf]/60">{activePoster.caption}</p>
             </div>
           )}
 
           <div className="lg:col-span-8 space-y-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#cfc9ac] pb-4">
-              <div className="space-y-1">
-                <div className="text-xs text-[#4b5563] flex flex-wrap items-center gap-2 tabular-nums">
-                  <span>الحلقة {activeEpisode.number} من 7</span>
+            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#f5efdf]/16 pb-5">
+              <div className="space-y-1.5">
+                <div className="text-xs text-[#f5efdf]/60 flex flex-wrap items-center gap-2 tabular-nums">
+                  <span style={{ color: activeAccent }} className="font-semibold">
+                    الحلقة {activeEpisode.number} من 7
+                  </span>
                   <span aria-hidden="true">·</span>
                   <span>خامة {activeEpisode.materialName}</span>
                   <span aria-hidden="true">·</span>
@@ -148,56 +157,59 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
                   <span aria-hidden="true">·</span>
                   <span>{activeEpisode.duration}</span>
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#0f172a] editorial-balance">
+                <h3 className="text-2xl sm:text-4xl font-bold text-[#f5efdf] editorial-balance leading-snug">
                   {activeEpisode.title}
                 </h3>
               </div>
 
-              <div className="text-right sm:text-left">
-                <div className="text-xs text-[#4b5563]">كلمة الشفرة</div>
-                <div className="text-2xl font-bold text-[#890304] min-w-[72px]">
-                  {revealSecrets ? activeEpisode.secretWord : '••••'}
+              <div className="text-right sm:text-left shrink-0">
+                <div className="text-[11px] text-[#f5efdf]/55">كلمة الشفرة</div>
+                <div
+                  className="text-3xl font-bold min-w-[72px]"
+                  style={{ color: activeAccent }}
+                >
+                  {revealSecrets ? activeEpisode.secretWord : '؟'}
                 </div>
               </div>
             </div>
 
-            <p className="text-[15px] leading-[1.85] text-[#334155]">
+            <p className="text-base leading-[1.95] text-[#f5efdf]/85 max-w-2xl">
               {activeEpisode.summary}
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-[#cfc9ac] pt-6">
-              <div>
-                <div className="text-xs text-[#4b5563] mb-1">مزاج الإضاءة</div>
-                <div className="text-sm font-semibold text-[#0f172a]">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-[#f5efdf]/14 pt-6">
+              <div className="space-y-1">
+                <div className="text-[11px] text-[#f5efdf]/50">مزاج الإضاءة</div>
+                <div className="text-sm font-semibold text-[#f5efdf]">
                   {activeEpisode.lightingMood.name}
                 </div>
-                <p className="text-xs leading-relaxed text-[#4b5563] mt-1">
+                <p className="text-xs leading-relaxed text-[#f5efdf]/65 pt-0.5">
                   {activeEpisode.lightingMood.description}
                 </p>
               </div>
 
-              <div>
-                <div className="text-xs text-[#4b5563] mb-1">مصدر صوت المعلّم</div>
-                <div className="text-sm font-medium text-[#0f172a] leading-relaxed">
+              <div className="space-y-1">
+                <div className="text-[11px] text-[#f5efdf]/50">مصدر صوت المعلّم</div>
+                <div className="text-sm font-medium text-[#f5efdf] leading-relaxed">
                   {activeEpisode.voiceSource}
                 </div>
               </div>
 
-              <div>
-                <div className="text-xs text-[#4b5563] mb-1">زاوية التصوير الرئيسية</div>
-                <div className="text-sm font-medium text-[#0f172a] leading-relaxed">
+              <div className="space-y-1">
+                <div className="text-[11px] text-[#f5efdf]/50">زاوية التصوير الرئيسية</div>
+                <div className="text-sm font-medium text-[#f5efdf] leading-relaxed">
                   {activeEpisode.primaryAngle}
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-[#cfc9ac] pt-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-[#f5efdf]/14 pt-6">
               {(trackFilter === 'all' || trackFilter === 'scout') && (
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold text-[#890304]">
+                  <div className="text-xs font-semibold" style={{ color: activeAccent }}>
                     مسار التيمات الكشفية · {activeEpisode.scoutCipher.type}
                   </div>
-                  <p className="text-sm leading-[1.8] text-[#334155]">
+                  <p className="text-sm leading-[1.85] text-[#f5efdf]/80">
                     {revealSecrets
                       ? activeEpisode.scoutCipher.detail
                       : 'تم إخفاء تفاصيل فك الشفرة مؤقتًا لتشجيع النقاش أثناء العرض — اضغط «كشف الجملة السرية» لعرض الحل.'}
@@ -207,11 +219,11 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
 
               {(trackFilter === 'all' || trackFilter === 'public') && (
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold text-[#890304]">
+                  <div className="text-xs font-semibold text-[#d5ad61]">
                     مسار الجمهور العام · اللغز البصري
                   </div>
-                  <p className="text-sm font-medium text-[#0f172a]">{activeEpisode.visualPuzzle.clue}</p>
-                  <p className="text-sm leading-[1.8] text-[#4b5563]">
+                  <p className="text-sm font-medium text-[#f5efdf]">{activeEpisode.visualPuzzle.clue}</p>
+                  <p className="text-sm leading-[1.85] text-[#f5efdf]/65">
                     {revealSecrets
                       ? activeEpisode.visualPuzzle.hiddenMark
                       : 'العلامة الخفية تظهر بوضوح أكبر عند تجميع الحلقات السبع معًا في النهاية.'}
@@ -220,14 +232,14 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
               )}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-[#cfc9ac] pt-6">
-              <div>
-                <div className="text-xs text-[#4b5563] mb-1">لحظة الأومج البصرية</div>
-                <p className="text-sm leading-[1.8] text-[#0f172a]">{activeEpisode.omgMoment}</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-[#f5efdf]/14 pt-6">
+              <div className="space-y-1">
+                <div className="text-[11px] text-[#f5efdf]/50">لحظة الأومج البصرية</div>
+                <p className="text-sm leading-[1.85] text-[#f5efdf]/90">{activeEpisode.omgMoment}</p>
               </div>
-              <div>
-                <div className="text-xs text-[#4b5563] mb-1">الخطاف (آخر 3 ثواني — حركة + صوت)</div>
-                <p className="text-sm leading-[1.8] font-semibold text-[#890304]">
+              <div className="space-y-1">
+                <div className="text-[11px] text-[#f5efdf]/50">الخطاف (آخر 3 ثواني — حركة + صوت)</div>
+                <p className="text-sm leading-[1.85] font-semibold" style={{ color: activeAccent }}>
                   {activeEpisode.hookActionSound}
                 </p>
               </div>
@@ -236,21 +248,23 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
         </div>
       </article>
 
-      {/* Modern Comparison Slate Grid (replaces plain Word-style table) */}
-      <div className="space-y-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#cfc9ac] pb-4">
-          <h3 className="text-lg font-bold text-[#0f172a]">
-            مقارنة الحلقات السبع في نظرة واحدة
+      {/* Modern 7-Episode Editorial Comparison Grid */}
+      <div className="space-y-6 pt-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#f5efdf]/18 pb-4">
+          <h3 className="text-xl font-bold text-[#f5efdf]">
+            الحلقات السبع في نظرة واحدة
           </h3>
-          <span className="text-xs text-[#4b5563] no-print">
-            اضغط على أي حلقة لعرض بوسترها وتفاصيلها الكاملة بالأعلى
+          <span className="text-xs text-[#f5efdf]/55 no-print">
+            اضغط على أي حلقة لتكبير بوسترها وتفاصيلها بالأعلى
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {EPISODES.map((ep, idx) => {
             const isSelected = idx === activeIndex;
             const isFinale = ep.number === 7;
+            const accent = MATERIAL_ACCENTS[ep.materialId] ?? '#d5ad61';
+            const poster = EPISODE_POSTERS[ep.number];
             return (
               <article
                 key={ep.number}
@@ -263,63 +277,64 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
                     setActiveIndex(idx);
                   }
                 }}
-                className={`rounded-sm border flex flex-col justify-between overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#890304] ${
+                className={`border flex flex-col justify-between overflow-hidden cursor-pointer transition-colors focus-visible:outline-none ${
                   isFinale ? 'md:col-span-2' : ''
                 } ${
                   isSelected
-                    ? 'bg-[#e8e5c3] border-[#890304]'
-                    : 'bg-[#faf8eb] border-[#cfc9ac] hover:border-[#890304]'
+                    ? 'bg-[#1a2921] border-[#d5ad61]'
+                    : 'bg-[#121b16]/75 border-[#f5efdf]/14 hover:border-[#f5efdf]/40'
                 }`}
               >
-                {/* Header Band */}
-                <div className="p-6 pb-4 flex flex-wrap items-start justify-between gap-4 border-b border-[#cfc9ac]">
-                  <div className="flex items-start gap-4 min-w-0">
-                    <span
-                      className={`text-2xl font-bold leading-none tabular-nums shrink-0 ${
-                        isSelected || isFinale ? 'text-[#890304]' : 'text-[#0f172a]'
-                      }`}
-                    >
-                      {String(ep.number).padStart(2, '0')}
-                    </span>
-                    <div className="min-w-0 space-y-1">
-                      <h4 className="text-base font-bold text-[#0f172a] leading-snug">
+                <div className="p-6 flex items-start gap-5 border-b border-[#f5efdf]/12">
+                  {poster && (
+                    <img
+                      src={poster.src}
+                      alt={ep.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-14 sm:w-16 aspect-[3/4] object-cover shrink-0 bg-[#121b16] hidden sm:block"
+                    />
+                  )}
+                  <div className="flex-1 min-w-0 flex flex-wrap items-start justify-between gap-4">
+                    <div className="min-w-0 space-y-1.5">
+                      <div className="flex items-center gap-2.5 text-xs tabular-nums">
+                        <span className="font-bold" style={{ color: accent }}>
+                          {String(ep.number).padStart(2, '0')}
+                        </span>
+                        <span className="text-[#f5efdf]/65 font-medium">{ep.materialName}</span>
+                        <span aria-hidden="true" className="text-[#f5efdf]/30">·</span>
+                        <span className="text-[#f5efdf]/50">{ep.dateLabel}</span>
+                        <span aria-hidden="true" className="text-[#f5efdf]/30">·</span>
+                        <span className="text-[#f5efdf]/50">{ep.duration}</span>
+                      </div>
+                      <h4 className="text-lg font-bold text-[#f5efdf] leading-snug">
                         {ep.title}
                       </h4>
-                      <div className="text-xs text-[#4b5563] flex flex-wrap items-center gap-2 tabular-nums">
-                        <span className="font-semibold text-[#334155]">{ep.materialName}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{ep.dateLabel}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{ep.duration}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{ep.daysLeft}</span>
-                      </div>
                     </div>
-                  </div>
 
-                  <div className="text-right sm:text-left shrink-0">
-                    <div className="text-[11px] text-[#4b5563]">الكلمة السرية</div>
-                    <div className="text-lg font-bold text-[#890304] tabular-nums">
-                      {revealSecrets ? ep.secretWord : '••••'}
+                    <div className="text-right sm:text-left shrink-0">
+                      <div className="text-[10px] text-[#f5efdf]/45">الشفرة</div>
+                      <div className="text-lg font-bold" style={{ color: accent }}>
+                        {revealSecrets ? ep.secretWord : '؟'}
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Body Content */}
                 <div className="p-6 space-y-4 flex-1">
-                  <p className="text-sm leading-[1.8] text-[#334155]">{ep.summary}</p>
+                  <p className="text-sm leading-[1.85] text-[#f5efdf]/80">{ep.summary}</p>
 
                   <div
-                    className={`grid grid-cols-1 gap-4 pt-4 border-t border-[#cfc9ac] ${
+                    className={`grid grid-cols-1 gap-4 pt-4 border-t border-[#f5efdf]/12 ${
                       trackFilter === 'all' ? 'sm:grid-cols-2' : ''
                     }`}
                   >
                     {(trackFilter === 'all' || trackFilter === 'scout') && (
                       <div className="space-y-1">
-                        <div className="text-[11px] font-semibold text-[#890304]">
+                        <div className="text-[11px] font-semibold" style={{ color: accent }}>
                           الشفرة الكشفية · {ep.scoutCipher.type}
                         </div>
-                        <p className="text-xs leading-[1.75] text-[#334155]">
+                        <p className="text-xs leading-[1.75] text-[#f5efdf]/70">
                           {revealSecrets ? ep.scoutCipher.detail : 'مخفي أثناء العرض'}
                         </p>
                       </div>
@@ -327,10 +342,10 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
 
                     {(trackFilter === 'all' || trackFilter === 'public') && (
                       <div className="space-y-1">
-                        <div className="text-[11px] font-semibold text-[#0f172a]">
+                        <div className="text-[11px] font-semibold text-[#d5ad61]">
                           اللغز البصري
                         </div>
-                        <p className="text-xs leading-[1.75] text-[#334155]">
+                        <p className="text-xs leading-[1.75] text-[#f5efdf]/70">
                           {ep.visualPuzzle.clue}
                         </p>
                       </div>
@@ -338,21 +353,16 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
                   </div>
                 </div>
 
-                {/* Bottom Footer Strip */}
-                <div
-                  className={`px-6 py-4 border-t border-[#cfc9ac] grid grid-cols-1 sm:grid-cols-3 gap-4 ${
-                    isSelected ? 'bg-[#faf8eb]' : 'bg-[#e8e5c3]'
-                  }`}
-                >
+                <div className="px-6 py-4 border-t border-[#f5efdf]/12 bg-[#121b16]/60 grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="sm:col-span-2 space-y-1">
-                    <div className="text-[11px] text-[#4b5563]">الخطاف (آخر 3 ثواني)</div>
-                    <p className="text-xs font-semibold leading-relaxed text-[#890304]">
+                    <div className="text-[11px] text-[#f5efdf]/45">الخطاف (آخر 3 ثواني)</div>
+                    <p className="text-xs font-semibold leading-relaxed text-[#d5ad61]">
                       {ep.hookActionSound}
                     </p>
                   </div>
-                  <div className="space-y-1 sm:border-r sm:border-[#cfc9ac] sm:pr-4">
-                    <div className="text-[11px] text-[#4b5563]">مزاج الإضاءة</div>
-                    <p className="text-xs font-semibold text-[#0f172a]">
+                  <div className="space-y-1 sm:border-r sm:border-[#f5efdf]/12 sm:pr-4">
+                    <div className="text-[11px] text-[#f5efdf]/45">مزاج الإضاءة</div>
+                    <p className="text-xs font-semibold text-[#f5efdf]">
                       {ep.lightingMood.name}
                     </p>
                   </div>

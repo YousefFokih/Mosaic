@@ -81,16 +81,16 @@ export function SetMode({ boardId, onClose }: SetModeProps) {
       role="dialog"
       aria-modal="true"
       aria-label="وضع التصوير الميداني"
-      className="fixed inset-0 z-50 h-[100dvh] bg-[#f3f0dc] flex flex-col overflow-hidden no-print"
+      className="fixed inset-0 z-50 h-[100dvh] forest-field flex flex-col overflow-hidden no-print"
     >
       {/* Top Bar */}
-      <div className="shrink-0 bg-[#e8e5c3] border-b border-[#cfc9ac] pt-[env(safe-area-inset-top)]">
-        <div className="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="shrink-0 bg-[#121b16] border-b border-[#f5efdf]/15 pt-[env(safe-area-inset-top)]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-sm sm:text-base font-bold text-[#0f172a] truncate">
+            <h2 className="text-sm sm:text-base font-bold text-[#f5efdf] truncate">
               وضع التصوير الميداني — {board.title}
             </h2>
-            <div className="text-xs text-[#4b5563] tabular-nums">
+            <div className="text-xs text-[#d5ad61] tabular-nums">
               {boardDone} / {board.shots.length} لقطة مكتملة · لقطة {shotIndex + 1} من {board.shots.length}
             </div>
           </div>
@@ -100,10 +100,10 @@ export function SetMode({ boardId, onClose }: SetModeProps) {
               aria-label="اختر اللوحة"
               value={activeBoardId}
               onChange={(e) => switchBoard(e.target.value)}
-              className="min-h-[38px] px-3 text-xs font-medium bg-[#faf8eb] text-[#0f172a] border border-[#b4ad8b] rounded-sm focus:outline-none focus:border-[#890304]"
+              className="min-h-[38px] px-3 text-xs font-medium bg-[#1a2921] text-[#f5efdf] border border-[#f5efdf]/25 focus:outline-none focus:border-[#d5ad61]"
             >
               {ALL_STORYBOARDS.map((b) => (
-                <option key={b.id} value={b.id}>
+                <option key={b.id} value={b.id} className="bg-[#121b16] text-[#f5efdf]">
                   {b.title}
                 </option>
               ))}
@@ -113,7 +113,7 @@ export function SetMode({ boardId, onClose }: SetModeProps) {
               type="button"
               onClick={onClose}
               aria-label="إغلاق وضع التصوير"
-              className="min-h-[38px] inline-flex items-center gap-1.5 px-3 text-xs font-semibold bg-[#faf8eb] text-[#0f172a] border border-[#cfc9ac] rounded-sm hover:border-[#890304] cursor-pointer"
+              className="min-h-[38px] inline-flex items-center gap-1.5 px-3 text-xs font-semibold bg-[#1a2921] text-[#f5efdf] border border-[#f5efdf]/22 hover:border-[#d5ad61] hover:text-[#d5ad61] cursor-pointer"
             >
               <X className="w-4 h-4" />
               <span className="hidden sm:inline">إغلاق</span>
@@ -127,7 +127,7 @@ export function SetMode({ boardId, onClose }: SetModeProps) {
         <div className="max-w-5xl mx-auto p-4 sm:p-6 space-y-6">
           {shot && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div className="lg:col-span-6 bg-[#0f172a] border border-[#cfc9ac] rounded-sm overflow-hidden">
+              <div className="lg:col-span-6 bg-[#121b16] border border-[#f5efdf]/18 overflow-hidden">
                 {panelCrop ? (
                   <svg
                     viewBox={`${panelCrop.vx} ${panelCrop.vy} ${panelCrop.vw} ${panelCrop.vh}`}
@@ -145,27 +145,27 @@ export function SetMode({ boardId, onClose }: SetModeProps) {
                     />
                   </svg>
                 ) : (
-                  <div className="aspect-video flex items-center justify-center p-8 text-xs text-[#e8e5c3]">
+                  <div className="aspect-video flex items-center justify-center p-8 text-xs text-[#f5efdf]/60">
                     لا توجد صورة مقتصة لهذا الكادر.
                   </div>
                 )}
               </div>
 
-              <div className="lg:col-span-6 bg-[#faf8eb] border border-[#cfc9ac] rounded-sm p-6 space-y-4">
-                <div className="flex items-start justify-between gap-4 border-b border-[#cfc9ac] pb-4">
+              <div className="lg:col-span-6 bg-[#1a2921]/90 border border-[#f5efdf]/15 p-6 space-y-5">
+                <div className="flex items-start justify-between gap-4 border-b border-[#f5efdf]/15 pb-4">
                   <div className="space-y-1">
-                    <div className="text-xs font-semibold text-[#890304] tabular-nums">
+                    <div className="text-xs font-semibold text-[#d5ad61] tabular-nums">
                       كادر {String(shot.shotNumber).padStart(2, '0')} · {shot.timecode} · {shot.duration}
                     </div>
-                    <h3 className="text-xl font-bold text-[#0f172a]">{shot.framing}</h3>
+                    <h3 className="text-xl font-bold text-[#f5efdf]">{shot.framing}</h3>
                   </div>
                   <button
                     type="button"
                     onClick={() => toggleShot(shot.id)}
-                    className={`min-h-[42px] inline-flex items-center gap-2 px-4 text-xs font-semibold rounded-sm border cursor-pointer shrink-0 ${
+                    className={`min-h-[42px] inline-flex items-center gap-2 px-4 text-xs font-semibold border cursor-pointer shrink-0 transition-colors ${
                       isDone
-                        ? 'bg-[#890304] border-[#890304] text-[#f8f2bf]'
-                        : 'bg-[#e8e5c3] border-[#b4ad8b] text-[#0f172a] hover:border-[#890304]'
+                        ? 'bg-[#d5ad61] border-[#d5ad61] text-[#121b16]'
+                        : 'bg-[#121b16] border-[#f5efdf]/25 text-[#f5efdf] hover:border-[#d5ad61]'
                     }`}
                   >
                     <Check className="w-4 h-4" />
@@ -173,26 +173,26 @@ export function SetMode({ boardId, onClose }: SetModeProps) {
                   </button>
                 </div>
 
-                <p className="text-sm leading-[1.85] text-[#0f172a]">{shot.action}</p>
+                <p className="text-sm leading-[1.9] text-[#f5efdf]/90">{shot.action}</p>
 
-                <dl className="divide-y divide-[#cfc9ac] border-t border-b border-[#cfc9ac] text-xs">
-                  <div className="py-2.5 flex items-baseline justify-between gap-4">
-                    <dt className="text-[#4b5563]">الكاميرا والعدسة</dt>
-                    <dd className="font-semibold text-[#0f172a]">
+                <dl className="divide-y divide-[#f5efdf]/12 border-t border-b border-[#f5efdf]/12 text-xs">
+                  <div className="py-3 flex items-baseline justify-between gap-4">
+                    <dt className="text-[#f5efdf]/55">الكاميرا والعدسة</dt>
+                    <dd className="font-semibold text-[#d5ad61]">
                       {shot.cameraZone} · {shot.lens} ({shot.movement})
                     </dd>
                   </div>
-                  <div className="py-2.5 flex items-baseline justify-between gap-4">
-                    <dt className="text-[#4b5563]">الإضاءة</dt>
-                    <dd className="font-semibold text-[#0f172a]">{shot.lighting}</dd>
+                  <div className="py-3 flex items-baseline justify-between gap-4">
+                    <dt className="text-[#f5efdf]/55">الإضاءة</dt>
+                    <dd className="font-semibold text-[#f5efdf]">{shot.lighting}</dd>
                   </div>
-                  <div className="py-2.5 flex items-baseline justify-between gap-4">
-                    <dt className="text-[#4b5563]">الديكور الظاهر</dt>
-                    <dd className="text-[#334155] text-left">{shot.decorCue}</dd>
+                  <div className="py-3 flex items-baseline justify-between gap-4">
+                    <dt className="text-[#f5efdf]/55">الديكور الظاهر</dt>
+                    <dd className="text-[#f5efdf]/80 text-left">{shot.decorCue}</dd>
                   </div>
-                  <div className="py-2.5 flex items-baseline justify-between gap-4">
-                    <dt className="text-[#4b5563]">الصوت</dt>
-                    <dd className="text-[#334155] text-left">{shot.audio}</dd>
+                  <div className="py-3 flex items-baseline justify-between gap-4">
+                    <dt className="text-[#f5efdf]/55">الصوت</dt>
+                    <dd className="text-[#f5efdf]/80 text-left">{shot.audio}</dd>
                   </div>
                 </dl>
               </div>
@@ -200,8 +200,8 @@ export function SetMode({ boardId, onClose }: SetModeProps) {
           )}
 
           {/* Shot Strip */}
-          <div className="space-y-2">
-            <div className="text-xs font-semibold text-[#4b5563]">كل كادرات اللوحة</div>
+          <div className="space-y-3">
+            <div className="text-xs font-medium text-[#f5efdf]/65">كل كادرات اللوحة</div>
             <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-2">
               {board.shots.map((s, idx) => {
                 const active = idx === shotIndex;
@@ -211,12 +211,12 @@ export function SetMode({ boardId, onClose }: SetModeProps) {
                     key={s.id}
                     type="button"
                     onClick={() => setShotIndex(idx)}
-                    className={`min-h-[40px] px-2 text-xs font-semibold rounded-sm border tabular-nums cursor-pointer flex items-center justify-center gap-1 ${
+                    className={`min-h-[40px] px-2 text-xs font-semibold border tabular-nums cursor-pointer flex items-center justify-center gap-1 transition-colors ${
                       active
-                        ? 'bg-[#890304] border-[#890304] text-[#f8f2bf]'
+                        ? 'bg-[#d5ad61] border-[#d5ad61] text-[#121b16]'
                         : done
-                          ? 'bg-[#e8e5c3] border-[#890304] text-[#890304]'
-                          : 'bg-[#faf8eb] border-[#cfc9ac] text-[#0f172a] hover:border-[#890304]'
+                          ? 'bg-[#1a2921] border-[#d5ad61]/70 text-[#d5ad61]'
+                          : 'bg-[#121b16]/80 border-[#f5efdf]/15 text-[#f5efdf]/80 hover:border-[#d5ad61]'
                     }`}
                   >
                     <span>{String(s.shotNumber).padStart(2, '0')}</span>
@@ -230,13 +230,13 @@ export function SetMode({ boardId, onClose }: SetModeProps) {
       </div>
 
       {/* Bottom Prev / Next Controls */}
-      <div className="shrink-0 bg-[#e8e5c3] border-t border-[#cfc9ac] pb-[env(safe-area-inset-bottom)]">
-        <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div className="shrink-0 bg-[#121b16] border-t border-[#f5efdf]/15 pb-[env(safe-area-inset-bottom)]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
           <button
             type="button"
             disabled={shotIndex === 0}
             onClick={() => setShotIndex((prev) => Math.max(prev - 1, 0))}
-            className="min-h-[42px] inline-flex items-center gap-1.5 px-4 text-xs font-semibold bg-[#faf8eb] text-[#0f172a] border border-[#b4ad8b] rounded-sm hover:border-[#890304] disabled:opacity-40 cursor-pointer"
+            className="min-h-[42px] inline-flex items-center gap-1.5 px-4 text-xs font-semibold bg-[#1a2921] text-[#f5efdf] border border-[#f5efdf]/25 hover:border-[#d5ad61] disabled:opacity-35 cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
             <span>السابق</span>
@@ -246,7 +246,7 @@ export function SetMode({ boardId, onClose }: SetModeProps) {
             type="button"
             disabled={shotIndex >= board.shots.length - 1}
             onClick={() => setShotIndex((prev) => Math.min(prev + 1, board.shots.length - 1))}
-            className="min-h-[42px] inline-flex items-center gap-1.5 px-4 text-xs font-semibold bg-[#890304] text-[#f8f2bf] rounded-sm hover:bg-[#6d0203] disabled:opacity-40 cursor-pointer"
+            className="min-h-[42px] inline-flex items-center gap-1.5 px-4 text-xs font-semibold bg-[#d5ad61] text-[#121b16] hover:bg-[#e5c47c] disabled:opacity-35 cursor-pointer"
           >
             <span>التالي</span>
             <ChevronLeft className="w-4 h-4" />

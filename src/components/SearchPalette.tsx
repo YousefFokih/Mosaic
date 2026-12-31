@@ -174,36 +174,36 @@ export function SearchPalette({ onClose }: SearchPaletteProps) {
       role="dialog"
       aria-modal="true"
       aria-label="بحث في دليل MOSAIC"
-      className="fixed inset-0 z-50 bg-[#0f172a]/70 flex items-start justify-center p-4 pt-[max(2rem,env(safe-area-inset-top))] no-print"
+      className="fixed inset-0 z-50 bg-[#121b16]/82 backdrop-blur-sm flex items-start justify-center p-4 pt-[max(2.5rem,env(safe-area-inset-top))] no-print"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-[#faf8eb] border border-[#890304] rounded-sm overflow-hidden"
+        className="w-full max-w-2xl bg-[#1a2921] border border-[#d5ad61]/40 text-[#f5efdf] overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-[#cfc9ac] bg-[#f3f0dc]">
-          <Search className="w-4 h-4 text-[#890304] shrink-0" />
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-[#f5efdf]/15 bg-[#121b16]">
+          <Search className="w-4 h-4 text-[#d5ad61] shrink-0" />
           <input
             ref={inputRef}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="ابحث عن حلقة، كادر، قاعدة، خطاف، أو دور في تغطية الـ3 أيام..."
-            className="w-full bg-transparent text-sm text-[#0f172a] placeholder:text-[#4b5563] focus:outline-none"
+            className="w-full bg-transparent text-sm text-[#f5efdf] placeholder:text-[#f5efdf]/45 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="إغلاق البحث"
-            className="inline-flex items-center justify-center w-8 h-8 rounded-sm border border-[#cfc9ac] bg-[#faf8eb] text-[#0f172a] hover:border-[#890304] cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center w-8 h-8 border border-[#f5efdf]/20 bg-[#1a2921] text-[#f5efdf]/80 hover:border-[#d5ad61] hover:text-[#d5ad61] cursor-pointer shrink-0 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="max-h-[65dvh] overflow-y-auto scroll-subtle divide-y divide-[#cfc9ac]">
+        <div className="max-h-[65dvh] overflow-y-auto scroll-subtle divide-y divide-[#f5efdf]/10">
           {results.length === 0 ? (
-            <div className="p-8 text-center text-sm text-[#4b5563]">
+            <div className="p-8 text-center text-sm text-[#f5efdf]/60">
               لا توجد نتائج مطابقة لـ «{query}».
             </div>
           ) : (
@@ -212,15 +212,15 @@ export function SearchPalette({ onClose }: SearchPaletteProps) {
                 key={item.id}
                 type="button"
                 onClick={() => navigate(item.anchor)}
-                className="w-full text-right p-4 hover:bg-[#e8e5c3] cursor-pointer space-y-1 block"
+                className="w-full text-right p-4 sm:px-5 hover:bg-[#24382d] cursor-pointer space-y-1 block transition-colors"
               >
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-sm font-bold text-[#0f172a]">{item.title}</span>
-                  <span className="text-[11px] font-semibold text-[#890304] shrink-0">
+                  <span className="text-sm font-semibold text-[#f5efdf]">{item.title}</span>
+                  <span className="text-[11px] font-semibold text-[#d5ad61] shrink-0">
                     {item.section}
                   </span>
                 </div>
-                <p className="text-xs text-[#4b5563] line-clamp-2 leading-relaxed">
+                <p className="text-xs text-[#f5efdf]/60 line-clamp-2 leading-relaxed">
                   {item.detail}
                 </p>
               </button>

@@ -21,9 +21,6 @@ const ZONE_META: Record<
   SL: { label: 'سلايدر القادة', camX: 34, camY: 72, targetX: 68, targetY: 22 },
 };
 
-/**
- * Flat architectural top-down schematic using single font & single crimson accent.
- */
 export const ShotFramingDiagram: React.FC<ShotFramingDiagramProps> = ({
   zone,
   shotNumber,
@@ -40,18 +37,18 @@ export const ShotFramingDiagram: React.FC<ShotFramingDiagramProps> = ({
 
   return (
     <div className="space-y-1.5" aria-label={`مخطط زاوية الكاميرا للكادر ${shotNumber} (${m.label})`}>
-      <div className="w-full aspect-[16/7] rounded-[2px] border border-[#cfc9ac] bg-[#0f172a] overflow-hidden">
+      <div className="w-full aspect-[16/7] border border-[#24382d]/20 bg-[#121b16] overflow-hidden">
         <svg
           viewBox="0 0 120 96"
           className="w-full h-full block"
           preserveAspectRatio="xMidYMid slice"
         >
           {/* Back rustic plank wood wall */}
-          <rect x="44" y="6" width="72" height="10" fill="#64748b" opacity="0.5" />
-          <rect x="64" y="6" width="22" height="4" fill="#e8e5c3" opacity="0.65" />
+          <rect x="44" y="6" width="72" height="10" fill="#78805d" opacity="0.45" />
+          <rect x="64" y="6" width="22" height="4" fill="#d5ad61" opacity="0.7" />
           {/* Wooden leaning ladder on right */}
-          <line x1="112" y1="16" x2="116" y2="48" stroke="#e8e5c3" strokeWidth="1.3" opacity="0.7" />
-          <line x1="116" y1="16" x2="119" y2="48" stroke="#e8e5c3" strokeWidth="1.3" opacity="0.7" />
+          <line x1="112" y1="16" x2="116" y2="48" stroke="#eee6d5" strokeWidth="1.3" opacity="0.65" />
+          <line x1="116" y1="16" x2="119" y2="48" stroke="#eee6d5" strokeWidth="1.3" opacity="0.65" />
 
           {/* Frosted glass booth (left) */}
           <rect
@@ -59,50 +56,50 @@ export const ShotFramingDiagram: React.FC<ShotFramingDiagramProps> = ({
             y="16"
             width="32"
             height="38"
-            fill="#e8e5c3"
-            fillOpacity="0.14"
-            stroke="#e8e5c3"
-            strokeWidth="1.2"
+            fill="#eee6d5"
+            fillOpacity="0.1"
+            stroke="#eee6d5"
+            strokeWidth="1.1"
             strokeDasharray="3 2"
           />
-          <text x="22" y="37" fill="#e8e5c3" fontSize="6" textAnchor="middle" opacity="0.9">
+          <text x="22" y="37" fill="#eee6d5" fontSize="6" textAnchor="middle" opacity="0.85">
             مصنفر
           </text>
 
           {/* Burlap-wrapped square pillars */}
-          <rect x="43" y="42" width="7" height="7" fill="#e8e5c3" fillOpacity="0.4" stroke="#f8f2bf" strokeWidth="0.6" />
-          <rect x="92" y="42" width="7" height="7" fill="#e8e5c3" fillOpacity="0.4" stroke="#f8f2bf" strokeWidth="0.6" />
+          <rect x="43" y="42" width="7" height="7" fill="#9b7650" fillOpacity="0.65" stroke="#f5efdf" strokeWidth="0.6" />
+          <rect x="92" y="42" width="7" height="7" fill="#9b7650" fillOpacity="0.65" stroke="#f5efdf" strokeWidth="0.6" />
 
           {/* Workbench */}
-          <rect x="53" y="28" width="32" height="18" rx="1" fill="#334155" stroke="#f8f2bf" strokeWidth="0.7" />
-          <rect x="57" y="31" width="18" height="10" fill="none" stroke="#f8f2bf" strokeWidth="0.6" opacity="0.8" />
-          <circle cx="80" cy="36" r="2.2" fill="#f8f2bf" />
+          <rect x="53" y="28" width="32" height="18" rx="1" fill="#24382d" stroke="#d5ad61" strokeWidth="0.75" />
+          <rect x="57" y="31" width="18" height="10" fill="none" stroke="#f5efdf" strokeWidth="0.6" opacity="0.75" />
+          <circle cx="80" cy="36" r="2.2" fill="#d5ad61" />
 
-          {/* Single-accent sightline cone */}
+          {/* Sightline cone */}
           {zone === 'OH' ? (
             <>
-              <circle cx="62" cy="52" r="22" fill="none" stroke="#890304" strokeWidth="1.5" strokeDasharray="3 2" />
-              <circle cx="62" cy="52" r="10" fill="#890304" opacity="0.28" />
-              <circle cx="62" cy="52" r="3.5" fill="#890304" stroke="#f8f2bf" strokeWidth="1" />
+              <circle cx="62" cy="52" r="22" fill="none" stroke="#d5ad61" strokeWidth="1.5" strokeDasharray="3 2" />
+              <circle cx="62" cy="52" r="10" fill="#d5ad61" opacity="0.25" />
+              <circle cx="62" cy="52" r="3.5" fill="#d5ad61" stroke="#121b16" strokeWidth="1" />
             </>
           ) : (
             <>
               <polygon
                 points={`${m.camX},${m.camY} ${m.targetX + nx * spread},${m.targetY + ny * spread} ${m.targetX - nx * spread},${m.targetY - ny * spread}`}
-                fill="#890304"
-                opacity="0.32"
+                fill="#d5ad61"
+                opacity="0.28"
               />
-              <line x1={m.camX} y1={m.camY} x2={m.targetX + nx * spread} y2={m.targetY + ny * spread} stroke="#f8f2bf" strokeWidth="0.6" opacity="0.65" />
-              <line x1={m.camX} y1={m.camY} x2={m.targetX - nx * spread} y2={m.targetY - ny * spread} stroke="#f8f2bf" strokeWidth="0.6" opacity="0.65" />
+              <line x1={m.camX} y1={m.camY} x2={m.targetX + nx * spread} y2={m.targetY + ny * spread} stroke="#d5ad61" strokeWidth="0.6" opacity="0.7" />
+              <line x1={m.camX} y1={m.camY} x2={m.targetX - nx * spread} y2={m.targetY - ny * spread} stroke="#d5ad61" strokeWidth="0.6" opacity="0.7" />
               {zone === 'SL' && (
-                <line x1="34" y1="72" x2="88" y2="72" stroke="#f8f2bf" strokeWidth="1.1" strokeDasharray="2 2" opacity="0.75" />
+                <line x1="34" y1="72" x2="88" y2="72" stroke="#f5efdf" strokeWidth="1.1" strokeDasharray="2 2" opacity="0.7" />
               )}
-              <circle cx={m.camX} cy={m.camY} r="3.6" fill="#890304" stroke="#f8f2bf" strokeWidth="1" />
+              <circle cx={m.camX} cy={m.camY} r="3.6" fill="#b94f36" stroke="#f5efdf" strokeWidth="1" />
             </>
           )}
         </svg>
       </div>
-      <div className="flex items-center justify-between gap-2 text-[11px] text-[#4b5563] tabular-nums">
+      <div className="flex items-center justify-between gap-2 text-[11px] text-[#667167] tabular-nums">
         <span>{zone} · {lens}</span>
         <span>{m.label}</span>
       </div>

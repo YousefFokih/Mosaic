@@ -21,6 +21,12 @@ interface ThreeDayCoverageSectionProps {
   onNotify: (message: string) => void;
 }
 
+const DAY_ACCENTS: Record<string, string> = {
+  day1: '#d8ad59', // Gold
+  day2: '#bd7654', // Copper
+  day3: '#89906a', // Oil/Sage
+};
+
 export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = ({
   onNotify,
 }) => {
@@ -69,13 +75,13 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
   };
 
   return (
-    <div className="space-y-12">
-      {/* Intro Context + Rule & Optional Idea */}
-      <div className="space-y-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <figure className="bg-[#faf8eb] border border-[#cfc9ac] rounded-sm overflow-hidden">
+    <div className="space-y-14">
+      {/* Intro Context Photos + Privacy Rule */}
+      <div className="space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <figure className="group bg-[#f5efdf] border border-[#cfc5aa] overflow-hidden">
             <div
-              className="cursor-pointer bg-[#0f172a]"
+              className="cursor-pointer bg-[#121b16] overflow-hidden"
               onClick={() =>
                 setLightbox({
                   title: 'فريق الميديا الميداني (10–15 فرد)',
@@ -89,20 +95,20 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
                 alt={COVERAGE_MEDIA.teamOps.alt}
                 loading="lazy"
                 decoding="async"
-                className="w-full aspect-video object-cover block"
+                className="w-full aspect-video object-cover block transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
-            <figcaption className="p-4 border-t border-[#cfc9ac] flex items-start justify-between gap-4">
-              <span className="text-xs leading-relaxed text-[#334155]">
+            <figcaption className="p-4 border-t border-[#cfc5aa] flex items-start justify-between gap-4">
+              <span className="text-xs leading-relaxed text-[#465349]">
                 {COVERAGE_MEDIA.teamOps.caption}
               </span>
-              <Maximize2 className="w-3.5 h-3.5 text-[#890304] shrink-0 mt-0.5" />
+              <Maximize2 className="w-3.5 h-3.5 text-[#b94f36] shrink-0 mt-0.5" />
             </figcaption>
           </figure>
 
-          <figure className="bg-[#faf8eb] border border-[#cfc9ac] rounded-sm overflow-hidden">
+          <figure className="group bg-[#f5efdf] border border-[#cfc5aa] overflow-hidden">
             <div
-              className="cursor-pointer bg-[#0f172a]"
+              className="cursor-pointer bg-[#121b16] overflow-hidden"
               onClick={() =>
                 setLightbox({
                   title: 'وحدة التحكم في البث المباشر',
@@ -116,39 +122,41 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
                 alt={COVERAGE_MEDIA.liveDesk.alt}
                 loading="lazy"
                 decoding="async"
-                className="w-full aspect-video object-cover block"
+                className="w-full aspect-video object-cover block transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
-            <figcaption className="p-4 border-t border-[#cfc9ac] flex items-start justify-between gap-4">
-              <span className="text-xs leading-relaxed text-[#334155]">
+            <figcaption className="p-4 border-t border-[#cfc5aa] flex items-start justify-between gap-4">
+              <span className="text-xs leading-relaxed text-[#465349]">
                 {COVERAGE_MEDIA.liveDesk.caption}
               </span>
-              <Maximize2 className="w-3.5 h-3.5 text-[#890304] shrink-0 mt-0.5" />
+              <Maximize2 className="w-3.5 h-3.5 text-[#b94f36] shrink-0 mt-0.5" />
             </figcaption>
           </figure>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-[#e8e5c3] border border-[#b4ad8b] rounded-sm p-6 space-y-2">
-            <h3 className="text-sm font-bold text-[#890304]">قاعدة النشر والخصوصية</h3>
-            <p className="text-xs sm:text-sm leading-[1.8] text-[#0f172a]">
+          <div className="forest-field border border-[#d5ad61]/30 p-6 space-y-2">
+            <h3 className="text-sm font-bold text-[#d5ad61]">قاعدة النشر والخصوصية</h3>
+            <p className="text-xs sm:text-sm leading-[1.85] text-[#f5efdf]/85">
               {COVERAGE_META.privacyRule}
             </p>
           </div>
-          <div className="bg-[#faf8eb] border border-[#cfc9ac] rounded-sm p-6 space-y-2">
-            <h3 className="text-sm font-bold text-[#0f172a]">اقتراح اختياري (قابل للإلغاء)</h3>
-            <p className="text-xs sm:text-sm leading-[1.8] text-[#334155]">
+          <div className="bg-[#f5efdf] border border-[#cfc5aa] p-6 space-y-2">
+            <h3 className="text-sm font-bold text-[#b94f36]">اقتراح اختياري (قابل للإلغاء)</h3>
+            <p className="text-xs sm:text-sm leading-[1.85] text-[#465349]">
               {COVERAGE_META.optionalDigitalMosaic}
             </p>
           </div>
         </div>
       </div>
 
-      {/* 3 Content Themes (Overview Cards) */}
-      <div className="space-y-6 border-t border-[#cfc9ac] pt-8">
-        <div className="space-y-1">
-          <h3 className="text-lg font-bold text-[#0f172a]">ثيمات المحتوى للأيام الثلاثة</h3>
-          <p className="text-xs sm:text-sm text-[#4b5563]">
+      {/* 3 Content Themes */}
+      <div className="space-y-6 border-t border-[#cfc5aa] pt-10">
+        <div className="space-y-1.5">
+          <h3 className="text-2xl font-bold text-[#1a2921]">
+            ثيمات المحتوى <span className="text-[#b94f36]">للأيام الثلاثة</span>
+          </h3>
+          <p className="text-xs sm:text-sm text-[#667167]">
             كل يوم يحكي فصل واحد من شعار «قطع مختلفة · لوحة واحدة» — اضغط على أي يوم لاستعراض الستوري بورد والجدول الكامل.
           </p>
         </div>
@@ -156,6 +164,7 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {COVERAGE_DAYS.map((day) => {
             const isActive = day.id === activeDayId;
+            const accent = DAY_ACCENTS[day.id] ?? '#d5ad61';
             return (
               <article
                 key={day.id}
@@ -168,43 +177,81 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
                     setActiveDayId(day.id);
                   }
                 }}
-                className={`rounded-sm border flex flex-col justify-between overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#890304] ${
+                className={`border flex flex-col justify-between overflow-hidden cursor-pointer transition-colors focus-visible:outline-none ${
                   isActive
-                    ? 'bg-[#e8e5c3] border-[#890304]'
-                    : 'bg-[#faf8eb] border-[#cfc9ac] hover:border-[#890304]'
+                    ? 'forest-field border-[#d5ad61]'
+                    : 'bg-[#f5efdf] border-[#cfc5aa] hover:border-[#b94f36]'
                 }`}
               >
                 <div className="p-6 space-y-4">
-                  <div className="flex items-start justify-between gap-4 border-b border-[#cfc9ac] pb-4">
+                  <div
+                    className={`flex items-start justify-between gap-4 border-b pb-4 ${
+                      isActive ? 'border-[#f5efdf]/18' : 'border-[#cfc5aa]'
+                    }`}
+                  >
                     <div className="space-y-1">
-                      <div className="text-xs text-[#4b5563] tabular-nums">{day.dateLabel}</div>
-                      <h4 className="text-2xl font-bold text-[#0f172a]">{day.themeTitle}</h4>
+                      <div
+                        className={`text-xs tabular-nums ${
+                          isActive ? 'text-[#f5efdf]/65' : 'text-[#667167]'
+                        }`}
+                      >
+                        {day.dateLabel}
+                      </div>
+                      <h4
+                        className={`text-2xl font-bold ${
+                          isActive ? 'text-[#f5efdf]' : 'text-[#1a2921]'
+                        }`}
+                      >
+                        {day.themeTitle}
+                      </h4>
                     </div>
                     <span
-                      className={`text-2xl font-bold tabular-nums leading-none ${
-                        isActive ? 'text-[#890304]' : 'text-[#0f172a]'
-                      }`}
+                      className="text-3xl font-bold tabular-nums leading-none"
+                      style={{ color: isActive ? accent : '#b94f36' }}
                     >
                       {day.dayNumber}
                     </span>
                   </div>
 
-                  <p className="text-sm leading-[1.8] text-[#334155]">{day.themeSummary}</p>
-                  <p className="text-xs leading-[1.75] text-[#4b5563]">
-                    <span className="font-semibold text-[#0f172a]">اللي بنصوره: </span>
+                  <p
+                    className={`text-sm leading-[1.85] ${
+                      isActive ? 'text-[#f5efdf]/85' : 'text-[#465349]'
+                    }`}
+                  >
+                    {day.themeSummary}
+                  </p>
+                  <p
+                    className={`text-xs leading-[1.8] ${
+                      isActive ? 'text-[#f5efdf]/65' : 'text-[#667167]'
+                    }`}
+                  >
+                    <span className={`font-bold ${isActive ? 'text-[#d5ad61]' : 'text-[#1a2921]'}`}>
+                      اللي بنصوره:{' '}
+                    </span>
                     {day.whatWeShoot}
                   </p>
                 </div>
 
                 <div
-                  className={`px-6 py-4 border-t border-[#cfc9ac] space-y-1 ${
-                    isActive ? 'bg-[#faf8eb]' : 'bg-[#e8e5c3]'
+                  className={`px-6 py-4 border-t space-y-1 ${
+                    isActive
+                      ? 'bg-[#121b16]/65 border-[#f5efdf]/15'
+                      : 'bg-[#e4dbc6]/75 border-[#cfc5aa]'
                   }`}
                 >
-                  <div className="text-[11px] font-semibold text-[#890304]">
+                  <div
+                    className="text-[11px] font-bold"
+                    style={{ color: isActive ? '#d5ad61' : '#b94f36' }}
+                  >
                     البث المباشر · {day.liveDuration}
                   </div>
-                  <div className="text-xs text-[#0f172a] font-medium">{day.primaryDeliverable}</div>
+                  <div
+                    className={`text-xs font-medium ${
+                      isActive ? 'text-[#f5efdf]' : 'text-[#1a2921]'
+                    }`}
+                  >
+                    {day.primaryDeliverable}
+                  </div>
                 </div>
               </article>
             );
@@ -212,28 +259,28 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
         </div>
       </div>
 
-      {/* Interactive Day Storyboard + Shot List + Hour-by-Hour Schedule */}
-      <div className="space-y-6 border-t border-[#cfc9ac] pt-8">
+      {/* Interactive Day Storyboard + Shot List + Schedule */}
+      <div className="space-y-6 border-t border-[#cfc5aa] pt-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-[#0f172a]">
-              ستوري بورد وجدول تشغيل: {activeDay.dateLabel} ({activeDay.themeTitle})
+            <h3 className="text-xl font-bold text-[#1a2921]">
+              ستوري بورد وجدول تشغيل: <span className="text-[#b94f36]">{activeDay.dateLabel}</span>
             </h3>
-            <p className="text-xs sm:text-sm text-[#4b5563]">
+            <p className="text-xs sm:text-sm text-[#667167]">
               اضغط على أي كادر جوه اللوحة المصوّرة عشان تفتحه لوحده بحجم كبير وتراجع تفاصيل التغطية.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 bg-[#e8e5c3] border border-[#cfc9ac] p-1 rounded-sm no-print">
+          <div className="flex flex-wrap items-center gap-1 bg-[#e4dbc6] border border-[#cfc5aa] p-1 no-print">
             {COVERAGE_DAYS.map((day) => (
               <button
                 key={day.id}
                 type="button"
                 onClick={() => setActiveDayId(day.id)}
-                className={`min-h-[38px] px-4 py-2 text-xs font-medium rounded-sm whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`min-h-[38px] px-4 py-2 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   day.id === activeDayId
-                    ? 'bg-[#890304] text-[#f8f2bf] font-semibold'
-                    : 'text-[#334155] hover:text-[#0f172a]'
+                    ? 'bg-[#1a2921] text-[#d5ad61] font-semibold'
+                    : 'text-[#465349] hover:text-[#1a2921]'
                 }`}
               >
                 يوم {day.dayNumber} · {day.themeTitle}
@@ -243,7 +290,7 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
         </div>
 
         {/* Clickable 6-Frame Contact Sheet */}
-        <div className="bg-[#faf8eb] border border-[#890304] rounded-sm p-4 sm:p-6 space-y-4">
+        <div className="bg-[#f5efdf] border border-[#b94f36]/55 p-4 sm:p-6 space-y-4">
           <InteractiveStoryboardSheet
             src={activeDay.storyboardSrc}
             alt={activeDay.storyboardCaption}
@@ -262,9 +309,9 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
               })
             }
           />
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#cfc9ac] pt-4 text-xs">
-            <span className="text-[#334155]">{activeDay.storyboardCaption}</span>
-            <span className="text-[#890304] font-semibold">«{activeDay.copyHook}»</span>
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#cfc5aa] pt-4 text-xs">
+            <span className="text-[#465349]">{activeDay.storyboardCaption}</span>
+            <span className="text-[#b94f36] font-bold">«{activeDay.copyHook}»</span>
           </div>
         </div>
 
@@ -280,34 +327,34 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
                   panelIndex: shot.number - 1,
                 })
               }
-              className="bg-[#faf8eb] border border-[#cfc9ac] hover:border-[#890304] rounded-sm flex flex-col justify-between overflow-hidden cursor-pointer"
+              className="bg-[#f5efdf] border border-[#cfc5aa] hover:border-[#b94f36] flex flex-col justify-between overflow-hidden cursor-pointer transition-colors"
             >
               <div className="p-6 space-y-3">
-                <div className="flex items-start justify-between gap-4 border-b border-[#cfc9ac] pb-3">
+                <div className="flex items-start justify-between gap-4 border-b border-[#cfc5aa] pb-3">
                   <div>
-                    <div className="text-[11px] text-[#4b5563]">{shot.time}</div>
-                    <h4 className="text-sm font-bold text-[#0f172a] mt-0.5">{shot.framing}</h4>
+                    <div className="text-[11px] text-[#667167]">{shot.time}</div>
+                    <h4 className="text-sm font-bold text-[#1a2921] mt-0.5">{shot.framing}</h4>
                   </div>
-                  <span className="text-lg font-bold text-[#890304] tabular-nums">
+                  <span className="text-xl font-bold text-[#b94f36] tabular-nums">
                     {String(shot.number).padStart(2, '0')}
                   </span>
                 </div>
-                <p className="text-xs sm:text-[13px] leading-[1.8] text-[#334155]">
+                <p className="text-xs sm:text-[13px] leading-[1.8] text-[#465349]">
                   {shot.action}
                 </p>
               </div>
-              <div className="px-6 py-3 bg-[#e8e5c3] border-t border-[#cfc9ac] text-[11px] space-y-1">
+              <div className="px-6 py-3 bg-[#e4dbc6]/75 border-t border-[#cfc5aa] text-[11px] space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[#4b5563]">المسؤول</span>
-                  <span className="font-semibold text-[#0f172a]">{shot.owner}</span>
+                  <span className="text-[#667167]">المسؤول</span>
+                  <span className="font-semibold text-[#1a2921]">{shot.owner}</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[#4b5563]">المُخرَج</span>
-                  <span className="font-semibold text-[#890304]">{shot.output}</span>
+                  <span className="text-[#667167]">المُخرَج</span>
+                  <span className="font-bold text-[#b94f36]">{shot.output}</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[#4b5563]">الصوت</span>
-                  <span className="text-[#334155] text-left truncate">{shot.audio}</span>
+                  <span className="text-[#667167]">الصوت</span>
+                  <span className="text-[#465349] text-left truncate">{shot.audio}</span>
                 </div>
               </div>
             </article>
@@ -317,10 +364,10 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
         {/* Daily Operational Schedule */}
         <div className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 className="text-base font-bold text-[#0f172a]">
+            <h4 className="text-base font-bold text-[#1a2921]">
               جدول اليوم التشغيلي (تقريبي لحين وصول البرنامج الفعلي)
             </h4>
-            <span className="text-xs text-[#4b5563]">
+            <span className="text-xs text-[#667167]">
               اعتماد القائد: ستوري وصور فورية 5 د · ريلز 20 د
             </span>
           </div>
@@ -329,23 +376,23 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
             {activeDay.schedule.map((block, i) => (
               <div
                 key={block.timeWindow}
-                className="bg-[#faf8eb] border border-[#cfc9ac] rounded-sm p-4 space-y-2"
+                className="bg-[#f5efdf] border border-[#cfc5aa] p-5 space-y-2.5"
               >
-                <div className="flex items-center justify-between gap-2 border-b border-[#cfc9ac] pb-2">
-                  <span className="text-xs font-bold text-[#0f172a]">{block.timeWindow}</span>
-                  <span className="text-[11px] font-bold text-[#890304] tabular-nums shrink-0">
+                <div className="flex items-center justify-between gap-2 border-b border-[#cfc5aa] pb-2">
+                  <span className="text-xs font-bold text-[#1a2921]">{block.timeWindow}</span>
+                  <span className="text-[11px] font-bold text-[#b94f36] tabular-nums shrink-0">
                     {block.sla}
                   </span>
                 </div>
-                <div className="text-xs leading-relaxed text-[#334155]">
-                  <span className="font-semibold text-[#0f172a]">تصوير: </span>
+                <div className="text-xs leading-relaxed text-[#465349]">
+                  <span className="font-bold text-[#1a2921]">تصوير: </span>
                   {block.shoot}
                 </div>
-                <div className="text-xs leading-relaxed text-[#334155]">
-                  <span className="font-semibold text-[#890304]">نشر: </span>
+                <div className="text-xs leading-relaxed text-[#465349]">
+                  <span className="font-bold text-[#b94f36]">نشر: </span>
                   {block.publish}
                 </div>
-                <div className="text-[11px] text-[#4b5563] tabular-nums">
+                <div className="text-[11px] text-[#667167] tabular-nums">
                   مرحلة {String(i + 1).padStart(2, '0')}
                 </div>
               </div>
@@ -354,25 +401,23 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
         </div>
       </div>
 
-      {/* Media Team Org (10–15 People) */}
-      <div className="space-y-6 border-t border-[#cfc9ac] pt-8">
+      {/* Media Team Org */}
+      <div className="space-y-6 border-t border-[#cfc5aa] pt-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-[#0f172a]">فريق الميديا (10–15 فرد)</h3>
-            <p className="text-xs sm:text-sm text-[#4b5563]">
+            <h3 className="text-2xl font-bold text-[#1a2921]">
+              فريق الميديا <span className="text-[#b94f36]">(10–15 فرد)</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-[#667167]">
               توزيع الأدوار مع المعدات الأساسية وخطة البديل (Backup) وسرعة التسليم لكل دور.
             </p>
           </div>
           <button
             type="button"
             onClick={handleCopyNaming}
-            className="min-h-[38px] inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[#e8e5c3] border border-[#b4ad8b] text-[#0f172a] hover:border-[#890304] rounded-sm cursor-pointer no-print"
+            className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[#1a2921] border border-[#1a2921] text-[#d5ad61] hover:bg-[#24382d] cursor-pointer no-print transition-colors"
           >
-            {copiedNaming ? (
-              <Check className="w-3.5 h-3.5 text-[#890304]" />
-            ) : (
-              <Copy className="w-3.5 h-3.5 text-[#890304]" />
-            )}
+            {copiedNaming ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             <span dir="ltr">{COVERAGE_META.fileNamingExample}</span>
           </button>
         </div>
@@ -381,25 +426,25 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
           {MEDIA_TEAM_ROLES.map((item) => (
             <article
               key={item.id}
-              className="bg-[#faf8eb] border border-[#cfc9ac] rounded-sm flex flex-col justify-between overflow-hidden print-surface"
+              className="bg-[#f5efdf] border border-[#cfc5aa] flex flex-col justify-between overflow-hidden print-surface"
             >
               <div className="p-6 space-y-3">
-                <div className="flex items-start justify-between gap-4 border-b border-[#cfc9ac] pb-3">
-                  <h4 className="text-base font-bold text-[#0f172a]">{item.role}</h4>
-                  <span className="text-base font-bold text-[#890304] tabular-nums shrink-0 leading-none">
+                <div className="flex items-start justify-between gap-4 border-b border-[#cfc5aa] pb-3">
+                  <h4 className="text-base font-bold text-[#1a2921]">{item.role}</h4>
+                  <span className="text-base font-bold text-[#b94f36] tabular-nums shrink-0 leading-none">
                     {item.headcount}
                   </span>
                 </div>
-                <p className="text-sm leading-[1.75] text-[#334155]">{item.mission}</p>
-                <div className="text-xs leading-relaxed text-[#4b5563]">
-                  <span className="font-semibold text-[#0f172a]">المعدات: </span>
+                <p className="text-sm leading-[1.8] text-[#465349]">{item.mission}</p>
+                <div className="text-xs leading-relaxed text-[#667167]">
+                  <span className="font-bold text-[#1a2921]">المعدات: </span>
                   {item.gear}
                 </div>
               </div>
-              <div className="px-6 py-3 bg-[#e8e5c3] border-t border-[#cfc9ac] space-y-1 text-xs">
-                <div className="text-[#890304] font-semibold">{item.sla}</div>
-                <div className="text-[#334155] leading-relaxed">
-                  <span className="font-semibold text-[#0f172a]">البديل: </span>
+              <div className="px-6 py-3.5 bg-[#e4dbc6]/75 border-t border-[#cfc5aa] space-y-1 text-xs">
+                <div className="text-[#b94f36] font-bold">{item.sla}</div>
+                <div className="text-[#465349] leading-relaxed">
+                  <span className="font-bold text-[#1a2921]">البديل: </span>
                   {item.backupRule}
                 </div>
               </div>
@@ -408,13 +453,13 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
         </div>
       </div>
 
-      {/* Live Broadcast Technical Plan */}
-      <div className="space-y-6 border-t border-[#cfc9ac] pt-8">
-        <div className="space-y-1">
-          <h3 className="text-lg font-bold text-[#0f172a]">
-            خطة البث المباشر (يوميًا على مدار الـ3 أيام)
+      {/* Live Broadcast Technical Plan (Forest Block) */}
+      <div className="forest-field border border-[#d5ad61]/30 p-6 sm:p-8 space-y-8">
+        <div className="space-y-1.5 border-b border-[#f5efdf]/15 pb-4">
+          <h3 className="text-2xl font-bold text-[#f5efdf]">
+            خطة البث المباشر <span className="text-[#d5ad61]">(يوميًا على مدار الـ3 أيام)</span>
           </h3>
-          <p className="text-xs sm:text-sm text-[#4b5563]">
+          <p className="text-xs sm:text-sm text-[#f5efdf]/70">
             بث يومي مركز ومستقر بمدة محسوبة مع خطة طوارئ واضحة لو ضعف الإنترنت.
           </p>
         </div>
@@ -423,55 +468,55 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
           {COVERAGE_DAYS.map((day) => (
             <div
               key={`live-${day.id}`}
-              className="bg-[#faf8eb] border border-[#890304] rounded-sm p-6 space-y-2"
+              className="bg-[#1a2921] border border-[#d5ad61]/40 p-6 space-y-2.5"
             >
               <div className="flex items-center justify-between gap-2 text-xs tabular-nums">
-                <span className="text-[#4b5563]">{day.dateLabel}</span>
-                <span className="text-[#890304] font-bold">
-                  {day.liveDuration}
-                </span>
+                <span className="text-[#f5efdf]/60">{day.dateLabel}</span>
+                <span className="text-[#d5ad61] font-bold">{day.liveDuration}</span>
               </div>
-              <h4 className="text-base font-bold text-[#0f172a] pt-1">{day.liveTitle}</h4>
-              <p className="text-xs sm:text-[13px] leading-[1.8] text-[#334155]">{day.liveFocus}</p>
+              <h4 className="text-base font-bold text-[#f5efdf] pt-1">{day.liveTitle}</h4>
+              <p className="text-xs sm:text-[13px] leading-[1.8] text-[#f5efdf]/75">{day.liveFocus}</p>
             </div>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-[#e8e5c3] border border-[#cfc9ac] rounded-sm p-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 border-t border-[#f5efdf]/15 pt-6">
           {BROADCAST_TECH_SPECS.map((spec) => (
             <div key={spec.label} className="space-y-1">
-              <div className="text-xs font-bold text-[#890304]">{spec.label}</div>
-              <p className="text-xs sm:text-[13px] leading-relaxed text-[#0f172a]">{spec.value}</p>
+              <div className="text-xs font-bold text-[#d5ad61]">{spec.label}</div>
+              <p className="text-xs sm:text-[13px] leading-relaxed text-[#f5efdf]/85">{spec.value}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* Post-Event Deliverables & Pre-Event Checklist */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 border-t border-[#cfc9ac] pt-8">
-        <div className="lg:col-span-7 space-y-4">
-          <h3 className="text-lg font-bold text-[#0f172a]">حزمة ما بعد الملتقى (D+1 إلى D+7)</h3>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-[#cfc5aa] pt-10">
+        <div className="lg:col-span-7 space-y-5">
+          <h3 className="text-xl font-bold text-[#1a2921]">
+            حزمة ما بعد الملتقى <span className="text-[#b94f36]">(D+1 إلى D+7)</span>
+          </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {POST_EVENT_DELIVERABLES.map((item) => (
               <article
                 key={item.title}
-                className="bg-[#faf8eb] border border-[#cfc9ac] rounded-sm p-5 space-y-2"
+                className="bg-[#f5efdf] border border-[#cfc5aa] p-5 space-y-2"
               >
-                <div className="text-[11px] font-semibold text-[#890304] tabular-nums">
+                <div className="text-[11px] font-bold text-[#b94f36] tabular-nums">
                   {item.timing}
                 </div>
-                <h4 className="text-sm font-bold text-[#0f172a]">{item.title}</h4>
-                <div className="text-[11px] text-[#4b5563]">{item.format}</div>
-                <p className="text-xs leading-[1.75] text-[#334155]">{item.detail}</p>
+                <h4 className="text-sm font-bold text-[#1a2921]">{item.title}</h4>
+                <div className="text-[11px] text-[#667167]">{item.format}</div>
+                <p className="text-xs leading-[1.8] text-[#465349]">{item.detail}</p>
               </article>
             ))}
           </div>
         </div>
 
-        <div className="lg:col-span-5 bg-[#e8e5c3] border border-[#cfc9ac] rounded-sm p-6 space-y-4 h-fit">
-          <div className="flex items-center justify-between gap-2 border-b border-[#cfc9ac] pb-3">
-            <h3 className="text-sm font-bold text-[#0f172a]">محتاجين نحددهم قبل 3 فبراير</h3>
-            <span className="text-xs font-bold text-[#890304] tabular-nums">
+        <div className="lg:col-span-5 forest-field border border-[#d5ad61]/30 p-6 space-y-5 h-fit">
+          <div className="flex items-center justify-between gap-2 border-b border-[#f5efdf]/18 pb-3">
+            <h3 className="text-sm font-bold text-[#f5efdf]">محتاجين نحددهم قبل 3 فبراير</h3>
+            <span className="text-xs font-bold text-[#d5ad61] tabular-nums">
               {resolvedDecisionsCount} / {PENDING_DECISIONS.length}
             </span>
           </div>
@@ -483,31 +528,31 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
                   <button
                     type="button"
                     onClick={() => toggleDecision(item.id)}
-                    className={`w-full text-right flex items-start gap-3 p-3 rounded-sm border cursor-pointer ${
+                    className={`w-full text-right flex items-start gap-3 p-3.5 border cursor-pointer transition-colors ${
                       checked
-                        ? 'bg-[#faf8eb] border-[#890304]'
-                        : 'bg-[#faf8eb] border-[#cfc9ac] hover:border-[#890304]'
+                        ? 'bg-[#1a2921] border-[#d5ad61]'
+                        : 'bg-[#121b16]/70 border-[#f5efdf]/16 hover:border-[#d5ad61]/60'
                     }`}
                   >
                     <span
-                      className={`mt-0.5 w-4 h-4 rounded-[2px] border flex items-center justify-center shrink-0 ${
+                      className={`mt-0.5 w-4 h-4 border flex items-center justify-center shrink-0 transition-colors ${
                         checked
-                          ? 'bg-[#890304] border-[#890304] text-[#f8f2bf]'
-                          : 'border-[#b4ad8b] bg-[#f3f0dc]'
+                          ? 'bg-[#d5ad61] border-[#d5ad61] text-[#121b16]'
+                          : 'border-[#f5efdf]/40 bg-transparent'
                       }`}
                     >
-                      {checked && <Check className="w-3 h-3" />}
+                      {checked && <Check className="w-3 h-3 stroke-[2.5]" />}
                     </span>
                     <span className="space-y-0.5 min-w-0">
                       <span
                         className={`block text-xs font-bold ${
-                          checked ? 'text-[#4b5563] line-through' : 'text-[#0f172a]'
+                          checked ? 'text-[#f5efdf]/55 line-through' : 'text-[#f5efdf]'
                         }`}
                       >
                         {item.title}
                       </span>
-                      <span className="block text-[11px] text-[#4b5563] leading-relaxed">
-                        {item.why} · <span className="text-[#0f172a]">{item.owner}</span>
+                      <span className="block text-[11px] text-[#f5efdf]/60 leading-relaxed">
+                        {item.why} · <span className="text-[#d5ad61]">{item.owner}</span>
                       </span>
                     </span>
                   </button>
@@ -518,7 +563,6 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
         </div>
       </div>
 
-      {/* Fullscreen Single-Frame Storyboard Lightbox */}
       <StoryboardLightbox
         state={lightbox}
         onChange={setLightbox}

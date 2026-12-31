@@ -10,7 +10,6 @@ import {
 export interface ActiveLightboxState {
   src: string;
   title: string;
-  /** When null, shows the full storyboard sheet; when number, zooms into that 0-based panel index */
   panelIndex: number | null;
 }
 
@@ -22,10 +21,6 @@ interface InteractiveStoryboardSheetProps {
   compactButtons?: boolean;
 }
 
-/**
- * Displays a storyboard sheet image where every individual frame is directly
- * clickable to zoom into high-resolution single-panel inspection.
- */
 export const InteractiveStoryboardSheet: React.FC<InteractiveStoryboardSheetProps> = ({
   src,
   alt,
@@ -36,8 +31,8 @@ export const InteractiveStoryboardSheet: React.FC<InteractiveStoryboardSheetProp
   const frameMap = STORYBOARD_FRAME_MAPS[src];
 
   return (
-    <div className="space-y-2.5">
-      <div className="relative overflow-hidden rounded-sm bg-[#f6f4ef]">
+    <div className="space-y-3">
+      <div className="relative overflow-hidden bg-[#121b16]">
         <img
           src={src}
           alt={alt}
@@ -70,9 +65,9 @@ export const InteractiveStoryboardSheet: React.FC<InteractiveStoryboardSheetProp
                   width: `${panel.w}%`,
                   height: `${panel.h}%`,
                 }}
-                className="pointer-events-auto absolute group/panel border border-transparent hover:border-[#890304] hover:bg-[#890304]/10 focus-visible:border-[#890304] focus-visible:outline-none rounded-[2px] transition-colors cursor-zoom-in flex items-end justify-center pb-1.5"
+                className="pointer-events-auto absolute group/panel border border-transparent hover:border-[#d5ad61] hover:bg-[#d5ad61]/12 focus-visible:border-[#d5ad61] focus-visible:outline-none transition-colors cursor-zoom-in flex items-end justify-center pb-1.5"
               >
-                <span className="opacity-0 group-hover/panel:opacity-100 group-focus-visible/panel:opacity-100 transition-opacity bg-[#890304] text-[#f8f2bf] text-[10px] font-medium px-2 py-0.5 rounded-[2px] whitespace-nowrap shadow">
+                <span className="opacity-0 group-hover/panel:opacity-100 group-focus-visible/panel:opacity-100 transition-opacity bg-[#121b16]/90 text-[#d5ad61] border border-[#d5ad61]/50 text-[10px] font-semibold px-2 py-0.5 whitespace-nowrap">
                   تكبير {panel.panelNumber}
                 </span>
               </button>
@@ -80,7 +75,6 @@ export const InteractiveStoryboardSheet: React.FC<InteractiveStoryboardSheetProp
           </div>
         )}
 
-        {/* Full-sheet expand button in bottom-left */}
         <button
           type="button"
           aria-label="عرض اللوحة كاملة بحجم كبير"
@@ -88,20 +82,19 @@ export const InteractiveStoryboardSheet: React.FC<InteractiveStoryboardSheetProp
             e.stopPropagation();
             onOpenFull();
           }}
-          className="absolute bottom-2 left-2 bg-[#00113a]/85 hover:bg-[#890304] p-1.5 rounded-sm text-[#f8f2bf] transition-colors cursor-pointer no-print"
+          className="absolute bottom-2 left-2 bg-[#121b16]/88 hover:bg-[#d5ad61] hover:text-[#121b16] p-2 text-[#f5efdf] transition-colors cursor-pointer no-print"
         >
           <Maximize2 className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      {/* Touch-friendly single-frame jump strip below sheet */}
       {frameMap && (
         <div
           className="flex flex-wrap items-center justify-between gap-2 px-0.5 no-print"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex flex-wrap items-center gap-1">
-            <span className="text-[11px] text-[#435375] ml-1">تكبير كادر:</span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] text-[#667167] ml-1">تكبير كادر:</span>
             {frameMap.panels.map((panel, idx) => (
               <button
                 key={panel.panelNumber}
@@ -109,9 +102,9 @@ export const InteractiveStoryboardSheet: React.FC<InteractiveStoryboardSheetProp
                 onClick={() => onOpenPanel(idx)}
                 className={`${
                   compactButtons
-                    ? 'min-w-[34px] h-[34px] sm:min-w-[26px] sm:h-[26px] text-xs sm:text-[11px]'
-                    : 'min-w-[34px] h-[34px] sm:min-w-[28px] sm:h-[28px] text-xs'
-                } px-1.5 rounded-[2px] border border-[#b4ad8b] bg-[#faf8eb] text-[#0f172a] hover:bg-[#890304] hover:border-[#890304] hover:text-[#f8f2bf] cursor-pointer tabular-nums`}
+                    ? 'min-w-[32px] h-[32px] sm:min-w-[28px] sm:h-[28px] text-xs sm:text-[11px]'
+                    : 'min-w-[34px] h-[34px] sm:min-w-[30px] sm:h-[30px] text-xs'
+                } px-1.5 border border-[#b6aa8a] bg-[#f5efdf] text-[#1a2921] hover:bg-[#1a2921] hover:border-[#1a2921] hover:text-[#d5ad61] cursor-pointer tabular-nums transition-colors`}
               >
                 {panel.panelNumber}
               </button>
@@ -121,7 +114,7 @@ export const InteractiveStoryboardSheet: React.FC<InteractiveStoryboardSheetProp
           <button
             type="button"
             onClick={onOpenFull}
-            className="text-[11px] text-[#002263] hover:text-[#890304] transition-colors cursor-pointer whitespace-nowrap"
+            className="text-xs font-semibold text-[#b94f36] hover:text-[#973d28] transition-colors cursor-pointer whitespace-nowrap"
           >
             اللوحة كاملة
           </button>
@@ -137,10 +130,6 @@ interface StoryboardLightboxProps {
   onChange: (next: ActiveLightboxState) => void;
 }
 
-/**
- * Full-screen lightbox supporting both full contact-sheet inspection and
- * crisp lossless SVG-cropped single-frame zoom with Prev/Next navigation.
- */
 export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
   state,
   onClose,
@@ -195,7 +184,7 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 h-[100dvh] overflow-y-auto flex flex-col items-center justify-center bg-black/94 p-3 sm:p-6 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] no-print"
+      className="fixed inset-0 z-50 h-[100dvh] overflow-y-auto flex flex-col items-center justify-center bg-[#121b16]/96 backdrop-blur-sm p-3 sm:p-6 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] no-print"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
@@ -204,14 +193,13 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
         className="w-full max-w-6xl flex flex-col gap-3 my-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top bar: Mode toggle + Close */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-xs sm:text-sm font-medium text-[#f8f2bf] truncate">
+            <span className="text-xs sm:text-sm font-medium text-[#f5efdf] truncate">
               {frameMap ? frameMap.sheetTitle : state.title}
             </span>
             {currentPanel && (
-              <span className="text-xs text-[#e8e5c3] tabular-nums whitespace-nowrap">
+              <span className="text-xs text-[#d5ad61] tabular-nums whitespace-nowrap">
                 · كادر {currentPanel.panelNumber}
               </span>
             )}
@@ -219,14 +207,14 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
 
           <div className="flex items-center gap-2 shrink-0">
             {frameMap && (
-              <div className="flex items-center gap-1 bg-white/10 p-0.5 rounded-sm">
+              <div className="flex items-center gap-1 bg-[#1a2921] border border-[#f5efdf]/15 p-0.5">
                 <button
                   type="button"
                   onClick={() => onChange({ ...state, panelIndex: state.panelIndex ?? 0 })}
-                  className={`px-2.5 py-1 text-xs rounded-[2px] transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-1.5 text-xs transition-colors cursor-pointer whitespace-nowrap ${
                     isSinglePanel
-                      ? 'bg-[#890304] text-[#f8f2bf] font-semibold'
-                      : 'text-[#e8e5c3] hover:text-white'
+                      ? 'bg-[#d5ad61] text-[#121b16] font-semibold'
+                      : 'text-[#f5efdf]/75 hover:text-[#f5efdf]'
                   }`}
                 >
                   كادر واحد مكبّر
@@ -234,10 +222,10 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
                 <button
                   type="button"
                   onClick={() => onChange({ ...state, panelIndex: null })}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-[2px] transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1 px-3 py-1.5 text-xs transition-colors cursor-pointer whitespace-nowrap ${
                     !isSinglePanel
-                      ? 'bg-[#890304] text-[#f8f2bf] font-semibold'
-                      : 'text-[#e8e5c3] hover:text-white'
+                      ? 'bg-[#d5ad61] text-[#121b16] font-semibold'
+                      : 'text-[#f5efdf]/75 hover:text-[#f5efdf]'
                   }`}
                 >
                   <Grid2X2 className="w-3 h-3" />
@@ -250,7 +238,7 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
               type="button"
               onClick={onClose}
               aria-label="إغلاق المعاينة"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs text-[#e8e5c3] hover:text-white bg-white/10 rounded-sm cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs text-[#f5efdf] bg-[#1a2921] border border-[#f5efdf]/20 hover:border-[#d5ad61] hover:text-[#d5ad61] cursor-pointer"
             >
               <span>إغلاق</span>
               <X className="w-4 h-4" />
@@ -258,13 +246,12 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
           </div>
         </div>
 
-        {/* Main Image Stage */}
         <div className="relative flex items-center justify-center min-h-[220px] sm:min-h-[300px] max-h-[70dvh] lg:max-h-[72dvh] w-full">
           {isSinglePanel && currentPanel ? (
             <div className="w-full h-[52dvh] sm:h-[64dvh] lg:h-[72dvh] flex items-center justify-center">
               <svg
                 viewBox={`${vx} ${vy} ${vw} ${vh}`}
-                className="max-w-full max-h-full w-auto h-full rounded-sm border border-[#b6b08d]/60 bg-[#0d0e12] shadow-2xl"
+                className="max-w-full max-h-full w-auto h-full border border-[#d5ad61]/40 bg-[#121b16] shadow-2xl"
                 preserveAspectRatio="xMidYMid meet"
                 role="img"
                 aria-label={`${currentPanel.label} — ${currentPanel.caption}`}
@@ -282,18 +269,17 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
             <img
               src={state.src}
               alt={state.title}
-              className="w-full max-h-[68dvh] lg:max-h-[72dvh] object-contain rounded-sm bg-[#f6f4ef] border border-[#b6b08d]"
+              className="w-full max-h-[68dvh] lg:max-h-[72dvh] object-contain bg-[#1a2921] border border-[#f5efdf]/20"
             />
           )}
 
-          {/* Prev / Next arrows in single-panel zoom mode */}
           {isSinglePanel && totalPanels > 1 && (
             <>
               <button
                 type="button"
                 onClick={goPrev}
                 aria-label="الكادر السابق"
-                className="absolute right-1 sm:right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-sm bg-[#00113a]/85 border border-[#e8e5c3]/30 text-[#f8f2bf] hover:bg-[#890304] transition-colors cursor-pointer"
+                className="absolute right-1 sm:right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-[#121b16]/88 border border-[#f5efdf]/25 text-[#f5efdf] hover:bg-[#d5ad61] hover:text-[#121b16] transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -301,7 +287,7 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
                 type="button"
                 onClick={goNext}
                 aria-label="الكادر التالي"
-                className="absolute left-1 sm:left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-sm bg-[#00113a]/85 border border-[#e8e5c3]/30 text-[#f8f2bf] hover:bg-[#890304] transition-colors cursor-pointer"
+                className="absolute left-1 sm:left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-[#121b16]/88 border border-[#f5efdf]/25 text-[#f5efdf] hover:bg-[#d5ad61] hover:text-[#121b16] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -309,18 +295,17 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
           )}
         </div>
 
-        {/* Bottom Caption + Quick Frame Selector */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#f5efdf]/15 pt-3">
           <div className="min-w-0 max-w-2xl">
             {currentPanel ? (
               <>
-                <div className="text-sm font-semibold text-[#f8f2bf]">{currentPanel.label}</div>
-                <p className="text-xs sm:text-[13px] text-[#e8e5c3]/90 mt-0.5 leading-relaxed">
+                <div className="text-sm font-semibold text-[#f5efdf]">{currentPanel.label}</div>
+                <p className="text-xs sm:text-[13px] text-[#f5efdf]/75 mt-0.5 leading-relaxed">
                   {currentPanel.caption}
                 </p>
               </>
             ) : (
-              <p className="text-xs sm:text-sm text-[#e8e5c3]">
+              <p className="text-xs sm:text-sm text-[#f5efdf]/75">
                 {frameMap
                   ? 'اضغط على أي رقم بالأسفل أو اختر «كادر واحد مكبّر» لفحص تفاصيل الديكور داخل كل لقطة لوحدها.'
                   : state.title}
@@ -337,10 +322,10 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
                     key={p.panelNumber}
                     type="button"
                     onClick={() => onChange({ ...state, panelIndex: idx })}
-                    className={`min-w-[34px] h-[34px] px-2 text-xs rounded-sm border cursor-pointer tabular-nums ${
+                    className={`min-w-[34px] h-[34px] px-2 text-xs border cursor-pointer tabular-nums transition-colors ${
                       active
-                        ? 'bg-[#890304] text-[#f8f2bf] border-[#890304] font-semibold'
-                        : 'bg-[#1e293b] text-[#e8e5c3] border-[#475569] hover:bg-[#334155]'
+                        ? 'bg-[#d5ad61] text-[#121b16] border-[#d5ad61] font-semibold'
+                        : 'bg-[#1a2921] text-[#f5efdf]/80 border-[#f5efdf]/20 hover:border-[#d5ad61]'
                     }`}
                   >
                     {p.panelNumber}
