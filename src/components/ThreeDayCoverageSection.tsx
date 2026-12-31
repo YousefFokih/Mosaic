@@ -39,6 +39,7 @@ export const ThreeDayCoverageSection: React.FC<ThreeDayCoverageSectionProps> = (
   useEffect(() => {
     try {
       window.localStorage.setItem(DECISIONS_STORAGE_KEY, JSON.stringify(checkedDecisions));
+      window.dispatchEvent(new Event('mosaic:shots-updated'));
     } catch {
       // Ignore storage quota errors
     }

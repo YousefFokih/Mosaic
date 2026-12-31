@@ -13,8 +13,9 @@ import {
   InteractiveStoryboardSheet,
   StoryboardLightbox,
 } from './StoryboardFrameViewer';
+import { SHOTS_UPDATED_EVENT, SHOT_STORAGE_KEY } from '../lib/nav';
 
-const STORAGE_KEY = 'mozaik_storyboard_checked_v2';
+const STORAGE_KEY = SHOT_STORAGE_KEY;
 
 interface GallerySheetItem {
   id: string;
@@ -45,14 +46,21 @@ export const StoryboardSection: React.FC = () => {
   };
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        setCheckedShots(JSON.parse(saved));
+    const sync = () => {
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved) setCheckedShots(JSON.parse(saved));
+      } catch {
+        // ignore storage errors
       }
-    } catch {
-      // ignore storage errors
-    }
+    };
+    sync();
+    window.addEventListener(SHOTS_UPDATED_EVENT, sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener(SHOTS_UPDATED_EVENT, sync);
+      window.removeEventListener('storage', sync);
+    };
   }, []);
 
   const allGallerySheets: GallerySheetItem[] = useMemo(() => {
@@ -92,6 +100,7 @@ export const StoryboardSection: React.FC = () => {
       const next = { ...prev, [shotId]: !prev[shotId] };
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        window.dispatchEvent(new Event(SHOTS_UPDATED_EVENT));
       } catch {
         // ignore storage errors
       }
@@ -107,6 +116,7 @@ export const StoryboardSection: React.FC = () => {
       active.shots.forEach((s) => delete next[s.id]);
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        window.dispatchEvent(new Event(SHOTS_UPDATED_EVENT));
       } catch {
         // ignore storage errors
       }

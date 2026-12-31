@@ -1,5 +1,10 @@
-import React, { useState } from 'react';
-import { ArrowUp, Check, Copy, FileDown } from 'lucide-react';
+import { type ReactNode, useEffect, useState } from 'react';
+import { AppNav } from './components/AppNav';
+import { Dashboard } from './components/Dashboard';
+import { SearchPalette } from './components/SearchPalette';
+import { SetMode } from './components/SetMode';
+import { VIEWS, ViewId, viewForHash } from './lib/nav';
+import { ArrowUp, Check, Copy } from 'lucide-react';
 import {
   ALL_HOOKS_AND_CTA,
   CAMPAIGN_META,
@@ -33,14 +38,9 @@ import { ExportModal } from './components/ExportModal';
 import { ThreeDayCoverageSection } from './components/ThreeDayCoverageSection';
 import { COVERAGE_META } from './data/coverageData';
 
-const NAV_LINKS = [
-  { href: '#story', label: 'القصة' },
-  { href: '#set-design', label: 'الديكور' },
-  { href: '#episodes', label: 'الحلقات' },
-  { href: '#storyboard', label: 'الستوري بورد' },
-  { href: '#leaders', label: 'القادة' },
-  { href: '#coverage', label: 'تغطية 3 أيام' },
-];
+function View({ id, view, children }: { id: ViewId; view: ViewId; children: ReactNode }) {
+  return <div className={view === id ? 'block' : 'hidden print:block'}>{children}</div>;
+}
 
 export default function App() {
   const [revealSecrets, setRevealSecrets] = useState(true);
@@ -49,6 +49,42 @@ export default function App() {
   const [activeScriptTab, setActiveScriptTab] = useState<'ep1' | 'ep7'>('ep1');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const [view, setView] = useState<ViewId>(() => viewForHash(window.location.hash));
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [setModeBoard, setSetModeBoard] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onHash = () => {
+      const anchor = window.location.hash.slice(1);
+      setView(viewForHash(anchor));
+      window.setTimeout(() => {
+        const primary = VIEWS.some((v) => v.anchor === anchor);
+        const el = primary ? null : document.getElementById(anchor);
+        if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+        else window.scrollTo({ top: 0, behavior: 'instant' });
+      }, 0);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.code === 'KeyK') {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    const onPrint = () =>
+      document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => {
+        img.loading = 'eager';
+      });
+    window.addEventListener('hashchange', onHash);
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('beforeprint', onPrint);
+    if (window.location.hash) onHash();
+    return () => {
+      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('beforeprint', onPrint);
+    };
+  }, []);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -73,87 +109,36 @@ export default function App() {
 
   return (
     <div className="min-h-dvh bg-[#f3f0dc] text-[#0f172a] font-sans">
-      {/* Flat 3-Zone Top Bar */}
-      <header className="sticky top-0 z-40 pt-[env(safe-area-inset-top)] bg-[#f3f0dc] border-b border-[#cfc9ac] no-print">
-        <div className="max-w-[1200px] mx-auto h-14 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(2rem,env(safe-area-inset-left))] sm:pr-[max(2rem,env(safe-area-inset-right))] flex items-center justify-between gap-4 sm:gap-8">
-          <a
-            href="#top"
-            className="text-sm font-bold tracking-[0.18em] text-[#0f172a] whitespace-nowrap shrink-0 hover:text-[#890304]"
-            dir="ltr"
-          >
-            MOSAIC
-          </a>
+      <AppNav view={view} onSearch={() => setSearchOpen(true)} onExport={() => setExportOpen(true)} />
 
-          <nav
-            className="hidden md:flex items-center gap-6 text-[13px] font-medium text-[#334155]"
-            aria-label="أقسام الملف"
-          >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="hover:text-[#890304] whitespace-nowrap shrink-0 py-1"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center shrink-0">
-            <button
-              type="button"
-              onClick={() => setExportOpen(true)}
-              className="min-h-[38px] inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[#890304] text-[#f8f2bf] rounded-sm hover:bg-[#6d0203] whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <FileDown className="w-3.5 h-3.5 shrink-0" />
-              <span>تصدير الملف</span>
-            </button>
+      <View id="home" view={view}>
+        {/* Hero Banner — THE single animated moment on the page (separate mobile 1:1 and desktop 16:9 artwork) */}
+        <section
+          id="top"
+          aria-label="بانر حملة MOSAIC الرئيسي"
+          className="w-full bg-[#0f172a] border-b border-[#cfc9ac] scroll-mt-16 overflow-hidden"
+        >
+          <div className="hero-moment w-full flex items-center justify-center">
+            <picture className="w-full block">
+              <source media="(max-width: 639px)" srcSet={HERO_BANNERS.mobile.src} />
+              <img
+                src={HERO_BANNERS.desktop.src}
+                alt={HERO_BANNERS.desktop.alt}
+                referrerPolicy="no-referrer"
+                fetchPriority="high"
+                decoding="async"
+                className="w-full aspect-square sm:aspect-[16/9] sm:max-h-[68dvh] object-cover sm:object-contain mx-auto bg-[#0f172a] block"
+              />
+            </picture>
           </div>
-        </div>
-      </header>
-
-      {/* Non-sticky mobile-only quick navigation */}
-      <nav
-        aria-label="تنقل سريع بين الأقسام"
-        className="md:hidden bg-[#e8e5c3] border-b border-[#cfc9ac] no-print"
-      >
-        <div className="flex items-center gap-2 overflow-x-auto scroll-subtle py-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={`m-${link.href}`}
-              href={link.href}
-              className="min-h-[36px] inline-flex items-center px-3 text-xs font-medium text-[#0f172a] bg-[#faf8eb] border border-[#cfc9ac] rounded-sm whitespace-nowrap shrink-0"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </nav>
-
-      {/* Hero Banner — THE single animated moment on the page (separate mobile 1:1 and desktop 16:9 artwork) */}
-      <section
-        id="top"
-        aria-label="بانر حملة MOSAIC الرئيسي"
-        className="w-full bg-[#0f172a] border-b border-[#cfc9ac] scroll-mt-16 overflow-hidden"
-      >
-        <div className="hero-moment w-full flex items-center justify-center">
-          <picture className="w-full block">
-            <source media="(max-width: 639px)" srcSet={HERO_BANNERS.mobile.src} />
-            <img
-              src={HERO_BANNERS.desktop.src}
-              alt={HERO_BANNERS.desktop.alt}
-              referrerPolicy="no-referrer"
-              fetchPriority="high"
-              decoding="async"
-              className="w-full aspect-square sm:aspect-[16/9] sm:max-h-[68dvh] object-cover sm:object-contain mx-auto bg-[#0f172a] block"
-            />
-          </picture>
-        </div>
-      </section>
+        </section>
+      </View>
 
       <main className="max-w-[1200px] mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(2rem,env(safe-area-inset-left))] sm:pr-[max(2rem,env(safe-area-inset-right))]">
-        {/* HERO — Clear headline saying what the site does and for whom */}
-        <section className="py-16 border-b border-[#cfc9ac] space-y-8">
+        <View id="home" view={view}>
+          <Dashboard onStartShooting={setSetModeBoard} onSearch={() => setSearchOpen(true)} />
+          {/* HERO — Clear headline saying what the site does and for whom */}
+          <section className="py-16 border-b border-[#cfc9ac] space-y-8">
           <div className="bg-[#faf8eb] border border-[#cfc9ac] rounded-sm p-6 sm:p-8 text-center space-y-6">
             <h1 className="flex flex-col items-center gap-4">
               <span
@@ -235,6 +220,9 @@ export default function App() {
           </div>
         </section>
 
+        </View>
+
+        <View id="story" view={view}>
         {/* CHAPTER 01: Story, Visual Campaign Gallery & Neutral Roles */}
         <section id="story" className="py-16 border-b border-[#cfc9ac] space-y-8 scroll-mt-16">
           <div className="space-y-4 max-w-3xl">
@@ -390,6 +378,9 @@ export default function App() {
           </div>
         </section>
 
+        </View>
+
+        <View id="prep" view={view}>
         {/* CHAPTER 02: Set Design & Lighting Plan (Real Room Build) */}
         <section id="set-design" className="py-16 border-b border-[#cfc9ac] space-y-8 scroll-mt-16 print-break">
           <div className="space-y-4 max-w-3xl">
@@ -404,6 +395,9 @@ export default function App() {
           <SetAndLightingSection />
         </section>
 
+        </View>
+
+        <View id="episodes" view={view}>
         {/* CHAPTER 03: Interactive 7-Episode Map + All 7 Real Episode Posters */}
         <section id="episodes" className="py-16 border-b border-[#cfc9ac] space-y-8 scroll-mt-16 print-break">
           <div className="space-y-4 max-w-3xl">
@@ -421,6 +415,9 @@ export default function App() {
           />
         </section>
 
+        </View>
+
+        <View id="shoot" view={view}>
         {/* CHAPTER 04: Visual Storyboards & Interactive Shot Checklists */}
         <section id="storyboard" className="py-16 border-b border-[#cfc9ac] space-y-8 scroll-mt-16 print-break">
           <div className="space-y-4 max-w-3xl">
@@ -435,6 +432,9 @@ export default function App() {
           <StoryboardSection />
         </section>
 
+        </View>
+
+        <View id="scripts" view={view}>
         {/* CHAPTER 05 & 06: Full Shot-by-Shot Scripts (Ep 1 & Ep 7) */}
         <section id="scripts" className="py-16 border-b border-[#cfc9ac] space-y-8 scroll-mt-16 print-break">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -630,6 +630,9 @@ export default function App() {
           })}
         </section>
 
+        </View>
+
+        <View id="prep" view={view}>
         {/* CHAPTER 09: Production Rules, Blueprint & Voice Progression */}
         <section id="production" className="py-16 border-b border-[#cfc9ac] space-y-8 scroll-mt-16 print-break">
           <h2 className="text-2xl sm:text-3xl font-bold text-[#0f172a]">
@@ -728,6 +731,9 @@ export default function App() {
           </div>
         </section>
 
+        </View>
+
+        <View id="publish" view={view}>
         {/* CHAPTER 10: Hooks, CTA & Hashtags */}
         <section id="hooks" className="py-16 border-b border-[#cfc9ac] space-y-8 scroll-mt-16 print-break">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -859,6 +865,9 @@ export default function App() {
           </div>
         </section>
 
+        </View>
+
+        <View id="coverage" view={view}>
         {/* CHAPTER 12: 3-Day Conference Media Coverage Plan */}
         <section id="coverage" className="py-16 space-y-8 scroll-mt-16 print-break">
           <div className="space-y-4 max-w-3xl">
@@ -875,9 +884,10 @@ export default function App() {
 
           <ThreeDayCoverageSection onNotify={showToast} />
         </section>
+        </View>
       </main>
 
-      <footer className="border-t border-[#cfc9ac] bg-[#e8e5c3] pb-[env(safe-area-inset-bottom)]">
+      <footer className="border-t border-[#cfc9ac] bg-[#e8e5c3] pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-[env(safe-area-inset-bottom)]">
         <div className="max-w-[1200px] mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(2rem,env(safe-area-inset-left))] sm:pr-[max(2rem,env(safe-area-inset-right))] py-8 flex flex-wrap items-center justify-between gap-6 text-xs text-[#4b5563]">
           <div className="flex flex-wrap items-center gap-2">
             <span className="tracking-[0.15em] font-bold text-[#0f172a]" dir="ltr">
@@ -908,6 +918,9 @@ export default function App() {
         </div>
       </footer>
 
+      {searchOpen && <SearchPalette onClose={() => setSearchOpen(false)} />}
+      {setModeBoard && <SetMode boardId={setModeBoard} onClose={() => setSetModeBoard(null)} />}
+
       <ExportModal
         isOpen={exportOpen}
         onClose={() => setExportOpen(false)}
@@ -918,7 +931,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] right-[max(1rem,env(safe-area-inset-right))] sm:right-auto z-50 px-4 py-3 text-xs font-semibold bg-[#0f172a] text-[#f8f2bf] rounded-sm text-center sm:text-right no-print"
+          className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-5 left-[max(1rem,env(safe-area-inset-left))] right-[max(1rem,env(safe-area-inset-right))] sm:right-auto z-50 px-4 py-3 text-xs font-semibold bg-[#0f172a] text-[#f8f2bf] rounded-sm text-center sm:text-right no-print"
         >
           {toastMessage}
         </div>

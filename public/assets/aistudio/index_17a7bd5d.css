@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  /* Single font across the entire site */
+  --font-display: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+
+  /* Neutral flat ground + ONE accent color (#890304) */
+  --color-canvas: #f3f0dc;
+  --color-surface: #e8e5c3;
+  --color-surface-elevated: #faf8eb;
+  --color-hairline: #cfc9ac;
+  --color-hairline-strong: #b4ad8b;
+  --color-ink: #0f172a;
+  --color-ink-muted: #334155;
+  --color-ink-subtle: #4b5563;
+  --color-accent: #890304;
+  --color-accent-hover: #6d0203;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    overflow-wrap: break-word;
+    background-color: var(--color-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background-color: #890304;
+    color: #f8f2bf;
+  }
+}
+
+/* Single purposeful animation moment: quiet hero banner entrance */
+@keyframes heroSettle {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-moment {
+  animation: heroSettle 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-moment {
+    animation: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-balance {
+  text-wrap: balance;
+}
+
+/* Cross-browser subtle scrollbars (Windows Edge/Chrome/Firefox, macOS, iOS, Android) */
+.scroll-subtle {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #b6b08d #e8e5c3;
+}
+
+.scroll-subtle::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.scroll-subtle::-webkit-scrollbar-track {
+  background: #e8e5c3;
+}
+
+.scroll-subtle::-webkit-scrollbar-thumb {
+  background: #b6b08d;
+  border-radius: 9999px;
+}
+
+/* Clean archival print layout for single-file PDF export */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #00113a !important;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+
+  header,
+  .no-print,
+  footer button {
+    display: none !important;
+  }
+
+  main,
+  section {
+    background: transparent !important;
+    color: #00113a !important;
+    padding-top: 12pt !important;
+    padding-bottom: 12pt !important;
+    break-inside: avoid-page;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #00113a !important;
+    break-after: avoid;
+  }
+
+  p,
+  li,
+  td,
+  th {
+    color: #002263 !important;
+  }
+
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+
+  tr,
+  figure,
+  blockquote {
+    break-inside: avoid !important;
+  }
+
+  .print-surface {
+    background: #faf8eb !important;
+    border: 1px solid #cfcaaa !important;
+  }
+
+  .print-accent {
+    color: #890304 !important;
+  }
+
+  .print-border {
+    border-color: #cfcaaa !important;
+  }
+
+  .print-break {
+    page-break-before: always;
+  }
+
+  svg {
+    filter: none !important;
+    max-width: 100% !important;
+  }
+}
