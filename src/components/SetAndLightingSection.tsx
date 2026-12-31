@@ -1,18 +1,24 @@
 import React, { useState } from 'react';
-import { Maximize2, X } from 'lucide-react';
+import { Maximize2, Sparkles, X } from 'lucide-react';
 import {
+  CREATIVE_DECOR_EXTRAS,
   FREE_EXISTING_PROPS,
   GENERATED_ASSETS,
   LIGHTING_RIG_SPECS,
   REAL_LOCATION_PHOTOS,
   ROOM_BUILD_STEPS,
+  TABLE_PROP_CHECKLIST,
 } from '../data/campaignData';
+import { DECOR_ANGLES_GALLERY } from '../data/campaignMedia';
 
-type SetViewMode = 'compare' | 'transformed' | 'lighting';
+type SetViewMode = 'compare' | 'angles' | 'lighting';
 
 export const SetAndLightingSection: React.FC = () => {
   const [viewMode, setViewMode] = useState<SetViewMode>('compare');
+  const [activeAngleIdx, setActiveAngleIdx] = useState<number>(0);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; caption: string } | null>(null);
+
+  const selectedAngle = DECOR_ANGLES_GALLERY[activeAngleIdx] ?? DECOR_ANGLES_GALLERY[0];
 
   return (
     <div className="space-y-12">
@@ -22,8 +28,8 @@ export const SetAndLightingSection: React.FC = () => {
           {(
             [
               { id: 'compare', label: 'قبل / بعد التحويل' },
-              { id: 'transformed', label: 'الديكور الكامل الجاهز' },
-              { id: 'lighting', label: 'توزيع الأوكتا والـTubes' },
+              { id: 'angles', label: 'زوايا الديكور الـ5' },
+              { id: 'lighting', label: 'توزيع الإضاءة والأوكتا' },
             ] as { id: SetViewMode; label: string }[]
           ).map((tab) => (
             <button
@@ -42,102 +48,175 @@ export const SetAndLightingSection: React.FC = () => {
         </div>
 
         <span className="text-xs text-[#667167]">
-          اضغط على أي صورة للتكبير أثناء مراجعة التنفيذ
+          اضغط على أي صورة للتكبير أثناء مراجعة التنفيذ داخل القاعة
         </span>
       </div>
 
       {/* Main Visual Stage */}
       {viewMode === 'compare' && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <figure className="group border border-[#cfc5aa] bg-[#f5efdf] overflow-hidden">
-            <div
-              className="cursor-pointer bg-[#121b16] overflow-hidden"
-              onClick={() =>
-                setLightboxImage({
-                  src: REAL_LOCATION_PHOTOS[0].src,
-                  caption: 'المكان الحقيقي قبل البناء — احتفظنا بالأرضية الملوّنة والأخشاب والسلّم والستارة الفضية',
-                })
-              }
-            >
-              <img
-                src={REAL_LOCATION_PHOTOS[0].src}
-                alt="صورة القاعة الحقيقية قبل بناء الديكور"
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-full aspect-video object-cover block transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-            </div>
-            <figcaption className="p-5 space-y-1.5 border-t border-[#cfc5aa]">
-              <div className="flex items-center justify-between gap-2 text-sm font-bold text-[#1a2921]">
-                <span>قبل · المكان الحقيقي الحالي</span>
-                <Maximize2 className="w-4 h-4 text-[#667167]" />
+        <div className="space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <figure className="group border border-[#cfc5aa] bg-[#f5efdf] overflow-hidden">
+              <div
+                className="cursor-pointer bg-[#121b16] overflow-hidden"
+                onClick={() =>
+                  setLightboxImage({
+                    src: REAL_LOCATION_PHOTOS[0].src,
+                    caption: 'المكان الحقيقي قبل البناء — احتفظنا بالأرضية الملوّنة والأعمدة الأربعة والدولاب والأخشاب',
+                  })
+                }
+              >
+                <img
+                  src={REAL_LOCATION_PHOTOS[0].src}
+                  alt="صورة القاعة الحقيقية قبل بناء الديكور"
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-full aspect-video object-cover block transition-transform duration-500 group-hover:scale-[1.03]"
+                />
               </div>
-              <p className="text-xs text-[#465349] leading-relaxed">
-                نفس القاعة الفعلية بالأرضية الملوّنة المقسّمة، الأعمدة الأربعة، والسقف الأبيض المنخفض.
-              </p>
-            </figcaption>
-          </figure>
+              <figcaption className="p-5 space-y-1.5 border-t border-[#cfc5aa]">
+                <div className="flex items-center justify-between gap-2 text-sm font-bold text-[#1a2921]">
+                  <span>قبل · المكان الحقيقي الحالي</span>
+                  <Maximize2 className="w-4 h-4 text-[#667167]" />
+                </div>
+                <p className="text-xs text-[#465349] leading-relaxed">
+                  الأرضية الملوّنة المقسّمة، الأعمدة الأربعة بألوانها الفاقعة، والسقف الأبيض المنخفض.
+                </p>
+              </figcaption>
+            </figure>
 
-          <figure className="group border border-[#b94f36] bg-[#1a2921] text-[#f5efdf] overflow-hidden">
+            <figure className="group border border-[#b94f36] bg-[#1a2921] text-[#f5efdf] overflow-hidden">
+              <div
+                className="cursor-pointer bg-[#121b16] overflow-hidden"
+                onClick={() =>
+                  setLightboxImage({
+                    src: GENERATED_ASSETS.setTransformedWide,
+                    caption: 'بعد البناء — الديكور الجديد لورشة «مين الخامس؟»: سقف أسود مكشكش، أعمدة خيش وحبل، شق نهار بارد، وفانوس نحاسي',
+                  })
+                }
+              >
+                <img
+                  src={GENERATED_ASSETS.setTransformedWide}
+                  alt="الديكور الجديد الكامل داخل نفس القاعة"
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-full aspect-video object-cover block transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <figcaption className="p-5 space-y-1.5 border-t border-[#f5efdf]/12">
+                <div className="flex items-center justify-between gap-2 text-sm font-bold text-[#d5ad61]">
+                  <span>بعد · ورشة «مين الخامس؟» الجديدة</span>
+                  <Maximize2 className="w-4 h-4 text-[#d5ad61]" />
+                </div>
+                <p className="text-xs text-[#f5efdf]/75 leading-relaxed">
+                  سقف قماش أسود مكشكش + أعمدة خيش وحبل + حيط ألواح خشب بشق نهار بارد + ترابيزة الخيش بالفانوس والدفتر والصورة.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+
+          {/* Mini 5-angle strip directly visible in compare view */}
+          <div className="space-y-4 border-t border-[#cfc5aa] pt-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-lg font-bold text-[#1a2921]">
+                كل زوايا الديكور الجديد <span className="text-[#b94f36]">(5 لقطات مرجعية)</span>
+              </h3>
+              <button
+                type="button"
+                onClick={() => setViewMode('angles')}
+                className="text-xs font-bold text-[#b94f36] hover:text-[#973d28] cursor-pointer no-print"
+              >
+                استعراض الزوايا بالحجم الكبير ←
+              </button>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+              {DECOR_ANGLES_GALLERY.map((angle, idx) => (
+                <figure
+                  key={angle.id}
+                  className="group bg-[#f5efdf] border border-[#cfc5aa] hover:border-[#b94f36] overflow-hidden cursor-pointer transition-colors"
+                  onClick={() => setLightboxImage({ src: angle.src, caption: `${angle.label} (${angle.cameraStation}) — ${angle.caption}` })}
+                >
+                  <div className="aspect-video bg-[#121b16] overflow-hidden">
+                    <img
+                      src={angle.src}
+                      alt={angle.alt}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover block transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <figcaption className="p-2.5 space-y-0.5">
+                    <div className="text-[11px] font-bold text-[#1a2921] truncate group-hover:text-[#b94f36]">
+                      {idx + 1}. {angle.label}
+                    </div>
+                    <div className="text-[10px] text-[#667167] tabular-nums">{angle.cameraStation}</div>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {viewMode === 'angles' && (
+        <div className="space-y-6">
+          {/* Interactive Hero Angle Switcher */}
+          <div className="flex flex-wrap gap-2 no-print">
+            {DECOR_ANGLES_GALLERY.map((angle, idx) => (
+              <button
+                key={angle.id}
+                type="button"
+                onClick={() => setActiveAngleIdx(idx)}
+                className={`min-h-[38px] px-3.5 py-2 text-xs border whitespace-nowrap cursor-pointer transition-colors ${
+                  idx === activeAngleIdx
+                    ? 'bg-[#1a2921] text-[#d5ad61] border-[#1a2921] font-semibold'
+                    : 'bg-[#f5efdf] text-[#465349] border-[#cfc5aa] hover:border-[#b94f36]'
+                }`}
+              >
+                {idx + 1}. {angle.label}
+              </button>
+            ))}
+          </div>
+
+          <figure className="border border-[#b94f36] bg-[#1a2921] text-[#f5efdf] overflow-hidden">
             <div
-              className="cursor-pointer bg-[#121b16] overflow-hidden"
+              className="cursor-pointer bg-[#121b16]"
               onClick={() =>
                 setLightboxImage({
-                  src: GENERATED_ASSETS.setTransformedWide,
-                  caption: 'بعد البناء — نفس القاعة بعد تغطية السقف بالأسود ولف الأعمدة بالخيش وبناء حيط الخشب والحاجز المصنفر',
+                  src: selectedAngle.src,
+                  caption: `${selectedAngle.label} (${selectedAngle.cameraStation}) — ${selectedAngle.caption}`,
                 })
               }
             >
               <img
-                src={GENERATED_ASSETS.setTransformedWide}
-                alt="تصميم الديكور الكامل المبني داخل القاعة الحقيقية"
+                src={selectedAngle.src}
+                alt={selectedAngle.alt}
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full aspect-video object-cover block transition-transform duration-500 group-hover:scale-[1.03]"
+                className="w-full aspect-video object-cover block"
               />
             </div>
-            <figcaption className="p-5 space-y-1.5 border-t border-[#f5efdf]/12">
-              <div className="flex items-center justify-between gap-2 text-sm font-bold text-[#d5ad61]">
-                <span>بعد · الديكور المبني داخل نفس المكان</span>
-                <Maximize2 className="w-4 h-4 text-[#d5ad61]" />
+            <figcaption className="p-5 sm:p-6 space-y-2 border-t border-[#f5efdf]/12">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-base font-bold text-[#d5ad61]">{selectedAngle.label}</span>
+                <span className="text-xs font-semibold bg-[#121b16] border border-[#d5ad61]/40 text-[#d5ad61] px-2.5 py-1 tabular-nums">
+                  {selectedAngle.cameraStation}
+                </span>
               </div>
-              <p className="text-xs text-[#f5efdf]/75 leading-relaxed">
-                تغطية السقف بقماش أسود مطفي + لف الأعمدة خيش وحبل + حيط خشب من مخزن المكان + حاجز مصنفر لقسم المقابل.
+              <p className="text-xs sm:text-sm text-[#f5efdf]/85 leading-relaxed">
+                {selectedAngle.caption}
+              </p>
+              <p className="text-xs text-[#f5efdf]/65 leading-relaxed">
+                <strong className="text-[#d5ad61]">وظيفتها الدرامية: </strong>
+                {selectedAngle.detail}
               </p>
             </figcaption>
           </figure>
         </div>
-      )}
-
-      {viewMode === 'transformed' && (
-        <figure className="border border-[#b94f36] bg-[#1a2921] text-[#f5efdf] overflow-hidden">
-          <div
-            className="cursor-pointer bg-[#121b16]"
-            onClick={() =>
-              setLightboxImage({
-                src: GENERATED_ASSETS.setTransformedWide,
-                caption: 'الديكور النهائي الجاهز للتصوير داخل القاعة الحقيقية',
-              })
-            }
-          >
-            <img
-              src={GENERATED_ASSETS.setTransformedWide}
-              alt="منظر كامل للديكور النهائي داخل القاعة"
-              loading="lazy"
-              decoding="async"
-              referrerPolicy="no-referrer"
-              className="w-full aspect-video object-cover block"
-            />
-          </div>
-          <figcaption className="p-5 flex items-center justify-between gap-4 border-t border-[#f5efdf]/12 text-xs text-[#f5efdf]/80">
-            <span>
-              ملاحظة تنفيذية: تأكّد من نقل البنر المطبوع القديم والملصقات من ورا الحاجز المصنفر قبل التصوير عشان ما يظهرش أي خيال في الكادر.
-            </span>
-            <Maximize2 className="w-4 h-4 text-[#d5ad61] shrink-0" />
-          </figcaption>
-        </figure>
       )}
 
       {viewMode === 'lighting' && (
@@ -147,7 +226,7 @@ export const SetAndLightingSection: React.FC = () => {
             onClick={() =>
               setLightboxImage({
                 src: GENERATED_ASSETS.setLightingRigBts,
-                caption: 'توزيع الإضاءة العملي: أوكتا 120cm بـGrid + أوكتا 90cm + 4 Tubes موزعة + مصباح عملي',
+                caption: 'مرجع توزيع الأوكتا 120cm والـ90cm والـ4 Tubes داخل القاعة الفعلية',
               })
             }
           >
@@ -162,100 +241,66 @@ export const SetAndLightingSection: React.FC = () => {
           </div>
           <figcaption className="p-5 flex items-center justify-between gap-4 border-t border-[#f5efdf]/12 text-xs text-[#f5efdf]/80">
             <span>
-              الـSetup العملي داخل نفس القاعة: أوكتا 120cm مع Grid جنب الستارة الفضية، أوكتا 90cm ورا الترابيزة موجه للحيط، و4 LED Tubes.
+              التوازن المثبت: White Balance ثابت على <strong>3800K</strong> · شق النهار العلوي <strong>5600K</strong> (أزرق هادي) · الفانوس النحاسي <strong>2200K</strong> (كهرمان دافي).
             </span>
             <Maximize2 className="w-4 h-4 text-[#d5ad61] shrink-0" />
           </figcaption>
         </figure>
       )}
 
-      {viewMode === 'compare' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-t border-[#cfc5aa] pt-10">
-          <div className="lg:col-span-7">
-            <figure className="group border border-[#cfc5aa] bg-[#f5efdf] overflow-hidden">
-              <div
-                className="cursor-pointer bg-[#121b16] overflow-hidden"
-                onClick={() =>
-                  setLightboxImage({
-                    src: GENERATED_ASSETS.setLightingRigBts,
-                    caption: 'توزيع الأوكتا والـ4 Tubes العملي داخل القاعة',
-                  })
-                }
-              >
-                <img
-                  src={GENERATED_ASSETS.setLightingRigBts}
-                  alt="لقطة كواليس توزيع الأوكتا والـ4 Tubes داخل الورشة"
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="w-full aspect-video object-cover block transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <figcaption className="p-4 flex items-center justify-between gap-2 border-t border-[#cfc5aa] text-xs font-semibold text-[#1a2921]">
-                <span>كواليس · توزيع الأوكتا والـ4 Tubes</span>
-                <Maximize2 className="w-3.5 h-3.5 text-[#b94f36]" />
-              </figcaption>
-            </figure>
-          </div>
-
-          <div className="lg:col-span-5 space-y-5">
+      {/* Table Props Checklist (New Hero Feature) */}
+      <div className="space-y-6 border-t border-[#cfc5aa] pt-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="space-y-1">
             <h3 className="text-2xl font-bold text-[#1a2921]">
-              مخطط الإضاءة <span className="text-[#b94f36]">القابل للتنفيذ</span>
+              إكسسوارات الترابيزة الرئيسية <span className="text-[#b94f36]">«مين الخامس؟»</span>
             </h3>
-            <p className="text-sm leading-[1.9] text-[#465349]">
-              صمّمنا توزيع الإضاءة مخصوص على أبعاد القاعة المنخفضة والسقف المكسو بأسود عشان ما يحصلش أي تسريب ضوء على الأرضية الملوّنة. نفس الـSetup بيشتغل للـ7 حلقات وفيديوهات القادة — بتغيّر بس الكلفن ومستوى الإضاءة.
+            <p className="text-sm text-[#667167]">
+              الست قطع الثابتة اللي بتتحرك حواليهم كل الحلقات السبع — مع ملاحظات استمرارية مهمة قبل التصوير.
             </p>
-            <div className="grid grid-cols-2 gap-5 pt-5 border-t border-[#cfc5aa] text-xs">
-              <div>
-                <div className="text-[#667167]">أوكتا رئيسي</div>
-                <div className="text-[#1a2921] font-bold mt-1">120cm + Grid</div>
-              </div>
-              <div>
-                <div className="text-[#667167]">أوكتا ثانوي</div>
-                <div className="text-[#1a2921] font-bold mt-1">90cm (للظل والملء)</div>
-              </div>
-              <div>
-                <div className="text-[#667167]">أنابيب إضاءة</div>
-                <div className="text-[#1a2921] font-bold mt-1">4× LED Tubes (4ft)</div>
-              </div>
-              <div>
-                <div className="text-[#667167]">إضاءة عملية</div>
-                <div className="text-[#1a2921] font-bold mt-1">مصباح زيت نحاسي</div>
-              </div>
-            </div>
           </div>
         </div>
-      )}
 
-      {/* Existing Room Photos Strip */}
-      <div className="space-y-5 border-t border-[#cfc5aa] pt-10">
-        <h3 className="text-lg font-bold text-[#1a2921]">
-          صور خامات المكان الحقيقي اللي استغلّيناها في البناء
-        </h3>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
-          {REAL_LOCATION_PHOTOS.map((photo) => (
-            <figure
-              key={photo.src}
-              className="group space-y-2.5 cursor-pointer"
-              onClick={() => setLightboxImage({ src: photo.src, caption: `${photo.label} — ${photo.note}` })}
-            >
-              <div className="overflow-hidden border border-[#cfc5aa] bg-[#121b16]">
-                <img
-                  src={photo.src}
-                  alt={photo.label}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-40 object-cover block transition-transform duration-500 group-hover:scale-105"
-                />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {TABLE_PROP_CHECKLIST.map((prop, idx) => (
+            <article key={prop.item} className="bg-[#f5efdf] border border-[#cfc5aa] p-5 space-y-2.5 print-surface">
+              <div className="flex items-start justify-between gap-3">
+                <h4 className="text-sm font-bold text-[#1a2921]">{prop.item}</h4>
+                <span className="text-xs font-bold text-[#b94f36] tabular-nums shrink-0">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
               </div>
-              <figcaption className="text-xs leading-snug">
-                <div className="text-[#1a2921] font-bold group-hover:text-[#b94f36] transition-colors">
-                  {photo.label}
-                </div>
-                <div className="text-[#667167] text-[11px] mt-0.5">{photo.note}</div>
-              </figcaption>
-            </figure>
+              <p className="text-xs leading-[1.8] text-[#465349]">{prop.note}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* Creative Extras for Decor & Shooting */}
+      <div className="forest-field border border-[#d5ad61]/30 p-6 sm:p-8 space-y-6 print-surface">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f5efdf]/15 pb-4">
+          <div className="flex items-center gap-2.5">
+            <Sparkles className="w-5 h-5 text-[#d5ad61]" />
+            <h3 className="text-xl font-bold text-[#f5efdf]">
+              إضافات وحِيل إبداعية للديكور والتصوير
+            </h3>
+          </div>
+          <span className="text-xs text-[#d5ad61] font-semibold">
+            بتكلفة صفر أو شبه صفر
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {CREATIVE_DECOR_EXTRAS.map((tip) => (
+            <article key={tip.title} className="bg-[#1a2921] border border-[#f5efdf]/14 p-5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <h4 className="text-sm font-bold text-[#f5efdf]">{tip.title}</h4>
+                <span className="text-[10px] font-bold bg-[#d5ad61]/15 border border-[#d5ad61]/40 text-[#d5ad61] px-2 py-0.5 shrink-0">
+                  {tip.tag}
+                </span>
+              </div>
+              <p className="text-xs leading-[1.85] text-[#f5efdf]/75">{tip.detail}</p>
+            </article>
           ))}
         </div>
       </div>
@@ -264,10 +309,10 @@ export const SetAndLightingSection: React.FC = () => {
       <div className="space-y-8 border-t border-[#cfc5aa] pt-10">
         <div className="space-y-2">
           <h3 className="text-2xl font-bold text-[#1a2921]">
-            خطوات بناء الديكور <span className="text-[#b94f36]">عمليًا</span>
+            خطوات بناء الديكور الجديد <span className="text-[#b94f36]">عمليًا</span>
           </h3>
           <p className="text-sm text-[#667167]">
-            6 مراحل مرتّبة (قماش + خشب فقط) لتحويل القاعة الفعلية إلى ورشة سينمائية بأقل تكلفة.
+            6 مراحل مرتّبة لتحويل القاعة الفعلية إلى ورشة «مين الخامس؟» بأقل تكلفة.
           </p>
         </div>
 
@@ -299,6 +344,39 @@ export const SetAndLightingSection: React.FC = () => {
               </div>
             </article>
           ))}
+        </div>
+
+        {/* Existing Room Photos Strip */}
+        <div className="space-y-4 pt-2">
+          <h4 className="text-base font-bold text-[#1a2921]">
+            صور خامات المكان الحقيقي اللي استغلّيناها في البناء
+          </h4>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+            {REAL_LOCATION_PHOTOS.map((photo) => (
+              <figure
+                key={photo.src}
+                className="group space-y-2.5 cursor-pointer"
+                onClick={() => setLightboxImage({ src: photo.src, caption: `${photo.label} — ${photo.note}` })}
+              >
+                <div className="overflow-hidden border border-[#cfc5aa] bg-[#121b16]">
+                  <img
+                    src={photo.src}
+                    alt={photo.label}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-36 object-cover block transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <figcaption className="text-xs leading-snug">
+                  <div className="text-[#1a2921] font-bold group-hover:text-[#b94f36] transition-colors">
+                    {photo.label}
+                  </div>
+                  <div className="text-[#667167] text-[11px] mt-0.5">{photo.note}</div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
 
         <div className="forest-field p-6 sm:p-8 space-y-5 print-surface">
@@ -334,10 +412,10 @@ export const SetAndLightingSection: React.FC = () => {
       <div className="space-y-6 border-t border-[#cfc5aa] pt-10">
         <div className="space-y-2">
           <h3 className="text-2xl font-bold text-[#1a2921]">
-            توزيع الإضاءة الكامل <span className="text-[#b94f36]">(الأوكتا + الـ4 Tubes)</span>
+            توزيع الإضاءة الكامل <span className="text-[#b94f36]">(شق النهار + الباب + الفانوس + الـ4 Tubes)</span>
           </h3>
           <p className="text-sm text-[#667167]">
-            كل وحدة إضاءة موضّح مكانها وحرارة لونها ودورها وتدرّج تغييرها عبر الحلقات السبع.
+            نفس التوزيع بيشتغل للـ7 حلقات — بتغيّر بس قوة الفانوس وأوكتا الباب في ح6 وح7.
           </p>
         </div>
 
@@ -383,7 +461,7 @@ export const SetAndLightingSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Row 2: 4 LED Tubes + Practical Lamp */}
+        {/* Row 2: 4 LED Tubes + Practical Hurricane Lantern */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {LIGHTING_RIG_SPECS.slice(2).map((fx, i) => (
             <article

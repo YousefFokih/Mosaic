@@ -7,12 +7,11 @@ import { ArrowIcon, EditorialLabel, GuideHeroBanner, MosaicMark } from './Mosaic
 import { VIEWS, ViewId, isGuideHash, viewForHash } from '../lib/nav';
 import { ArrowUp, Check, Copy } from 'lucide-react';
 import {
+  ALL_EPISODE_SCRIPTS,
   ALL_HOOKS_AND_CTA,
   CAMPAIGN_META,
   CAMERA_ANGLES,
   CHARACTERS,
-  EPISODE_1_SCRIPT,
-  EPISODE_7_SCRIPT,
   EPISODES,
   ICONIC_POSTER_SPEC,
   PRODUCTION_RULES,
@@ -49,7 +48,7 @@ export function ProductionGuide() {
   const [revealSecrets, setRevealSecrets] = useState(true);
   const [exportOpen, setExportOpen] = useState(false);
   const [activeLeaderTab, setActiveLeaderTab] = useState<'seven' | 'twenty'>('seven');
-  const [activeScriptTab, setActiveScriptTab] = useState<'ep1' | 'ep7'>('ep1');
+  const [activeScriptTab, setActiveScriptTab] = useState<number>(1);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -124,7 +123,7 @@ export function ProductionGuide() {
             kicker="دليل الإنتاج الكامل — الملتقى الكشفي السادس"
             titleMain="كل تفصيلة للتصوير،"
             titleAccent="في مكان واحد."
-            description={`${CAMPAIGN_META.seriesTitle} · «${CAMPAIGN_META.tagline}» · 7 حلقات وفيديوهان للقادة داخل القاعة الحقيقية وصولًا إلى ${CAMPAIGN_META.targetDate}`}
+            description={`${CAMPAIGN_META.seriesTitle} · «${CAMPAIGN_META.tagline}» · 7 حلقات (5 أدوار بلا أسماء) وصولًا إلى ${CAMPAIGN_META.targetDate}`}
             imageSrc={HERO_BANNERS.desktop.src}
             mobileImageSrc={HERO_BANNERS.mobile.src}
             imageAlt={HERO_BANNERS.desktop.alt}
@@ -158,7 +157,7 @@ export function ProductionGuide() {
                 <div className="lg:col-span-7 space-y-6">
                   <EditorialLabel number="٠٢">روح الحملة</EditorialLabel>
                   <h2 className="text-3xl sm:text-4xl font-bold leading-[1.3] text-[#1a2921] editorial-balance">
-                    سبع خامات بتتجمع <span className="text-[#b94f36]">عشان ترسم غيرك.</span>
+                    أربعة ظهروا في الصورة… <span className="text-[#b94f36]">ومين الخامس؟</span>
                   </h2>
                   <p className="text-base leading-[1.95] text-[#465349] max-w-2xl">
                     {CAMPAIGN_META.logline}
@@ -189,13 +188,13 @@ export function ProductionGuide() {
                 </div>
                 <div>
                   <div className="text-xs text-[#667167] mb-1">إجمالي المدة</div>
-                  <div className="text-2xl font-bold text-[#b94f36]">38–45 ث / 100 ث</div>
-                  <div className="text-xs text-[#465349] mt-1">حوار حي طبيعي + ظهور المعلّم</div>
+                  <div className="text-2xl font-bold text-[#b94f36]">20–34 ث / 60 ث</div>
+                  <div className="text-xs text-[#465349] mt-1">5 شخصيات بلا أسماء</div>
                 </div>
                 <div>
                   <div className="text-xs text-[#667167] mb-1">مكان التصوير</div>
                   <div className="text-2xl font-bold text-[#1a2921]">القاعة الفعلية</div>
-                  <div className="text-xs text-[#465349] mt-1">قماش + خشب + 4 زوايا كاميرا</div>
+                  <div className="text-xs text-[#465349] mt-1">ديكور 5 زوايا + 6 مواقع كاميرا</div>
                 </div>
                 <div>
                   <div className="text-xs text-[#667167] mb-1">فيديوهات القادة</div>
@@ -223,9 +222,10 @@ export function ProductionGuide() {
 
           <section className="paper-field py-16 sm:py-20 border-b border-[#cfc5aa]">
             <div className="max-w-[1240px] mx-auto px-5 sm:px-9 space-y-14">
-              <p className="text-xs sm:text-sm leading-[1.85] text-[#f5efdf]/90 forest-field border border-[#d5ad61]/30 p-5 sm:p-6">
-                {CAMPAIGN_META.noNamesNote}
-              </p>
+              <div className="forest-field border border-[#d5ad61]/30 p-5 sm:p-6 space-y-2 text-xs sm:text-sm leading-[1.85] text-[#f5efdf]/90">
+                <p>{CAMPAIGN_META.noNamesNote}</p>
+                <p className="text-[#d5ad61] font-medium">{CAMPAIGN_META.tablePropsNote}</p>
+              </div>
 
               {/* Clipped Campaign Visuals Gallery */}
               <div className="space-y-6">
@@ -338,9 +338,9 @@ export function ProductionGuide() {
           <section className="paper-field py-16 sm:py-20">
             <div className="max-w-[1240px] mx-auto px-5 sm:px-9 space-y-12">
               <div className="space-y-3">
-                <EditorialLabel number="٠٣">الأدوار الأربعة</EditorialLabel>
+                <EditorialLabel number="٠٣">الأدوار الخمسة</EditorialLabel>
                 <h3 className="text-2xl sm:text-3xl font-bold text-[#1a2921]">
-                  أقواس التحوّل <span className="text-[#b94f36]">(بلا أسماء أشخاص)</span>
+                  شخصيات «مين الخامس؟» <span className="text-[#b94f36]">(بلا أسماء أشخاص)</span>
                 </h3>
               </div>
 
@@ -385,7 +385,7 @@ export function ProductionGuide() {
               {/* Emotional Twist Callout */}
               <div className="forest-field border border-[#d5ad61]/30 p-8 sm:p-12 text-center space-y-4">
                 <p className="text-2xl sm:text-3xl font-bold leading-[1.5] text-[#d5ad61] editorial-balance">
-                  «دي مش لوحتك... دي لوحة اللي هييجي بعدك.»
+                  «حضرتك ادّيتهالي عشان أعرف إني منكم… النهارده دورك.»
                 </p>
                 <p className="text-sm sm:text-base leading-[1.9] text-[#f5efdf]/80 max-w-3xl mx-auto">
                   {CAMPAIGN_META.twistSummary}
@@ -403,10 +403,10 @@ export function ProductionGuide() {
             kicker="تجهيز الورشة والديكور"
             titleMain="المكان نفسه"
             titleAccent="جزء من الحكاية."
-            description="خطة تنفيذية عملية بقماش وخشب فقط داخل القاعة الحقيقية — مع توزيع الأوكتا 120cm والأوكتا 90cm و4 أنابيب LED ومصباح الزيت النحاسي."
-            imageSrc="/assets/opt/set_transformed_wide.webp"
-            imageAlt="تصميم الديكور داخل الورشة"
-            meta="قماش + خشب + 4 زوايا كاميرا"
+            description="الديكور الجديد لورشة «مين الخامس؟» داخل القاعة الفعلية: سقف أسود مكشكش، أعمدة خيش وحبل، شق نهار بارد فوق الخشب، فانوس نحاسي، وتوزيع 6 زوايا كاميرا."
+            imageSrc="/assets/opt/decor_main_wide.webp"
+            imageAlt="تصميم الديكور الجديد داخل ورشة مين الخامس"
+            meta="5 زوايا ديكور + 6 مواقع كاميرا"
           />
 
           <section className="paper-field py-16 sm:py-20 border-b border-[#cfc5aa] scroll-mt-16 print-break">
@@ -426,13 +426,13 @@ export function ProductionGuide() {
                   القواعد والهندسة
                 </EditorialLabel>
                 <h2 className="text-3xl font-bold text-[#f5efdf]">
-                  الورشة ذات <span className="text-[#d5ad61]">الزوايا الأربع</span>
+                  أماكن الكاميرات <span className="text-[#d5ad61]">وشكل الكادر (6 زوايا)</span>
                 </h2>
               </div>
 
               <div className="space-y-6">
                 <WorkshopFloorplanSvg />
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                   {CAMERA_ANGLES.map((angle) => (
                     <div
                       key={angle.id}
@@ -493,7 +493,7 @@ export function ProductionGuide() {
               <div className="space-y-4 pt-6 border-t border-[#f5efdf]/15">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-base font-bold text-[#f5efdf]">
-                    تدرّج مصدر صوت المعلّم عبر الحلقات السبع
+                    تدرّج الدفتر والصورة ودور القائد عبر الحلقات السبع
                   </h3>
                   <span className="text-[11px] text-[#f5efdf]/55 sm:hidden no-print">
                     اسحب الجدول أفقيًا لعرض باقي الأعمدة
@@ -565,10 +565,10 @@ export function ProductionGuide() {
             kicker="الستوري بورد وكادرات التصوير"
             titleMain="كل كادر"
             titleAccent="مكتوب ومرسوم."
-            description="10 ألواح مصوّرة تغطي الـ7 حلقات وفيديوَي القادة بالكامل داخل ديكور القاعة الجديدة، مع 81 كادر تفصيلي بمخطط زاوية الكاميرا والديكور الظاهر."
-            imageSrc="/assets/opt/set_lighting_rig_bts.webp"
-            imageAlt="كواليس تجهيز الإضاءة للتصوير داخل الورشة"
-            meta="10 ألواح · 81 كادر · حفظ تلقائي"
+            description="10 ألواح مصوّرة تغطي الـ7 حلقات الجديدة «مين الخامس؟» (الحلقة السابعة بلوحَين) وفيديوَي القادة «سبع خامات» و«نصّين» — مع 69 كادر تفصيلي بمخطط مكان الكاميرا وشكل الكادر داخل الورشة."
+            imageSrc="/assets/opt/decor_table_angle.webp"
+            imageAlt="الترابيزة الرئيسية داخل ورشة مين الخامس جاهزة للتصوير"
+            meta="10 ألواح · 69 كادر · حفظ تلقائي"
           />
 
           <section className="paper-field py-16 sm:py-20 scroll-mt-16 print-break">
@@ -598,65 +598,52 @@ export function ProductionGuide() {
                 <div className="space-y-2">
                   <EditorialLabel number="٠٥–٠٦">السيناريوهات الكاملة</EditorialLabel>
                   <h2 className="text-2xl sm:text-3xl font-bold text-[#1a2921]">
-                    سيناريو الحلقة الأولى <span className="text-[#b94f36]">والأخيرة</span>
+                    سيناريو الحلقات السبع <span className="text-[#b94f36]">«مين الخامس؟»</span>
                   </h2>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1 bg-[#e4dbc6] border border-[#cfc5aa] p-1 max-w-full no-print">
-                  <button
-                    type="button"
-                    onClick={() => setActiveScriptTab('ep1')}
-                    className={`min-h-[38px] px-4 py-2 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-                      activeScriptTab === 'ep1'
-                        ? 'bg-[#1a2921] text-[#d5ad61] font-semibold'
-                        : 'text-[#465349] hover:text-[#1a2921]'
-                    }`}
-                  >
-                    الحلقة 1 · 40 ثانية
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveScriptTab('ep7')}
-                    className={`min-h-[38px] px-4 py-2 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-                      activeScriptTab === 'ep7'
-                        ? 'bg-[#1a2921] text-[#d5ad61] font-semibold'
-                        : 'text-[#465349] hover:text-[#1a2921]'
-                    }`}
-                  >
-                    الحلقة 7 · 100 ثانية
-                  </button>
+                  {EPISODES.map((ep) => (
+                    <button
+                      key={`script-tab-${ep.number}`}
+                      type="button"
+                      onClick={() => setActiveScriptTab(ep.number)}
+                      className={`min-h-[36px] px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                        activeScriptTab === ep.number
+                          ? 'bg-[#1a2921] text-[#d5ad61] font-semibold'
+                          : 'text-[#465349] hover:text-[#1a2921]'
+                      }`}
+                    >
+                      ح{ep.number} · {ep.title}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              <div className={`space-y-6 ${activeScriptTab !== 'ep1' ? 'hidden print:block' : ''}`}>
-                <div className="flex flex-wrap items-baseline justify-between gap-4">
-                  <div>
-                    <h3 className="text-xl font-bold text-[#1a2921]">
-                      05. الحلقة الأولى — السلك المايل (خامة الذهب)
-                    </h3>
-                    <p className="text-xs text-[#667167] mt-1 tabular-nums">
-                      الخميس 14 يناير 2027 · 40 ثانية · حوار حي مباشر من الثانية 00:00 · كلمة الشفرة: «عينك»
-                    </p>
+              {EPISODES.map((ep) => {
+                const beats = ALL_EPISODE_SCRIPTS[ep.number] ?? [];
+                return (
+                  <div
+                    key={`script-panel-${ep.number}`}
+                    className={`space-y-6 ${activeScriptTab !== ep.number ? 'hidden print:block print:mt-10' : ''}`}
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-4">
+                      <div>
+                        <h3 className="text-xl font-bold text-[#1a2921]">
+                          ح{ep.number} · {ep.title} ({ep.materialName})
+                        </h3>
+                        <p className="text-xs text-[#667167] mt-1 tabular-nums">
+                          {ep.dateLabel} · {ep.duration} · 🔍 الشفرة: «{ep.secretWord}»
+                        </p>
+                      </div>
+                      <span className="text-xs font-bold text-[#b94f36]">
+                        {ep.scoutCipher.type}
+                      </span>
+                    </div>
+                    <ScriptTable beats={beats} />
                   </div>
-                  <span className="text-xs font-bold text-[#b94f36]">الإضاءة: نهار بارد مائل</span>
-                </div>
-                <ScriptTable beats={EPISODE_1_SCRIPT} />
-              </div>
-
-              <div className={`space-y-6 ${activeScriptTab !== 'ep7' ? 'hidden print:block print:mt-10' : ''}`}>
-                <div className="flex flex-wrap items-baseline justify-between gap-4">
-                  <div>
-                    <h3 className="text-xl font-bold text-[#1a2921]">
-                      06. الحلقة السابعة (النهاية) — لوحة اللي هييجي بعدك (خامة الحجر)
-                    </h3>
-                    <p className="text-xs text-[#667167] mt-1 tabular-nums">
-                      صباح الخميس 4 فبراير 2027 · 100 ثانية · 3 فصول عاطفية + ظهور المعلّم في الختام · كلمة الشفرة: «كلها»
-                    </p>
-                  </div>
-                  <span className="text-xs font-bold text-[#b94f36]">الإضاءة: فجر أزرق ← ذهب شامل</span>
-                </div>
-                <ScriptTable beats={EPISODE_7_SCRIPT} />
-              </div>
+                );
+              })}
             </div>
           </section>
 
@@ -683,7 +670,7 @@ export function ProductionGuide() {
                         : 'text-[#f5efdf]/75 hover:text-[#f5efdf]'
                     }`}
                   >
-                    7 قادة · التمريرة الصامتة
+                    7 قادة · سبع خامات (35ث)
                   </button>
                   <button
                     type="button"
@@ -694,7 +681,7 @@ export function ProductionGuide() {
                         : 'text-[#f5efdf]/75 hover:text-[#f5efdf]'
                     }`}
                   >
-                    20 ليدر · كرسي مش ليك
+                    20 ليدر · نصّين (45ث)
                   </button>
                 </div>
               </div>

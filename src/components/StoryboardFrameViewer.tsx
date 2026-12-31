@@ -177,10 +177,12 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
 
   if (!state) return null;
 
-  const vx = currentPanel ? (currentPanel.x / 100) * SHEET_NATIVE_WIDTH : 0;
-  const vy = currentPanel ? (currentPanel.y / 100) * SHEET_NATIVE_HEIGHT : 0;
-  const vw = currentPanel ? (currentPanel.w / 100) * SHEET_NATIVE_WIDTH : SHEET_NATIVE_WIDTH;
-  const vh = currentPanel ? (currentPanel.h / 100) * SHEET_NATIVE_HEIGHT : SHEET_NATIVE_HEIGHT;
+  const nativeW = frameMap?.nativeWidth ?? SHEET_NATIVE_WIDTH;
+  const nativeH = frameMap?.nativeHeight ?? SHEET_NATIVE_HEIGHT;
+  const vx = currentPanel ? (currentPanel.x / 100) * nativeW : 0;
+  const vy = currentPanel ? (currentPanel.y / 100) * nativeH : 0;
+  const vw = currentPanel ? (currentPanel.w / 100) * nativeW : nativeW;
+  const vh = currentPanel ? (currentPanel.h / 100) * nativeH : nativeH;
 
   return (
     <div
@@ -260,8 +262,8 @@ export const StoryboardLightbox: React.FC<StoryboardLightboxProps> = ({
                   href={state.src}
                   x="0"
                   y="0"
-                  width={SHEET_NATIVE_WIDTH}
-                  height={SHEET_NATIVE_HEIGHT}
+                  width={nativeW}
+                  height={nativeH}
                 />
               </svg>
             </div>

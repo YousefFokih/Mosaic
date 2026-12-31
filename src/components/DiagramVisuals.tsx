@@ -2,13 +2,13 @@ import React from 'react';
 
 export const HeroFrameVisual: React.FC = () => {
   const slots = [
-    { angle: -90, label: 'ذهب', color: '#d8ad59' },
-    { angle: -38.5, label: 'فضة', color: '#b8c2bd' },
-    { angle: 12.8, label: 'نحاس', color: '#bd7654' },
-    { angle: 64.2, label: 'خشب', color: '#9b7650' },
-    { angle: 115.7, label: 'كتان', color: '#cfc5aa' },
-    { angle: 167.1, label: 'زيت', color: '#89906a' },
-    { angle: 218.5, label: 'حجر', color: '#a2a097' },
+    { angle: -90, label: 'الطين', color: '#d8ad59' },
+    { angle: -38.5, label: 'الألوان', color: '#b8c2bd' },
+    { angle: 12.8, label: 'الحجر', color: '#bd7654' },
+    { angle: 64.2, label: 'النص', color: '#9b7650' },
+    { angle: 115.7, label: 'الذهب', color: '#cfc5aa' },
+    { angle: 167.1, label: 'النجمة', color: '#89906a' },
+    { angle: 218.5, label: 'الخرزة', color: '#4d87c9' },
   ];
 
   const cx = 220;
@@ -22,7 +22,7 @@ export const HeroFrameVisual: React.FC = () => {
         viewBox="0 0 440 440"
         className="w-full max-w-[320px] sm:max-w-[360px] h-auto"
         role="img"
-        aria-label="رسم هندسي لقالب الخامات السبعة حول الخانة الثامنة"
+        aria-label="رسم هندسي للخانات السبع في لوحة مين الخامس"
       >
         <circle cx={cx} cy={cy} r="186" fill="none" stroke="#f5efdf" strokeOpacity="0.16" strokeWidth="1" strokeDasharray="3 5" />
         <circle cx={cx} cy={cy} r="148" fill="none" stroke="#d5ad61" strokeOpacity="0.4" strokeWidth="1" />
@@ -45,7 +45,7 @@ export const HeroFrameVisual: React.FC = () => {
               <polygon
                 points={`${x1},${y1} ${x2},${y2} ${nx2},${ny2}`}
                 fill={slot.color}
-                fillOpacity="0.22"
+                fillOpacity="0.24"
                 stroke="#f5efdf"
                 strokeOpacity="0.14"
                 strokeWidth="0.75"
@@ -69,11 +69,11 @@ export const HeroFrameVisual: React.FC = () => {
         })}
 
         <circle cx={cx} cy={cy} r="54" fill="#121b16" stroke="#d5ad61" strokeWidth="1.5" strokeDasharray="4 4" />
-        <text x={cx} y={cy - 4} textAnchor="middle" fill="#d5ad61" fontSize="18" fontWeight="700" fontFamily="IBM Plex Sans Arabic, sans-serif">
-          الخانة 8
+        <text x={cx} y={cy - 4} textAnchor="middle" fill="#d5ad61" fontSize="17" fontWeight="700" fontFamily="IBM Plex Sans Arabic, sans-serif">
+          مين الخامس؟
         </text>
         <text x={cx} y={cy + 16} textAnchor="middle" fill="#f5efdf" fillOpacity="0.75" fontSize="11" fontFamily="IBM Plex Sans Arabic, sans-serif">
-          مكان غيرك
+          7 خانات · ضِلّ واحد
         </text>
       </svg>
     </div>
@@ -83,117 +83,182 @@ export const HeroFrameVisual: React.FC = () => {
 export const WorkshopFloorplanSvg: React.FC = () => {
   return (
     <div className="bg-[#f5efdf] border border-[#cfc5aa] p-6 print-surface space-y-4">
-      <div className="text-[11px] text-[#667167] sm:hidden no-print">
-        اسحب المخطط أفقيًا لقراءة تفاصيل الزوايا بوضوح
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#667167]">
+        <span>مخطط هندسي أفقي للورشة الجديدة — أماكن الكاميرات الست (A1–A5 + SL) واتجاه الضوء</span>
+        <span className="sm:hidden no-print">اسحب أفقيًا لقراءة الزوايا</span>
       </div>
       <div className="overflow-x-auto scroll-subtle">
         <svg
-          viewBox="0 0 760 380"
-          className="w-full min-w-[540px] sm:min-w-0 h-auto block"
+          viewBox="0 0 760 400"
+          className="w-full min-w-[580px] sm:min-w-0 h-auto block"
           role="img"
-          aria-label="مخطط الورشة الهندسي وزوايا الكاميرا الأربع"
+          aria-label="مخطط ورشة مين الخامس الهندسي مع أماكن الكاميرات الست وتوزيع الإضاءة"
         >
-          <rect x="24" y="24" width="712" height="332" fill="#eee6d5" stroke="#1a2921" strokeWidth="1.5" />
-          <line x1="24" y1="190" x2="736" y2="190" stroke="#cfc5aa" strokeWidth="1" strokeDasharray="4 6" />
-          <line x1="470" y1="24" x2="470" y2="356" stroke="#24382d" strokeOpacity="0.5" strokeWidth="2" strokeDasharray="10 4" />
+          {/* Room shell */}
+          <rect x="24" y="24" width="712" height="352" fill="#eee6d5" stroke="#1a2921" strokeWidth="1.5" />
+          {/* Subtle painted mosaic floor blocks */}
+          <ellipse cx="240" cy="280" rx="85" ry="44" fill="#bd7654" opacity="0.12" />
+          <ellipse cx="430" cy="295" rx="95" ry="42" fill="#d8ad59" opacity="0.14" />
+          <ellipse cx="560" cy="235" rx="70" ry="50" fill="#89906a" opacity="0.14" />
 
-          <rect x="434" y="34" width="72" height="20" fill="#eee6d5" />
-          <text x="470" y="48" textAnchor="middle" fill="#1a2921" fontSize="11" fontWeight="600" fontFamily="IBM Plex Sans Arabic, sans-serif">
-            حاجز مصنفر
+          {/* Wood slat back wall + cool upper daylight slit */}
+          <rect x="130" y="24" width="500" height="18" fill="#6b5137" />
+          <rect x="260" y="18" width="240" height="8" fill="#99c2de" stroke="#1a2921" strokeWidth="0.7" />
+          <text x="380" y="58" textAnchor="middle" fill="#2e5f80" fontSize="10.5" fontWeight="700" fontFamily="IBM Plex Sans Arabic, sans-serif">
+            شق النهار البارد 5600K (OCTA-1) فوق حيط الألواح الخشبية
+          </text>
+          {/* Cool cone */}
+          <polygon points="280,26 480,26 520,190 240,190" fill="#99c2de" fillOpacity="0.12" />
+
+          {/* Rear wooden table */}
+          <rect x="295" y="72" width="170" height="32" fill="#ded4bd" stroke="#6b5137" strokeWidth="1.2" />
+          <text x="380" y="92" textAnchor="middle" fill="#465349" fontSize="10" fontFamily="IBM Plex Sans Arabic, sans-serif">
+            ترابيزة خلفية (خرائط + صناديق)
           </text>
 
-          <rect x="24" y="70" width="10" height="240" fill="#b94f36" />
+          {/* Backlit doorway reveal (left wall) */}
+          <rect x="18" y="140" width="14" height="106" fill="#d5ad61" stroke="#1a2921" strokeWidth="1" />
+          <polygon points="32,144 32,242 290,260 290,126" fill="#d5ad61" fillOpacity="0.16" />
           <text
             x="52"
-            y="190"
+            y="194"
             textAnchor="middle"
             fill="#b94f36"
-            fontSize="11"
-            fontWeight="600"
+            fontSize="10.5"
+            fontWeight="700"
             fontFamily="IBM Plex Sans Arabic, sans-serif"
-            transform="rotate(-90 52 190)"
+            transform="rotate(-90 52 194)"
           >
-            حيط الظل (الكشف في ح7)
+            باب الكشف (ح6 · OCTA-2)
           </text>
 
-          <rect x="115" y="20" width="120" height="8" fill="#1a2921" />
-          <text x="175" y="46" textAnchor="middle" fill="#465349" fontSize="10.5" fontWeight="500" fontFamily="IBM Plex Sans Arabic, sans-serif">
-            الستارة الفضية + أوكتا 120cm
+          {/* Trophy shelf corner (top-left) */}
+          <rect x="34" y="34" width="84" height="66" fill="#e4dbc6" stroke="#b94f36" strokeWidth="1" strokeDasharray="3 2" />
+          <circle cx="52" cy="54" r="5" fill="#d5ad61" />
+          <text x="76" y="74" textAnchor="middle" fill="#1a2921" fontSize="9.5" fontWeight="600" fontFamily="IBM Plex Sans Arabic, sans-serif">
+            ركن الكؤوس
+          </text>
+          <text x="76" y="88" textAnchor="middle" fill="#667167" fontSize="8.5" fontFamily="IBM Plex Sans Arabic, sans-serif">
+            لمبة قفص 2200K
           </text>
 
-          <rect x="260" y="352" width="84" height="8" fill="#b94f36" />
-          <text x="302" y="342" textAnchor="middle" fill="#465349" fontSize="10.5" fontFamily="IBM Plex Sans Arabic, sans-serif">
-            باب الورشة + عدّاد الأيام
+          {/* Wooden wardrobe (bottom-left) */}
+          <rect x="36" y="294" width="90" height="58" fill="#6b5137" fillOpacity="0.25" stroke="#6b5137" strokeWidth="1.2" />
+          <text x="81" y="326" textAnchor="middle" fill="#1a2921" fontSize="9.5" fontWeight="600" fontFamily="IBM Plex Sans Arabic, sans-serif">
+            الدولاب الخشب
           </text>
 
-          <polygon points="275,190 34,92 34,288" fill="#d5ad61" fillOpacity="0.22" />
+          {/* Vintage red CRT TV corner (right wall) */}
+          <rect x="642" y="130" width="80" height="106" fill="#b94f36" fillOpacity="0.16" stroke="#b94f36" strokeWidth="1.2" />
+          <rect x="656" y="148" width="52" height="36" rx="3" fill="#b94f36" />
+          <rect x="662" y="154" width="32" height="24" rx="2" fill="#2b332e" />
+          <text x="682" y="206" textAnchor="middle" fill="#b94f36" fontSize="9.5" fontWeight="700" fontFamily="IBM Plex Sans Arabic, sans-serif">
+            التلفزيون الأحمر
+          </text>
+          <text x="682" y="220" textAnchor="middle" fill="#667167" fontSize="8.5" fontFamily="IBM Plex Sans Arabic, sans-serif">
+            صناديق وخرائط
+          </text>
 
-          <rect x="210" y="128" width="130" height="124" rx="2" fill="#f5efdf" stroke="#1a2921" strokeWidth="1.5" />
-          <text x="275" y="156" textAnchor="middle" fill="#1a2921" fontSize="12" fontWeight="700" fontFamily="IBM Plex Sans Arabic, sans-serif">
-            ترابيزة الورشة
-          </text>
-          <text x="275" y="176" textAnchor="middle" fill="#b94f36" fontSize="10.5" fontFamily="IBM Plex Sans Arabic, sans-serif">
-            قالب الـ7 خامات + Tube 2
-          </text>
-          {[-36, -24, -12, 0, 12, 24, 36].map((offset) => (
-            <rect key={offset} x={275 + offset - 3} y={204} width="6" height="6" fill="#b94f36" />
+          {/* 4 Burlap-wrapped pillars */}
+          {[
+            [185, 132],
+            [565, 132],
+            [185, 286],
+            [565, 286],
+          ].map(([px, py]) => (
+            <g key={`${px}-${py}`}>
+              <rect x={px} y={py} width="24" height="24" fill="#9b7650" stroke="#1a2921" strokeWidth="1.2" />
+              <line x1={px} y1={py + 8} x2={px + 24} y2={py + 8} stroke="#f5efdf" strokeWidth="0.9" strokeOpacity="0.7" />
+              <line x1={px} y1={py + 16} x2={px + 24} y2={py + 16} stroke="#f5efdf" strokeWidth="0.9" strokeOpacity="0.7" />
+            </g>
           ))}
-          <text x="275" y="234" textAnchor="middle" fill="#667167" fontSize="10" fontFamily="IBM Plex Sans Arabic, sans-serif">
-            الصانع ← يسار · الشريك ← يمين
+          <text x="577" y="122" textAnchor="middle" fill="#667167" fontSize="8.5" fontFamily="IBM Plex Sans Arabic, sans-serif">
+            عمود خيش وحبل
           </text>
 
-          <rect x="550" y="142" width="118" height="96" rx="2" fill="#e4dbc6" stroke="#24382d" strokeOpacity="0.45" strokeWidth="1.25" />
-          <text x="609" y="178" textAnchor="middle" fill="#1a2921" fontSize="12" fontWeight="600" fontFamily="IBM Plex Sans Arabic, sans-serif">
-            قسم المقابل (منعزل)
-          </text>
-          <text x="609" y="198" textAnchor="middle" fill="#667167" fontSize="10" fontFamily="IBM Plex Sans Arabic, sans-serif">
-            لوحته المثالية المعتمة
-          </text>
-          <text x="609" y="218" textAnchor="middle" fill="#465349" fontSize="9.5" fontFamily="IBM Plex Sans Arabic, sans-serif">
-            Tube 1 بارد (6000K)
+          {/* Main hero worktable */}
+          <rect x="285" y="156" width="190" height="106" rx="2" fill="#f5efdf" stroke="#1a2921" strokeWidth="1.75" />
+          <text x="380" y="176" textAnchor="middle" fill="#1a2921" fontSize="11.5" fontWeight="700" fontFamily="IBM Plex Sans Arabic, sans-serif">
+            الترابيزة الرئيسية (خيش)
           </text>
 
+          {/* Recessed 7-slot wooden board */}
+          <rect x="304" y="190" width="90" height="54" fill="#59402a" stroke="#1a2921" strokeWidth="1" />
+          {[0, 1, 2, 3].map((i) => (
+            <rect key={`r1-${i}`} x={310 + i * 20} y="196" width="16" height="18" fill="#1a2921" opacity="0.6" />
+          ))}
+          {[0, 1, 2].map((i) => (
+            <rect key={`r2-${i}`} x={320 + i * 20} y="220" width="16" height="18" fill="#1a2921" opacity="0.6" />
+          ))}
+          <text x="349" y="256" textAnchor="middle" fill="#667167" fontSize="8.5" fontFamily="IBM Plex Sans Arabic, sans-serif">
+            لوحة الـ7 خانات
+          </text>
+
+          {/* Hurricane lantern & notebook/photo */}
+          <circle cx="436" cy="204" r="14" fill="#f2c86a" opacity="0.35" />
+          <circle cx="436" cy="204" r="7" fill="#d5ad61" stroke="#1a2921" strokeWidth="1" />
+          <text x="436" y="232" textAnchor="middle" fill="#465349" fontSize="8.5" fontFamily="IBM Plex Sans Arabic, sans-serif">
+            فانوس + دفتر + صورة
+          </text>
+
+          {/* Camera Stations */}
+          {/* A1: Wide Master */}
           <g>
-            <circle cx="110" cy="306" r="16" fill="#b94f36" />
-            <text x="110" y="311" textAnchor="middle" fill="#f5efdf" fontSize="11.5" fontWeight="700" fontFamily="IBM Plex Sans Arabic, sans-serif">
-              A1
-            </text>
-            <line x1="126" y1="298" x2="210" y2="230" stroke="#b94f36" strokeWidth="1.2" strokeDasharray="3 3" />
-            <text x="110" y="336" textAnchor="middle" fill="#b94f36" fontSize="10" fontWeight="600" fontFamily="IBM Plex Sans Arabic, sans-serif">
-              وايد المحور
+            <circle cx="380" cy="340" r="16" fill="#b94f36" />
+            <text x="380" y="344" textAnchor="middle" fill="#f5efdf" fontSize="11" fontWeight="700">A1</text>
+            <line x1="380" y1="324" x2="380" y2="264" stroke="#b94f36" strokeWidth="1.3" strokeDasharray="3 3" />
+            <text x="380" y="368" textAnchor="middle" fill="#b94f36" fontSize="9.5" fontWeight="700" fontFamily="IBM Plex Sans Arabic, sans-serif">
+              وايد المحور (24/35mm)
             </text>
           </g>
 
+          {/* A2: Overhead Slot Macro */}
           <g>
-            <circle cx="275" cy="84" r="16" fill="#1a2921" stroke="#d5ad61" strokeWidth="1.5" />
-            <text x="275" y="89" textAnchor="middle" fill="#d5ad61" fontSize="11.5" fontWeight="700" fontFamily="IBM Plex Sans Arabic, sans-serif">
-              A2
-            </text>
-            <line x1="275" y1="100" x2="275" y2="128" stroke="#1a2921" strokeWidth="1.2" strokeDasharray="3 3" />
-            <text x="336" y="88" textAnchor="start" fill="#1a2921" fontSize="10" fontFamily="IBM Plex Sans Arabic, sans-serif">
-              ماكرو الإيدين (علوي)
+            <circle cx="349" cy="134" r="15" fill="#1a2921" stroke="#d5ad61" strokeWidth="1.5" />
+            <text x="349" y="138" textAnchor="middle" fill="#d5ad61" fontSize="10.5" fontWeight="700">A2</text>
+            <line x1="349" y1="149" x2="349" y2="188" stroke="#1a2921" strokeWidth="1.2" strokeDasharray="3 3" />
+            <text x="349" y="114" textAnchor="middle" fill="#1a2921" fontSize="9" fontWeight="600" fontFamily="IBM Plex Sans Arabic, sans-serif">
+              علوي الخانات (50mm)
             </text>
           </g>
 
+          {/* A3: Side Table Dialogue */}
           <g>
-            <circle cx="400" cy="264" r="16" fill="#1a2921" stroke="#d5ad61" strokeWidth="1.5" />
-            <text x="400" y="269" textAnchor="middle" fill="#d5ad61" fontSize="11.5" fontWeight="700" fontFamily="IBM Plex Sans Arabic, sans-serif">
-              A3
-            </text>
-            <line x1="386" y1="256" x2="340" y2="228" stroke="#1a2921" strokeWidth="1.2" strokeDasharray="3 3" />
-            <text x="400" y="294" textAnchor="middle" fill="#465349" fontSize="10" fontFamily="IBM Plex Sans Arabic, sans-serif">
-              عين الشريك (جانبي)
+            <circle cx="536" cy="242" r="15" fill="#1a2921" stroke="#d5ad61" strokeWidth="1.5" />
+            <text x="536" y="246" textAnchor="middle" fill="#d5ad61" fontSize="10.5" fontWeight="700">A3</text>
+            <line x1="521" y1="236" x2="476" y2="218" stroke="#1a2921" strokeWidth="1.2" strokeDasharray="3 3" />
+            <text x="536" y="270" textAnchor="middle" fill="#465349" fontSize="9" fontWeight="600" fontFamily="IBM Plex Sans Arabic, sans-serif">
+              حوار جانبي (35/50mm)
             </text>
           </g>
 
+          {/* A4: Doorway Backlight Reveal */}
           <g>
-            <circle cx="678" cy="100" r="16" fill="#24382d" stroke="#b94f36" strokeWidth="1.5" />
-            <text x="678" y="105" textAnchor="middle" fill="#f5efdf" fontSize="11.5" fontWeight="700" fontFamily="IBM Plex Sans Arabic, sans-serif">
-              A4
+            <circle cx="468" cy="316" r="15" fill="#24382d" stroke="#d5ad61" strokeWidth="1.5" />
+            <text x="468" y="320" textAnchor="middle" fill="#d5ad61" fontSize="10.5" fontWeight="700">A4</text>
+            <line x1="454" y1="308" x2="38" y2="196" stroke="#b94f36" strokeOpacity="0.65" strokeWidth="1.2" strokeDasharray="4 4" />
+            <text x="515" y="338" textAnchor="middle" fill="#24382d" fontSize="9" fontWeight="700" fontFamily="IBM Plex Sans Arabic, sans-serif">
+              كشف الباب (24mm)
             </text>
-            <line x1="662" y1="106" x2="342" y2="180" stroke="#465349" strokeOpacity="0.6" strokeWidth="1.1" strokeDasharray="4 4" />
-            <text x="678" y="76" textAnchor="middle" fill="#465349" fontSize="10" fontFamily="IBM Plex Sans Arabic, sans-serif">
-              ما وراء الحاجز
+          </g>
+
+          {/* A5: Tight Portrait / Bead */}
+          <g>
+            <circle cx="458" cy="148" r="15" fill="#1a2921" stroke="#99c2de" strokeWidth="1.5" />
+            <text x="458" y="152" textAnchor="middle" fill="#99c2de" fontSize="10.5" fontWeight="700">A5</text>
+            <line x1="448" y1="160" x2="430" y2="188" stroke="#1a2921" strokeWidth="1.2" strokeDasharray="3 3" />
+            <text x="506" y="150" textAnchor="middle" fill="#2e5f80" fontSize="9" fontWeight="600" fontFamily="IBM Plex Sans Arabic, sans-serif">
+              بورتريه (85mm)
+            </text>
+          </g>
+
+          {/* SL: Reverse / Corners / Slider */}
+          <g>
+            <circle cx="220" cy="84" r="15" fill="#1a2921" stroke="#eee6d5" strokeWidth="1.4" />
+            <text x="220" y="88" textAnchor="middle" fill="#eee6d5" fontSize="10.5" fontWeight="700">SL</text>
+            <line x1="228" y1="98" x2="310" y2="160" stroke="#465349" strokeOpacity="0.65" strokeWidth="1.2" strokeDasharray="4 4" />
+            <text x="166" y="84" textAnchor="middle" fill="#465349" fontSize="9" fontWeight="600" fontFamily="IBM Plex Sans Arabic, sans-serif">
+              عكسية / سلايدر
             </text>
           </g>
         </svg>
@@ -203,67 +268,45 @@ export const WorkshopFloorplanSvg: React.FC = () => {
 };
 
 export const TwentyLeadersRingSvg: React.FC = () => {
-  const count = 20;
-  const cx = 200;
-  const cy = 200;
-  const seatR = 148;
-  const lampR = 114;
-
-  const leaders = Array.from({ length: count }, (_, i) => {
-    const a1 = ((i * 360) / count - 90) * (Math.PI / 180);
-    const a2 = (((i + 1) * 360) / count - 90) * (Math.PI / 180);
-    const sx = cx + Math.cos(a1) * seatR;
-    const sy = cy + Math.sin(a1) * seatR;
-    const lx = cx + Math.cos(a1) * lampR;
-    const ly = cy + Math.sin(a1) * lampR;
-    const spread = 0.14;
-    const txL = cx + Math.cos(a2 - spread) * (seatR - 14);
-    const tyL = cy + Math.sin(a2 - spread) * (seatR - 14);
-    const txR = cx + Math.cos(a2 + spread) * (seatR + 8);
-    const tyR = cy + Math.sin(a2 + spread) * (seatR + 8);
-
-    return { i, sx, sy, lx, ly, txL, tyL, txR, tyR };
-  });
+  const teams = [
+    { name: 'تيم 1', color: '#c43e33' },
+    { name: 'تيم 2', color: '#de6f2c' },
+    { name: 'تيم 3', color: '#c9882c' },
+    { name: 'تيم 4', color: '#e2c249' },
+    { name: 'تيم 5', color: '#4c9a55' },
+    { name: 'تيم 6', color: '#2b918a' },
+    { name: 'تيم 7', color: '#784e9f' },
+    { name: 'تيم 8', color: '#2d68b2' },
+    { name: 'تيم 9', color: '#d47093' },
+    { name: 'تيم 10', color: '#ece6d8' },
+  ];
 
   return (
-    <div className="forest-field border border-[#d5ad61]/30 p-6 flex flex-col items-center justify-center print-surface">
-      <svg
-        viewBox="0 0 400 400"
-        className="w-full max-w-[290px] sm:max-w-[340px] h-auto"
-        role="img"
-        aria-label="مخطط علوي لـ20 ليدر يوجّه كل واحد مصباحه لترابيزة جاره فتتكون حلقة نور متصلة"
-      >
-        <circle cx={cx} cy={cy} r={seatR} fill="none" stroke="#d5ad61" strokeOpacity="0.16" strokeWidth="18" />
-        <circle cx={cx} cy={cy} r={seatR} fill="none" stroke="#f5efdf" strokeOpacity="0.28" strokeWidth="1" strokeDasharray="3 5" />
+    <div className="forest-field border border-[#d5ad61]/30 p-6 flex flex-col items-center justify-center print-surface space-y-4">
+      <div className="text-center space-y-1">
+        <div className="text-lg font-bold text-[#d5ad61]">لوحة الـ10 ألوان × نصّين</div>
+        <div className="text-xs text-[#f5efdf]/70">كل ليدرين يركّبوا نصّي القطعة بلون تيمهم</div>
+      </div>
 
-        {leaders.map((l) => (
-          <polygon
-            key={`cone-${l.i}`}
-            points={`${l.lx},${l.ly} ${l.txL},${l.tyL} ${l.txR},${l.tyR}`}
-            fill="#d5ad61"
-            fillOpacity="0.22"
-          />
+      <div className="w-full max-w-[340px] border-2 border-[#7b5732] bg-[#1a241d] p-2.5 grid grid-cols-5 gap-2">
+        {teams.map((team) => (
+          <div
+            key={team.name}
+            className="flex flex-col items-center gap-1"
+          >
+            <div className="w-full aspect-[4/3] grid grid-cols-2 gap-[2px] bg-[#121b16] p-[2px]">
+              <div className="h-full" style={{ backgroundColor: team.color }} />
+              <div className="h-full opacity-90" style={{ backgroundColor: team.color }} />
+            </div>
+            <span className="text-[10px] font-semibold text-[#f5efdf]/75 tabular-nums">
+              {team.name}
+            </span>
+          </div>
         ))}
+      </div>
 
-        {leaders.map((l) => (
-          <g key={`seat-${l.i}`}>
-            <circle cx={l.sx} cy={l.sy} r="5" fill="#f5efdf" />
-            <circle cx={l.lx} cy={l.ly} r="2.75" fill="#d5ad61" />
-          </g>
-        ))}
-
-        <text x={cx} y={cy - 10} textAnchor="middle" fill="#d5ad61" fontSize="22" fontWeight="700" fontFamily="IBM Plex Sans Arabic, sans-serif">
-          20 مصباح
-        </text>
-        <text x={cx} y={cy + 14} textAnchor="middle" fill="#f5efdf" fontSize="11.5" fontFamily="IBM Plex Sans Arabic, sans-serif">
-          كل واحد بينوّر مكان اللي جنبه
-        </text>
-        <text x={cx} y={cy + 34} textAnchor="middle" fill="#f5efdf" fillOpacity="0.6" fontSize="10" fontFamily="IBM Plex Sans Arabic, sans-serif">
-          النتيجة: صفر ضلمة في الدايرة كلها
-        </text>
-      </svg>
-      <p className="mt-4 text-xs text-[#f5efdf]/65 text-center">
-        كادر علوي (Top-Down) — تتحقق الحلقة المضيئة بدون مؤثرات بصرية معقدة
+      <p className="text-xs text-[#d5ad61]/90 text-center">
+        «قطع مختلفة... لوحة واحدة متكاملة» · فيلبي ٢: ٤
       </p>
     </div>
   );

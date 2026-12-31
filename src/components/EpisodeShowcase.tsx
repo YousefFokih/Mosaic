@@ -151,7 +151,7 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
                     الحلقة {activeEpisode.number} من 7
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span>خامة {activeEpisode.materialName}</span>
+                  <span>المرحلة: {activeEpisode.materialName}</span>
                   <span aria-hidden="true">·</span>
                   <span>{activeEpisode.dateLabel}</span>
                   <span aria-hidden="true">·</span>
@@ -189,7 +189,7 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
               </div>
 
               <div className="space-y-1">
-                <div className="text-[11px] text-[#f5efdf]/50">مصدر صوت المعلّم</div>
+                <div className="text-[11px] text-[#f5efdf]/50">الأصوات والدفتر</div>
                 <div className="text-sm font-medium text-[#f5efdf] leading-relaxed">
                   {activeEpisode.voiceSource}
                 </div>
@@ -207,7 +207,7 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
               {(trackFilter === 'all' || trackFilter === 'scout') && (
                 <div className="space-y-2">
                   <div className="text-xs font-semibold" style={{ color: activeAccent }}>
-                    مسار التيمات الكشفية · {activeEpisode.scoutCipher.type}
+                    الشفرة · {activeEpisode.scoutCipher.type}
                   </div>
                   <p className="text-sm leading-[1.85] text-[#f5efdf]/80">
                     {revealSecrets
@@ -332,7 +332,7 @@ export const EpisodeShowcase: React.FC<EpisodeShowcaseProps> = ({
                     {(trackFilter === 'all' || trackFilter === 'scout') && (
                       <div className="space-y-1">
                         <div className="text-[11px] font-semibold" style={{ color: accent }}>
-                          الشفرة الكشفية · {ep.scoutCipher.type}
+                          {ep.scoutCipher.type}
                         </div>
                         <p className="text-xs leading-[1.75] text-[#f5efdf]/70">
                           {revealSecrets ? ep.scoutCipher.detail : 'مخفي أثناء العرض'}
