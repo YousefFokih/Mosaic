@@ -978,7 +978,7 @@ export function ProductionGuide() {
       <footer className="ink-field border-t border-[#f5efdf]/12 text-[#f5efdf] pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-[env(safe-area-inset-bottom)]">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-9 py-10 flex flex-wrap items-center justify-between gap-6 text-xs text-[#f5efdf]/65">
           <a
-            href="#top"
+            href="#guide"
             className="inline-flex items-center gap-3 font-bold tracking-[0.16em] text-[#f5efdf] hover:text-[#d5ad61] transition-colors"
             dir="ltr"
           >
@@ -992,7 +992,7 @@ export function ProductionGuide() {
 
           <div className="flex flex-wrap items-center gap-5 no-print">
             <a href="#top" className="text-[#f5efdf]/75 hover:text-[#d5ad61] transition-colors">
-              الواجهة الرئيسية
+              واجهة الحملة المختصرة
             </a>
             <button
               type="button"

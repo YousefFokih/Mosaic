@@ -5,8 +5,13 @@ import { isGuideHash } from './lib/nav';
 
 type AppMode = 'landing' | 'guide';
 
+const LANDING_HASHES = new Set(['top', 'story', 'episodes', 'workshop', 'landing']);
+
 function modeFromHash(hash: string): AppMode {
-  return isGuideHash(hash) ? 'guide' : 'landing';
+  const clean = hash.replace(/^#/, '').trim();
+  if (clean && LANDING_HASHES.has(clean)) return 'landing';
+  if (isGuideHash(hash) || !clean) return 'guide';
+  return 'guide';
 }
 
 export default function App() {

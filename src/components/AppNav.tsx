@@ -14,8 +14,8 @@ export function AppNav({ view, onSearch, onExport }: AppNavProps) {
       <header className="sticky top-0 z-40 pt-[env(safe-area-inset-top)] bg-[#121b16]/95 backdrop-blur-md border-b border-[#f5efdf]/12 text-[#f5efdf] no-print">
         <div className="max-w-[1240px] mx-auto h-16 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:pl-[max(2.25rem,env(safe-area-inset-left))] sm:pr-[max(2.25rem,env(safe-area-inset-right))] flex items-center justify-between gap-6">
           <a
-            href="#top"
-            title="العودة للواجهة الرئيسية"
+            href="#guide"
+            title="الرئيسية — دليل الإنتاج"
             className="inline-flex items-center gap-2.5 text-[15px] font-bold tracking-[0.16em] text-[#f5efdf] whitespace-nowrap shrink-0 hover:text-[#d5ad61] transition-colors"
             dir="ltr"
           >

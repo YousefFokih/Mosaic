@@ -53,7 +53,7 @@ export function EditorialLabel({ number, children, tone = 'paper' }: EditorialLa
       }`}
     >
       <span
-        className={`font-bold tracking-[0.08em] tabular-nums ${
+        className={`font-[Arial,sans-serif] text-[13px] font-bold leading-none tracking-[0.06em] tabular-nums ${
           isForest ? 'text-[#d5ad61]' : 'text-[#b94f36]'
         }`}
       >
@@ -115,17 +115,17 @@ export function GuideHeroBanner({
           fetchPriority={priority ? 'high' : undefined}
           decoding="async"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center opacity-85"
+          className="w-full h-full object-cover object-center"
         />
       </picture>
 
-      {/* Atmospheric directional scrim matching LandingPage */}
+      {/* Atmospheric directional scrim matching LandingPage vibrancy */}
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10"
         style={{
           background:
-            'linear-gradient(270deg, rgba(12, 20, 15, 0.94) 0%, rgba(16, 26, 20, 0.80) 48%, rgba(12, 18, 14, 0.34) 100%), linear-gradient(0deg, rgba(18, 27, 22, 0.94) 0%, rgba(18, 27, 22, 0.28) 55%, rgba(18, 27, 22, 0.45) 100%)',
+            'linear-gradient(270deg, rgba(12, 20, 15, 0.88) 0%, rgba(16, 26, 20, 0.68) 46%, rgba(12, 18, 14, 0.16) 100%), linear-gradient(0deg, rgba(18, 27, 22, 0.82) 0%, rgba(18, 27, 22, 0.14) 50%, rgba(18, 27, 22, 0.30) 100%)',
         }}
       />
 
