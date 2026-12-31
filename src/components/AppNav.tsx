@@ -14,6 +14,7 @@ export function AppNav({ view, onSearch, onExport }: AppNavProps) {
         <div className="max-w-[1200px] mx-auto h-14 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(2rem,env(safe-area-inset-left))] sm:pr-[max(2rem,env(safe-area-inset-right))] flex items-center justify-between gap-4">
           <a
             href="#top"
+            title="العودة للواجهة الرئيسية"
             className="text-sm font-bold tracking-[0.18em] text-[#0f172a] whitespace-nowrap shrink-0 hover:text-[#890304]"
             dir="ltr"
           >

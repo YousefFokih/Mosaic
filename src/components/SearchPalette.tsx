@@ -45,7 +45,7 @@ export function SearchPalette({ onClose }: SearchPaletteProps) {
         section: 'الحلقات',
         title: `الحلقة ${ep.number}: ${ep.title} (${ep.materialName})`,
         detail: `${ep.dateLabel} · الشفرة: ${ep.secretWord} · ${ep.summary}`,
-        anchor: 'episodes',
+        anchor: 'episodes-guide',
       });
     });
 
@@ -55,7 +55,7 @@ export function SearchPalette({ onClose }: SearchPaletteProps) {
         section: 'الأدوار',
         title: char.name,
         detail: `${char.role} · ${char.description}`,
-        anchor: 'story',
+        anchor: 'story-guide',
       });
     });
 

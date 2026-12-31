@@ -15,10 +15,10 @@ export interface ViewSpec {
 }
 
 export const VIEWS: ViewSpec[] = [
-  { id: 'home', label: 'الرئيسية', anchor: 'top' },
-  { id: 'story', label: 'القصة', anchor: 'story' },
+  { id: 'home', label: 'الرئيسية', anchor: 'guide' },
+  { id: 'story', label: 'القصة', anchor: 'story-guide' },
   { id: 'prep', label: 'التجهيز', anchor: 'set-design' },
-  { id: 'episodes', label: 'الحلقات', anchor: 'episodes' },
+  { id: 'episodes', label: 'الحلقات', anchor: 'episodes-guide' },
   { id: 'shoot', label: 'التصوير', anchor: 'storyboard' },
   { id: 'scripts', label: 'السيناريو', anchor: 'scripts' },
   { id: 'publish', label: 'النشر', anchor: 'hooks' },
@@ -26,13 +26,13 @@ export const VIEWS: ViewSpec[] = [
 ];
 
 const ANCHOR_TO_VIEW: Record<string, ViewId> = {
-  top: 'home',
+  guide: 'home',
   home: 'home',
-  story: 'story',
+  'story-guide': 'story',
   prep: 'prep',
   'set-design': 'prep',
   production: 'prep',
-  episodes: 'episodes',
+  'episodes-guide': 'episodes',
   shoot: 'shoot',
   storyboard: 'shoot',
   scripts: 'scripts',
@@ -42,6 +42,13 @@ const ANCHOR_TO_VIEW: Record<string, ViewId> = {
   poster: 'publish',
   coverage: 'coverage',
 };
+
+export const GUIDE_HASHES = new Set<string>(Object.keys(ANCHOR_TO_VIEW));
+
+export function isGuideHash(rawHash: string): boolean {
+  const clean = rawHash.replace(/^#/, '').trim();
+  return GUIDE_HASHES.has(clean);
+}
 
 export function viewForHash(rawHash: string): ViewId {
   const clean = rawHash.replace(/^#/, '').trim();

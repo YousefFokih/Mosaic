@@ -125,9 +125,9 @@ export function Dashboard({ onStartShooting, onSearch }: DashboardProps) {
           <div className="space-y-1">
             <div className="text-xs text-[#4b5563]">الأقسام المباشرة</div>
             <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-medium text-[#0f172a] pt-0.5">
-              <a href="#story" className="hover:text-[#890304]">القصة</a>
+              <a href="#story-guide" className="hover:text-[#890304]">القصة</a>
               <a href="#set-design" className="hover:text-[#890304]">الديكور</a>
-              <a href="#episodes" className="hover:text-[#890304]">الحلقات</a>
+              <a href="#episodes-guide" className="hover:text-[#890304]">الحلقات</a>
               <a href="#storyboard" className="hover:text-[#890304]">الستوري بورد</a>
               <a href="#scripts" className="hover:text-[#890304]">السيناريو</a>
               <a href="#hooks" className="hover:text-[#890304]">النشر</a>
